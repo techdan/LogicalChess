@@ -1,0 +1,733 @@
+{
+  "id": 1,
+  "metadata": {
+    "gameNumber": 1,
+    "white": "von Scheve",
+    "black": "Teichmann",
+    "location": "Berlin",
+    "year": 1907,
+    "opening": "Giuoco Piano",
+    "result": "0-1",
+    "section": "The Kingside Attack"
+  },
+  "moves": [
+    {
+      "moveNumber": 1,
+      "white": {
+        "san": "e4",
+        "uci": "e2e4",
+        "from": "e2",
+        "to": "e4",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "explanation": {
+          "original": "This is an excellent opening move. White anchors a pawn in the centre of the board and opens lines for his queen and a bishop. His next move, if he is allowed, will be 2 d4. The two pawns will then control four squares on the fifth rank, c5, d5, e5 and f5, and prevent Black from placing any of his pieces on those important squares. How shall Black reply to White’s first move? He must not waste time considering meaningless moves, such as l ...h6 or l ...a6. These and other aimless moves do nothing toward developing the pieces, nor do they interfere with White’s threat to monopolize the centre. Black must fight for an equal share of the good squares. Black must dispute possession of the centre. Why all this stress on the centre? Why is it so important? Pieces placed in the centre enjoy the greatest freedom of action and have the widest scope for their attacking powers. A knight, for example, posted in the centre, reaches out in eight directions and attacks eight squares. Standing at the side of the board, its range of attack is limited to four squares. It is only half a knight! Occupation of the centre means control of the most valuable territory. It leaves less room for the enemy’s pieces, and makes defence difficult, as his pieces tend to get in each other’s way. Occupation of the centre, or control of it from a distance, sets up a barrier that divides the opponent’s forces and prevents them from cooperating harmoniously. Resistance by an army thus disunited is usually not very effective.",
+          "summary": "This is an excellent opening move.  White anchors a pawn in the centre of the board and opens lines for his queen and a bishop.",
+          "keyPrinciples": [
+            "Control the center",
+            "Develop pieces",
+            "Develop with threats"
+          ]
+        }
+      },
+      "black": {
+        "san": "e5",
+        "uci": "e7e5",
+        "from": "e7",
+        "to": "e5",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "explanation": {
+          "original": "Very good! Black insists on a fair share of the centre. He fixes a pawn firmly there and liberates two of his pieces.",
+          "summary": "Black insists on a fair share of the centre.  He fixes a pawn firmly there and liberates two of his pieces.",
+          "keyPrinciples": []
+        }
+      }
+    },
+    {
+      "moveNumber": 2,
+      "white": {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "from": "g1",
+        "to": "f3",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+        "diagramId": "diagram-1",
+        "explanation": {
+          "original": "Absolutely the best move on the board! The knight develops with a threat – attack on a pawn. This gains time as Black is not free to develop as he pleases. He must save the pawn before he does anything else, and this cuts down his choice of reply. The knight develops towards the centre, which increases the scope of his attack. The knight exerts pressure on two of the strategically important squares in the centre, e5 and d4. The knight comes into play early in the game, in compliance with the precept: develop knights before bishops! One reason for the cogency of this principle is that the knight takes shorter steps than the bishop. It takes longer for him to get to the fighting area. The bishop can sweep the length of the chessboard in one move (notice how the f1-bishop can reach all the way to a6). Where the knight takes a hop, skip and jump to get to b5, the bishop makes it in one leap. Another purpose in developing the knights first is that we are fairly sure where they belong in the opening. We know that they are most effective on certain squares. We are not always certain of the right spot for the bishop. We may want the bishop to command a long diagonal, or we may prefer to have it pin an enemy piece. So: bring out your knights before developing the bishops! At this point you will note that Black must defend his e-pawn before going about his business. There are several ways to protect the pawn. He must evaluate and choose from these possibilities: 2...f6; 2...Q f6; 2...Q e7; 2...B d6; 2...d6; and 2...N c6. How does Black decide on the right move? Must he analyse countless combinations and try to visualize every sort of attack and defence for the next ten or fifteen moves? Let me hasten to assure you that a master does not waste valuable time on futile speculation. Instead, he makes use of a potent secret weapon – positional judgement. Applying it enables him to eliminate from consideration inferior moves, to which the average player devotes much thought. He hardly glances at moves that are obviously violations of principle! Here is what might go through his mind as he selects the right move: 2...f6: “Terrible! My f-pawn occupies a square that should be reserved for the knight and it also blocks the queen’s path along the diagonal. And I’ve moved a pawn when I should be developing pieces.” 2...Q f6: “Bad, since my knight belongs at f6, not the queen. Also, I’m wasting the power of my strongest piece to defend a pawn.” 2...Q e7 : “This shuts the f8-bishop in, while my queen is doing a job which a lesser piece could handle.” 2...B d6: “I’ve developed a piece, but the d-pawn is obstructed, and my c8-bishop may be buried alive.” 2...d6: “Not bad, since it gives the c8-bishop an outlet. But wait – it limits the range of the f8-bishop, and again I’ve moved a pawn when I should be putting pieces to work.” 2...N c6: “Eureka! This must be best, as I have developed a piece to its most suitable square and protected the e-pawn at the same time.”",
+          "summary": "Absolutely the best move on the board.  The knight develops with a threat – attack on a pawn.",
+          "keyPrinciples": [
+            "Control the center",
+            "Develop pieces",
+            "Knights before bishops"
+          ]
+        }
+      },
+      "black": {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "from": "b8",
+        "to": "c6",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "explanation": {
+          "original": "Without going into tedious analysis, Black picks out the best possible move. He follows the advice of the Frenchman who said, “Sortez les pièces!”. He brings a piece out and saves the e-pawn without any loss of time. I would caution you that this and other maxims are not to be blindly followed. In chess, as in life, rules must often be swept aside. In general, though, the principles governing sound chess play do make wonderful guideposts, especially in the opening, the middlegame and the ending!",
+          "summary": "Without going into tedious analysis, Black picks out the best possible move.  He follows the advice of the Frenchman who said, “Sortez les pièces.",
+          "keyPrinciples": []
+        }
+      }
+    },
+    {
+      "moveNumber": 3,
+      "white": {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "from": "f1",
+        "to": "c4",
+        "piece": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+        "diagramId": "diagram-2",
+        "explanation": {
+          "original": "“The best attacking piece is the king’s bishop,” says Tarrasch, so White puts this piece to work and clears the way for early castling. The bishop seizes a valuable diagonal in the centre and attacks Black’s f7-pawn. This pawn is particularly vulnerable as it is guarded by one piece only – the king. It is not unusual, even early in the game, to sacrifice a piece for this pawn, so that the king in capturing it is uprooted, driven into the open and exposed to a violent attack.",
+          "summary": "“The best attacking piece is the king’s bishop,” says Tarrasch, so White puts this piece to work and clears the way for early castling.  The bishop seizes a valuable diagonal in the centre and attacks Black’s f7-pawn.",
+          "keyPrinciples": []
+        }
+      },
+      "black": {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "from": "f8",
+        "to": "c5",
+        "piece": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "explanation": {
+          "original": "Is this the most suitable square for the bishop? Let us look at the alternatives: 3...B b4: Inferior, because Black’s bishop takes no part in the struggle for control of the centre and has little scope here. 3...B d6: Poor, since the d-pawn is blocked, and the other bishop may have trouble coming out. 3...B e7: Not too bad, because the bishop looks out on two diagonals and is well placed for defence. At e7 the bishop has made only one step forward, but it has been developed once it has left the back rank. The important thing to remember is that every piece must be put in motion. The strongest developing move is 3...B c5. On this excellent square the bishop commands an important diagonal, exerts pressure on the centre and attacks a weak pawn. This deployment conforms to two golden rules for opening play: Place each piece as quickly as possible on the square where it is most effective. Move each piece only once in the opening.",
+          "summary": "Is this the most suitable square for the bishop.  Let us look at the alternatives: 3.",
+          "keyPrinciples": [
+            "Control the center",
+            "Develop pieces",
+            "Exploit pins"
+          ]
+        }
+      }
+    },
+    {
+      "moveNumber": 4,
+      "white": {
+        "san": "c3",
+        "uci": "c2c3",
+        "from": "c2",
+        "to": "c3",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+        "diagramId": "diagram-3",
+        "explanation": {
+          "original": "White’s primary object is to establish two pawns in the centre and with this move he intends to support an advance of the d-pawn. After 5 d4, attacking bishop and pawn, Black must reply 5...exd4. The recapture by 6 cxd4 leaves White with two pawns in control of the centre. His secondary aim is to bring the queen to b3, intensifying the pressure on the f7-pawn. These are its virtues, but there are drawbacks to 4 c3: In the opening, pieces not pawns should be moved. In advancing to c3, the pawn occupies a square that should be reserved for the b1-knight.",
+          "summary": "White’s primary object is to establish two pawns in the centre and with this move he intends to support an advance of the d-pawn.  After 5 d4, attacking bishop and pawn, Black must reply 5.",
+          "keyPrinciples": [
+            "Control the center",
+            "Don't weaken king's pawn shield"
+          ]
+        }
+      },
+      "black": {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "from": "d8",
+        "to": "e7",
+        "piece": "q",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k1nr/ppppqppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+        "explanation": {
+          "original": "Very good! Black develops a piece while parrying the threat. If White persists in playing 5 d4, the continuation 5...exd4 6 cxd4 Q xe4+ wins a pawn. The capture with check gives White no time to recover the pawn, and an extra pawn, everything else being equal, is enough to win the game.",
+          "summary": "Black develops a piece while parrying the threat.  If White persists in playing 5 d4, the continuation 5.",
+          "keyPrinciples": [
+            "Develop pieces",
+            "Develop with threats"
+          ]
+        }
+      }
+    },
+    {
+      "moveNumber": 5,
+      "white": {
+        "san": "O-O",
+        "uci": "e1g1",
+        "from": "e1",
+        "to": "g1",
+        "piece": "k",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": "kingside",
+        "fenAfter": "r1b1k1nr/ppppqppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 2 5",
+        "explanation": {
+          "original": "White postpones the advance of the d-pawn and moves his king to a safer place. Castle early in the game, preferably on the kingside.",
+          "summary": "White postpones the advance of the d-pawn and moves his king to a safer place.  Castle early in the game, preferably on the kingside.",
+          "keyPrinciples": [
+            "Castle early",
+            "Don't weaken king's pawn shield"
+          ]
+        }
+      },
+      "black": {
+        "san": "d6",
+        "uci": "d7d6",
+        "from": "d7",
+        "to": "d6",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k1nr/ppp1qppp/2np4/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 0 6",
+        "explanation": {
+          "original": "Strengthens the centre and supports the e-pawn and bishop. Now the c8-bishop can get into the game.",
+          "summary": "Strengthens the centre and supports the e-pawn and bishop.  Now the c8-bishop can get into the game.",
+          "keyPrinciples": []
+        }
+      }
+    },
+    {
+      "moveNumber": 6,
+      "white": {
+        "san": "d4",
+        "uci": "d2d4",
+        "from": "d2",
+        "to": "d4",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k1nr/ppp1qppp/2np4/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 6",
+        "explanation": {
+          "original": "With the hope that Black will exchange pawns. This would leave White with an impressive line-up in the centre, while the c3-square is then available for his knight. If now 6...exd4 7 cxd4 Q xe4, White punishes the pawn-snatching by 8 R e1 pinning the queen.",
+          "summary": "With the hope that Black will exchange pawns.  This would leave White with an impressive line-up in the centre, while the c3-square is then available for his knight.",
+          "keyPrinciples": [
+            "Exploit pins"
+          ]
+        }
+      },
+      "black": {
+        "san": "Bb6",
+        "uci": "c5b6",
+        "from": "c5",
+        "to": "b6",
+        "piece": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k1nr/ppp1qppp/1bnp4/4p3/2BPP3/2P2N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+        "explanation": {
+          "original": "But Black need not capture! Now that his e-pawn is secure, the bishop simply retreats, still bearing down on the white centre from its new position. Despite its formidable appearance, White’s pawn-centre is shaky. The d-pawn is attacked three times, and White must keep a triple guard on it while trying to complete his development. On 7 Q b3, which he contemplated earlier, the queen’s protection is removed, while on 7 N bd2 it is cut off. Meanwhile White is faced with the threat of 7...B g4 pinning and thereby rendering useless one of the pawn’s supports. Before committing himself to a definite course of action, White sets a little trap:",
+          "summary": "But Black need not capture.  Now that his e-pawn is secure, the bishop simply retreats, still bearing down on the white centre from its new position.",
+          "keyPrinciples": [
+            "Develop with threats",
+            "Exploit pins"
+          ]
+        }
+      }
+    },
+    {
+      "moveNumber": 7,
+      "white": {
+        "san": "a4",
+        "uci": "a2a4",
+        "from": "a2",
+        "to": "a4",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k1nr/ppp1qppp/1bnp4/4p3/P1BPP3/2P2N2/1P3PPP/RNBQ1RK1 b kq - 0 7",
+        "diagramId": "diagram-4",
+        "explanation": {
+          "original": "A tricky move, but an illogical one. White threatens an attack on the bishop by 8 a5. If then 8....B xa5, 9 d5 strikes at the knight protecting the bishop. After the reply 9...N d8, White captures by 10 R xa5, winning a piece. Should Black, after 8 a5, play 8...N xa5, the continuation 9 R xa5 B xa5 10 Q a4+ nets White two pieces for a rook. But what right has White to play combinations when his development is so backward? An attack such as he initiates here is premature and should not succeed. Develop all your pieces before starting any combinations!",
+          "summary": "A tricky move, but an illogical one.  White threatens an attack on the bishop by 8 a5.",
+          "keyPrinciples": [
+            "Develop pieces",
+            "Develop with threats"
+          ]
+        }
+      },
+      "black": {
+        "san": "a6",
+        "uci": "a7a6",
+        "from": "a7",
+        "to": "a6",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k1nr/1pp1qppp/pbnp4/4p3/P1BPP3/2P2N2/1P3PPP/RNBQ1RK1 w kq - 0 8",
+        "explanation": {
+          "original": "Black prepares a retreat for his bishop. This does not violate the precept about making unnecessary pawn moves in the opening. Development is not meant to be routine or automatic; threats must always be countered first. If more justification is needed, consider that Black’s loss of time is compensated for by White’s fruitless 7 a4 move.",
+          "summary": "Black prepares a retreat for his bishop.  This does not violate the precept about making unnecessary pawn moves in the opening.",
+          "keyPrinciples": [
+            "Develop with threats"
+          ]
+        }
+      }
+    },
+    {
+      "moveNumber": 8,
+      "white": {
+        "san": "a5",
+        "uci": "a4a5",
+        "from": "a4",
+        "to": "a5",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k1nr/1pp1qppp/pbnp4/P3p3/2BPP3/2P2N2/1P3PPP/RNBQ1RK1 b kq - 0 8",
+        "explanation": {
+          "original": "There is just a wee chance that Black will be tempted to take the pawn.",
+          "summary": "There is just a wee chance that Black will be tempted to take the pawn.",
+          "keyPrinciples": []
+        }
+      },
+      "black": {
+        "san": "Ba7",
+        "uci": "b6a7",
+        "from": "b6",
+        "to": "a7",
+        "piece": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k1nr/bpp1qppp/p1np4/P3p3/2BPP3/2P2N2/1P3PPP/RNBQ1RK1 w kq - 1 9",
+        "explanation": {
+          "original": "But Black does not bite!",
+          "summary": "But Black does not bite.",
+          "keyPrinciples": []
+        }
+      }
+    },
+    {
+      "moveNumber": 9,
+      "white": {
+        "san": "h3",
+        "uci": "h2h3",
+        "from": "h2",
+        "to": "h3",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k1nr/bpp1qppp/p1np4/P3p3/2BPP3/2P2N1P/1P3PP1/RNBQ1RK1 b kq - 0 9",
+        "diagramId": "diagram-5",
+        "explanation": {
+          "original": "A coffee-house move! Weak players make this move instinctively in dire dread of having a piece pinned. It is better to submit to the pin – a temporary inconvenience – than to prevent it by a move that loosens the position of the pawns defending the king and weakens the structure permanently. Playing h3 or g3 after castling creates an organic weakness that can never be remedied, as a pawn once advanced cannot retreat, and the position, once altered, cannot be restored. The pawn that has moved forward itself becomes a target for direct attack, while the square it guarded earlier (here it is g3) becomes a landing field for the enemy’s troops. “You should never, unless of necessity or to gain an advantage, move the pawns in front of the castled king,” says Tarrasch, “for each pawn move loosens the position.” Alekhine expresses it even more strongly: “Always try to keep the three pawns in front of your castled king on their original squares as long as possible.” Black can now speculate on breaking up White’s kingside by removing the h3-pawn, even at the cost of a piece. The recapture tears open the g-file and exposes White’s king to attack. This plan is of course not to be put into action until more pieces are brought into play.",
+          "summary": "A coffee-house move.  Weak players make this move instinctively in dire dread of having a piece pinned.",
+          "keyPrinciples": [
+            "Castle early",
+            "Don't weaken king's pawn shield",
+            "Exploit pins"
+          ]
+        }
+      },
+      "black": {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "from": "g8",
+        "to": "f6",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k2r/bpp1qppp/p1np1n2/P3p3/2BPP3/2P2N1P/1P3PP1/RNBQ1RK1 w kq - 1 10",
+        "explanation": {
+          "original": "The knight swings into the fray with an attack on the e-pawn. The move is excellent and conforms with a useful general principle: Develop with a threat whenever possible! Remember that to meet the threat the opponent must drop whatever else he is doing.",
+          "summary": "The knight swings into the fray with an attack on the e-pawn.  The move is excellent and conforms with a useful general principle: Develop with a threat whenever possible.",
+          "keyPrinciples": [
+            "Develop with threats"
+          ]
+        }
+      }
+    },
+    {
+      "moveNumber": 10,
+      "white": {
+        "san": "dxe5",
+        "uci": "d4e5",
+        "from": "d4",
+        "to": "e5",
+        "piece": "p",
+        "captured": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k2r/bpp1qppp/p1np1n2/P3P3/2B1P3/2P2N1P/1P3PP1/RNBQ1RK1 b kq - 0 10",
+        "explanation": {
+          "original": "White exchanges, and opens up lines for his pieces. Unfortunately this reacts in Black’s favour, in accordance with the rule in these cases: Open lines are to the advantage of the player whose development is superior.",
+          "summary": "White exchanges, and opens up lines for his pieces.  Unfortunately this reacts in Black’s favour, in accordance with the rule in these cases: Open lines are to the advantage of the player whose development is superior.",
+          "keyPrinciples": [
+            "Develop pieces",
+            "Open lines favor better development"
+          ]
+        }
+      },
+      "black": {
+        "san": "Nxe5",
+        "uci": "c6e5",
+        "from": "c6",
+        "to": "e5",
+        "piece": "n",
+        "captured": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k2r/bpp1qppp/p2p1n2/P3n3/2B1P3/2P2N1P/1P3PP1/RNBQ1RK1 w kq - 0 11",
+        "explanation": {
+          "original": "Much stronger than taking with the pawn. The knight on e5, beautifully centralized, radiates power in every direction (something a pawn cannot do). The disappearance of White’s d-pawn has benefited Black’s bishop, hidden away at a7. Its range has been extended, so that it now controls the whole of the long diagonal leading to White’s f2-pawn – and the king is just behind the pawn! What shall White do now? He has done nothing to relieve the plight of his e-pawn – it is still attacked by one of Black’s knights, while his bishop is threatened by the other.",
+          "summary": "Much stronger than taking with the pawn.  The knight on e5, beautifully centralized, radiates power in every direction (something a pawn cannot do).",
+          "keyPrinciples": [
+            "Develop with threats",
+            "Centralized pieces are powerful"
+          ]
+        }
+      }
+    },
+    {
+      "moveNumber": 11,
+      "white": {
+        "san": "Nxe5",
+        "uci": "f3e5",
+        "from": "f3",
+        "to": "e5",
+        "piece": "n",
+        "captured": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k2r/bpp1qppp/p2p1n2/P3N3/2B1P3/2P4P/1P3PP1/RNBQ1RK1 b kq - 0 11",
+        "diagramId": "diagram-6",
+        "explanation": {
+          "original": "This looks plausible, as White gets rid of a powerfully placed piece, but in making this exchange, White’s own f3-knight, the best defender of the castled position , also comes off the board. The importance of holding on to the knight in such situations was pointed out by Steinitz more than seventy years ago, when he said, “Three unmoved pawns on the kingside in conjunction with a minor piece form a strong bulwark against an attack on that wing.” Tarrasch attests to the valuable properties of the f3-knight with a simple emphatic statement: “A knight at f3 [f6 for Black] is the best defence of a castled position on the kingside.”",
+          "summary": "This looks plausible, as White gets rid of a powerfully placed piece, but in making this exchange, White’s own f3-knight, the best defender of the castled position , also comes off the board.  The importance of holding on to the knight in such situations was pointed out by Steinitz more than seventy years ago, when he said, “Three unmoved pawns on the kingside in conjunction with a minor piece form a strong bulwark against an attack on that wing.",
+          "keyPrinciples": [
+            "Castle early",
+            "Don't weaken king's pawn shield"
+          ]
+        }
+      },
+      "black": {
+        "san": "Qxe5",
+        "uci": "e7e5",
+        "from": "e7",
+        "to": "e5",
+        "piece": "q",
+        "captured": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k2r/bpp2ppp/p2p1n2/P3q3/2B1P3/2P4P/1P3PP1/RNBQ1RK1 w kq - 0 12",
+        "explanation": {
+          "original": "Observe that White’s knight has disappeared completely from the board, but Black’s knight has been replaced by another piece. This new piece, the queen, is magnificently posted at e5. She dominates the centre, bears down on the hapless e-pawn, and is poised for quick action on any part of the board. How does White solve the problems posed by the position of the menacing queen and the attacks on his e-pawn? He would love to dislodge the queen by 12 f4, but unfortunately the move is illegal. Can he save the pawn?",
+          "summary": "Observe that White’s knight has disappeared completely from the board, but Black’s knight has been replaced by another piece.  This new piece, the queen, is magnificently posted at e5.",
+          "keyPrinciples": []
+        }
+      }
+    },
+    {
+      "moveNumber": 12,
+      "white": {
+        "san": "Nd2",
+        "uci": "b1d2",
+        "from": "b1",
+        "to": "d2",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1b1k2r/bpp2ppp/p2p1n2/P3q3/2B1P3/2P4P/1P1N1PP1/R1BQ1RK1 b kq - 1 12",
+        "diagramId": "diagram-7",
+        "explanation": {
+          "original": "Desperately hoping that Black will snatch up the pawn by 12...N xe4, when there would follow 13 N xe4 Q xe4 14 R el, and the pin wins the queen. But Black is not interested in grabbing pawns. His positional superiority is great enough to justify looking for a combination that will conclusively force a win. His bishops exert terrific pressure on their respective diagonals (even though one bishop is still undeveloped!). Each of them attacks a pawn shielding the king. Black’s queen is ready to swing over to the kingside, while the knight can leap in if more help is needed. Black controls the centre, a condition that, Capablanca says, is essential for a successful attack against the king. In short, Black is entitled to a winning combination as reward for his methodical positional play. The question is: is there a target available for the explosion of this pent-up power?",
+          "summary": "Desperately hoping that Black will snatch up the pawn by 12. N xe4, when there would follow 13 N xe4 Q xe4 14 R el, and the pin wins the queen.",
+          "keyPrinciples": [
+            "Control the center",
+            "Exploit pins",
+            "Centralized pieces are powerful"
+          ]
+        }
+      },
+      "black": {
+        "san": "Bxh3",
+        "uci": "c8h3",
+        "from": "c8",
+        "to": "h3",
+        "piece": "b",
+        "captured": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/bpp2ppp/p2p1n2/P3q3/2B1P3/2P4b/1P1N1PP1/R1BQ1RK1 w kq - 0 13",
+        "explanation": {
+          "original": "Yes, indeed! The h-pawn, which innocently moved to h3 to prevent a pin! Black removes the offending pawn – fit punishment for the crime of weakening White’s position and betraying his king.",
+          "summary": "The h-pawn, which innocently moved to h3 to prevent a pin.  Black removes the offending pawn – fit punishment for the crime of weakening White’s position and betraying his king.",
+          "keyPrinciples": [
+            "Don't weaken king's pawn shield",
+            "Exploit pins"
+          ]
+        }
+      }
+    },
+    {
+      "moveNumber": 13,
+      "white": {
+        "san": "gxh3",
+        "uci": "g2h3",
+        "from": "g2",
+        "to": "h3",
+        "piece": "p",
+        "captured": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/bpp2ppp/p2p1n2/P3q3/2B1P3/2P4P/1P1N1P2/R1BQ1RK1 b kq - 0 13",
+        "explanation": {
+          "original": "White must capture the bishop or be a pawn down with nothing to show for it.",
+          "summary": "White must capture the bishop or be a pawn down with nothing to show for it.",
+          "keyPrinciples": []
+        }
+      },
+      "black": {
+        "san": "Qg3+",
+        "uci": "e5g3",
+        "from": "e5",
+        "to": "g3",
+        "piece": "q",
+        "isCheck": true,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/bpp2ppp/p2p1n2/P7/2B1P3/2P3qP/1P1N1P2/R1BQ1RK1 w kq - 1 14",
+        "explanation": {
+          "original": "A crashing entrance! Notice how Black has exploited the two main defects of 9 h3. He captured the h-pawn itself and utilized the g3-square, weakened by its advance, as a point of invasion.",
+          "summary": "A crashing entrance.  Notice how Black has exploited the two main defects of 9 h3.",
+          "keyPrinciples": []
+        }
+      }
+    },
+    {
+      "moveNumber": 14,
+      "white": {
+        "san": "Kh1",
+        "uci": "g1h1",
+        "from": "g1",
+        "to": "h1",
+        "piece": "k",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/bpp2ppp/p2p1n2/P7/2B1P3/2P3qP/1P1N1P2/R1BQ1R1K b kq - 2 14",
+        "explanation": {
+          "original": "White may not take the queen, as his f-pawn is pinned.",
+          "summary": "White may not take the queen, as his f-pawn is pinned.",
+          "keyPrinciples": [
+            "Exploit pins"
+          ]
+        }
+      },
+      "black": {
+        "san": "Qxh3+",
+        "uci": "g3h3",
+        "from": "g3",
+        "to": "h3",
+        "piece": "q",
+        "captured": "p",
+        "isCheck": true,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/bpp2ppp/p2p1n2/P7/2B1P3/2P4q/1P1N1P2/R1BQ1R1K w kq - 0 15",
+        "explanation": {
+          "original": "Black destroys another defending pawn, further exposing the king.",
+          "summary": "Black destroys another defending pawn, further exposing the king.",
+          "keyPrinciples": []
+        }
+      }
+    },
+    {
+      "moveNumber": 15,
+      "white": {
+        "san": "Kg1",
+        "uci": "h1g1",
+        "from": "h1",
+        "to": "g1",
+        "piece": "k",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/bpp2ppp/p2p1n2/P7/2B1P3/2P4q/1P1N1P2/R1BQ1RK1 b kq - 1 15",
+        "explanation": {
+          "original": "White’s only move. In return for the sacrificed bishop, Black has two pawns and the attack.",
+          "summary": "White’s only move.  In return for the sacrificed bishop, Black has two pawns and the attack.",
+          "keyPrinciples": []
+        }
+      },
+      "black": {
+        "san": "Ng4",
+        "uci": "f6g4",
+        "from": "f6",
+        "to": "g4",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/bpp2ppp/p2p4/P7/2B1P1n1/2P4q/1P1N1P2/R1BQ1RK1 w kq - 2 16",
+        "explanation": {
+          "original": "Threatens mate on the move. White must guard against the threat at h2 or give his king a flight-square. If he tries to give his king room by 16R e1, he falls into 16...B xf2#. Hence...",
+          "summary": "Threatens mate on the move.  White must guard against the threat at h2 or give his king a flight-square.",
+          "keyPrinciples": []
+        }
+      }
+    },
+    {
+      "moveNumber": 16,
+      "white": {
+        "san": "Nf3",
+        "uci": "d2f3",
+        "from": "d2",
+        "to": "f3",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/bpp2ppp/p2p4/P7/2B1P1n1/2P2N1q/1P3P2/R1BQ1RK1 b kq - 3 16",
+        "diagramId": "diagram-8",
+        "explanation": {
+          "original": "To guard h2 and stop mate by the queen. How does Black conclude the attack? He reasons it out this way: I have captured two of the pawns near the king. If I can remove the third pawn it will deprive the king of the last shred of protection, and he will be helpless. This last defender, the f-pawn, is attacked by my knight and bishop, and protected by his rook and king. I must either drive off one of the defenders or attack the pawn a third time. Perhaps I can do both!",
+          "summary": "To guard h2 and stop mate by the queen.  How does Black conclude the attack.",
+          "keyPrinciples": [
+            "Don't weaken king's pawn shield"
+          ]
+        }
+      },
+      "black": {
+        "san": "Qg3+",
+        "uci": "h3g3",
+        "from": "h3",
+        "to": "g3",
+        "piece": "q",
+        "isCheck": true,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/bpp2ppp/p2p4/P7/2B1P1n1/2P2Nq1/1P3P2/R1BQ1RK1 w kq - 4 17",
+        "explanation": {
+          "original": "Again exploiting the circumstance that the f-pawn is pinned, Black attacks it with a third piece, the queen.",
+          "summary": "Again exploiting the circumstance that the f-pawn is pinned, Black attacks it with a third piece, the queen.",
+          "keyPrinciples": [
+            "Exploit pins"
+          ]
+        }
+      }
+    },
+    {
+      "moveNumber": 17,
+      "white": {
+        "san": "Kh1",
+        "uci": "g1h1",
+        "from": "g1",
+        "to": "h1",
+        "piece": "k",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/bpp2ppp/p2p4/P7/2B1P1n1/2P2Nq1/1P3P2/R1BQ1R1K b kq - 5 17",
+        "diagramId": "diagram-9",
+        "explanation": {
+          "original": "The king must move to the corner and desert the pawn. Only the rook defends it now, against an attack by queen, knight and bishop. The pawn must fall, and with it the game.",
+          "summary": "The king must move to the corner and desert the pawn.  Only the rook defends it now, against an attack by queen, knight and bishop.",
+          "keyPrinciples": []
+        }
+      },
+      "black": {
+        "san": "Bxf2",
+        "uci": "a7f2",
+        "from": "a7",
+        "to": "f2",
+        "piece": "b",
+        "captured": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r3k2r/1pp2ppp/p2p4/P7/2B1P1n1/2P2Nq1/1P3b2/R1BQ1R1K w kq - 0 18",
+        "explanation": {
+          "original": "Covers the king’s flight-square, g1, and prevents him from returning there in answer to a check.",
+          "summary": "Covers the king’s flight-square, g1, and prevents him from returning there in answer to a check.",
+          "keyPrinciples": []
+        }
+      }
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "diagram-1",
+      "afterMoveIndex": 2,
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+    },
+    {
+      "id": "diagram-2",
+      "afterMoveIndex": 4,
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+    },
+    {
+      "id": "diagram-3",
+      "afterMoveIndex": 6,
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4"
+    },
+    {
+      "id": "diagram-4",
+      "afterMoveIndex": 12,
+      "fen": "r1b1k1nr/ppp1qppp/1bnp4/4p3/P1BPP3/2P2N2/1P3PPP/RNBQ1RK1 b kq - 0 7"
+    },
+    {
+      "id": "diagram-5",
+      "afterMoveIndex": 16,
+      "fen": "r1b1k1nr/bpp1qppp/p1np4/P3p3/2BPP3/2P2N1P/1P3PP1/RNBQ1RK1 b kq - 0 9"
+    },
+    {
+      "id": "diagram-6",
+      "afterMoveIndex": 20,
+      "fen": "r1b1k2r/bpp1qppp/p2p1n2/P3N3/2B1P3/2P4P/1P3PP1/RNBQ1RK1 b kq - 0 11"
+    },
+    {
+      "id": "diagram-7",
+      "afterMoveIndex": 22,
+      "fen": "r1b1k2r/bpp2ppp/p2p1n2/P3q3/2B1P3/2P4P/1P1N1PP1/R1BQ1RK1 b kq - 1 12"
+    },
+    {
+      "id": "diagram-8",
+      "afterMoveIndex": 30,
+      "fen": "r3k2r/bpp2ppp/p2p4/P7/2B1P1n1/2P2N1q/1P3P2/R1BQ1RK1 b kq - 3 16"
+    },
+    {
+      "id": "diagram-9",
+      "afterMoveIndex": 32,
+      "fen": "r3k2r/bpp2ppp/p2p4/P7/2B1P1n1/2P2Nq1/1P3P2/R1BQ1R1K b kq - 5 17"
+    }
+  ]
+}

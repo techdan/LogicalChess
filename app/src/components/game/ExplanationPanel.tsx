@@ -1,16 +1,81 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useGame } from "@/context/GameContext";
+import { usePreviewBoard } from "@/context/PreviewBoardContext";
+import { AnnotatedText } from "./AnnotatedText";
+
+const STORAGE_KEY = "logicalchess-text-mode";
 
 export function ExplanationPanel() {
   const { state, dispatch, currentHalfMove } = useGame();
+  const { hidePreview } = usePreviewBoard();
   const { showFullExplanation, currentMoveIndex } = state;
 
-  if (currentMoveIndex === -1 || !currentHalfMove) {
+  // Text mode: false = modernized (default), true = original
+  const [showOriginalText, setShowOriginalText] = useState(false);
+
+  // Load preference from localStorage on mount
+  useEffect(() => {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored !== null) {
+      setShowOriginalText(stored === "original");
+    }
+  }, []);
+
+  // Clear preview when move changes
+  useEffect(() => {
+    hidePreview();
+  }, [currentMoveIndex, hidePreview]);
+
+  // Save preference to localStorage when changed
+  const handleTextModeChange = (showOriginal: boolean) => {
+    setShowOriginalText(showOriginal);
+    localStorage.setItem(STORAGE_KEY, showOriginal ? "original" : "modern");
+  };
+
+  // Show opening text at starting position
+  if (currentMoveIndex === -1) {
+    const opening = state.game.opening;
+    if (opening) {
+      return (
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <div className="px-4 py-3 bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+            <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-lg">
+              Introduction
+            </h3>
+          </div>
+          <div className="p-4">
+            {opening.annotated ? (
+              <AnnotatedText
+                annotated={opening.annotated}
+                modernizedText={opening.modernized}
+                originalText={opening.original}
+                showOriginal={showOriginalText}
+              />
+            ) : (
+              <div className="prose prose-sm max-w-none text-gray-600 dark:text-gray-300">
+                <p>{opening.original}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-        <p className="text-gray-500 text-center">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <p className="text-gray-500 dark:text-gray-400 text-center">
+          Click a move or use the controls to view explanations
+        </p>
+      </div>
+    );
+  }
+
+  if (!currentHalfMove) {
+    return (
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <p className="text-gray-500 dark:text-gray-400 text-center">
           Click a move or use the controls to view explanations
         </p>
       </div>
@@ -19,27 +84,27 @@ export function ExplanationPanel() {
 
   const { explanation, san } = currentHalfMove;
 
+  // Calculate move number: each full move has 2 half-moves (white + black)
+  const moveNumber = Math.floor(currentMoveIndex / 2) + 1;
+  const isWhiteMove = currentMoveIndex % 2 === 0;
+  const moveNotation = isWhiteMove ? `${moveNumber}. ${san}` : `${moveNumber}... ${san}`;
+
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-      <div className="px-4 py-3 bg-gray-50 border-b border-gray-200">
-        <h3 className="font-semibold text-gray-900 font-mono text-lg">
-          {san}
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="px-4 py-3 bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+        <h3 className="font-semibold text-gray-900 dark:text-gray-100 font-mono text-lg">
+          {moveNotation}
         </h3>
       </div>
 
       <div className="p-4 space-y-4">
-        {/* AI Summary */}
-        <div>
-          <p className="text-gray-700 leading-relaxed">{explanation.summary}</p>
-        </div>
-
         {/* Key Principles */}
         {explanation.keyPrinciples.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {explanation.keyPrinciples.map((principle, index) => (
               <span
                 key={index}
-                className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800"
+                className="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-bold bg-gradient-to-b from-indigo-50 to-indigo-100 text-indigo-900 border border-indigo-200 shadow-sm dark:from-indigo-900 dark:to-indigo-950 dark:text-indigo-100 dark:border-indigo-700 select-none hover:scale-105 transition-transform"
               >
                 {principle}
               </span>
@@ -47,29 +112,52 @@ export function ExplanationPanel() {
           </div>
         )}
 
-        {/* Toggle for full explanation */}
-        <button
-          onClick={() => dispatch({ type: "TOGGLE_EXPLANATION" })}
-          className="flex items-center gap-1 text-sm text-gray-600 hover:text-gray-900 transition-colors"
-        >
-          {showFullExplanation ? (
-            <>
-              <ChevronUp className="w-4 h-4" />
-              Hide full explanation
-            </>
-          ) : (
-            <>
-              <ChevronDown className="w-4 h-4" />
-              Show full explanation
-            </>
-          )}
-        </button>
+        {/* Text Mode Toggle */}
+        <div className="flex items-center justify-end gap-2">
+          <span className="text-xs text-gray-500 dark:text-gray-400">Text style:</span>
+          <div className="flex bg-gray-100 dark:bg-gray-800 p-1 rounded-lg border border-gray-200 dark:border-gray-700" role="group">
+            <button
+              type="button"
+              onClick={() => handleTextModeChange(false)}
+              aria-pressed={!showOriginalText}
+              className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all ${!showOriginalText
+                  ? "bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-100 shadow-sm ring-1 ring-gray-200 dark:ring-gray-600"
+                  : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
+                }`}
+            >
+              Modern
+            </button>
+            <button
+              type="button"
+              onClick={() => handleTextModeChange(true)}
+              aria-pressed={showOriginalText}
+              className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all ${showOriginalText
+                  ? "bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-100 shadow-sm ring-1 ring-gray-200 dark:ring-gray-600"
+                  : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
+                }`}
+            >
+              Original
+            </button>
+          </div>
+        </div>
 
-        {/* Full Original Text */}
-        {showFullExplanation && (
+        {/* Explanation Text (with annotations if available) */}
+        {explanation.annotated ? (
+          <AnnotatedText
+            annotated={explanation.annotated}
+            modernizedText={explanation.modernized}
+            originalText={explanation.original}
+            showOriginal={showOriginalText}
+            alternatives={explanation.alternativeAnalysis}
+          />
+        ) : (
           <div
-            className="prose prose-sm max-w-none pt-4 border-t border-gray-200 text-gray-600"
-            dangerouslySetInnerHTML={{ __html: explanation.original }}
+            className="prose prose-sm max-w-none text-gray-600 dark:text-gray-300"
+            dangerouslySetInnerHTML={{
+              __html: showOriginalText
+                ? explanation.original
+                : explanation.modernized || explanation.original,
+            }}
           />
         )}
       </div>

@@ -82,7 +82,7 @@ function ControlButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+      className="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-slate-700 hover:text-indigo-600 dark:hover:text-indigo-300 active:scale-95 disabled:opacity-40 disabled:pointer-events-none transition-all duration-200 cursor-pointer"
     >
       {children}
     </button>

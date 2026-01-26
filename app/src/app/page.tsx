@@ -8,7 +8,7 @@ const game = gameData as Game;
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
       <Header metadata={game.metadata} />
       <main className="py-6">
         <GameProvider game={game}>

@@ -161,7 +161,7 @@ export function GameProvider({
       currentFen: getFenAtIndex(state.game, state.currentMoveIndex),
       currentHalfMove,
       totalHalfMoves: getTotalHalfMoves(state.game),
-      lastMove: currentHalfMove
+      lastMove: currentHalfMove?.from && currentHalfMove?.to
         ? { from: currentHalfMove.from, to: currentHalfMove.to }
         : null,
     };

@@ -1,6 +1,7 @@
 export interface Game {
   id: number;
   metadata: GameMetadata;
+  opening?: MoveExplanation;      // Intro text shown at starting position
   moves: Move[];
   diagrams: DiagramPosition[];
 }
@@ -40,9 +41,46 @@ export interface HalfMove {
 
 export interface MoveExplanation {
   original: string;
+  modernized: string;
   summary: string;
   keyPrinciples: string[];
   alternatives?: AlternativeMove[];
+  annotated?: AnnotatedExplanation;
+  alternativeAnalysis?: AlternativeAnalysis[];
+  source?: ExplanationSource;
+}
+
+export interface ExplanationSource {
+  hash: string;
+  paragraphs: string[];
+}
+
+export interface AnnotatedExplanation {
+  segments: ExplanationSegment[];
+}
+
+export interface ExplanationSegment {
+  type: "text" | "board" | "clickable";
+  text?: string;              // Legacy: single text field
+  original?: string;          // Original book text for this segment
+  modern?: string;            // Simplified text for this segment
+  board?: BoardVisualization; // Board visualization (for clickable/board types)
+  newParagraph?: boolean;     // If true, start a new paragraph before this segment
+}
+
+export interface BoardVisualization {
+  description: string;
+  fen: string;
+  highlights: string[];
+  arrows?: { from: string; to: string }[];
+}
+
+export interface AlternativeAnalysis {
+  san: string;
+  fullNotation: string;
+  fen: string;
+  assessment: "best" | "good" | "dubious" | "bad";
+  quote: string;
 }
 
 export interface AlternativeMove {

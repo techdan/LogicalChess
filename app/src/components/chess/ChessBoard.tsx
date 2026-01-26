@@ -3,13 +3,20 @@
 import { Chessboard } from "react-chessboard";
 import { useGame } from "@/context/GameContext";
 
+import { useTheme } from "@/context/ThemeContext";
+
 export function ChessBoard() {
   const { currentFen, lastMove } = useGame();
+  const { colorTheme } = useTheme();
 
   const customSquareStyles: Record<string, React.CSSProperties> = {};
 
   if (lastMove) {
-    const highlightColor = "rgba(99, 102, 241, 0.5)"; // Indigo-500 with opacity
+    const highlightColor =
+      colorTheme === "orange"
+        ? "rgba(255, 170, 0, 0.5)" // Golden Orange
+        : "rgba(99, 102, 241, 0.5)"; // Indigo-500
+
     customSquareStyles[lastMove.from] = { backgroundColor: highlightColor };
     customSquareStyles[lastMove.to] = { backgroundColor: highlightColor };
   }
@@ -22,8 +29,8 @@ export function ChessBoard() {
           allowDragging: false,
           boardOrientation: "white",
           squareStyles: customSquareStyles,
-          darkSquareStyle: { backgroundColor: "#64748b" }, // Slate-500
-          lightSquareStyle: { backgroundColor: "#e2e8f0" }, // Slate-200
+          darkSquareStyle: colorTheme === "orange" ? undefined : { backgroundColor: "#64748b" }, // Default vs Slate-500
+          lightSquareStyle: colorTheme === "orange" ? undefined : { backgroundColor: "#e2e8f0" }, // Default vs Slate-200
           animationDurationInMs: 200,
         }}
       />

@@ -65,6 +65,55 @@ function cleanText(text: string): string {
     .trim();
 }
 
+function normalizeApostrophes(text: string): string {
+  // Fix corrupted apostrophes that appear as '?' between word characters.
+  return text.replace(/(?<=\w)\?(?=\w)/g, "'");
+}
+
+function normalizeMojibake(text: string): string {
+  // Fix common mojibake from cp1252/utf-8 mixups.
+  const replacements: Array<[RegExp, string]> = [
+    [/â€™/g, "’"],
+    [/â€œ/g, "“"],
+    [/â€/g, "”"],
+    [/â€˜/g, "‘"],
+    [/â€“/g, "–"],
+    [/â€”/g, "—"],
+    [/â€¦/g, "…"],
+    [/Ã /g, "à"],
+    [/Ã¢/g, "â"],
+    [/Ã§/g, "ç"],
+    [/Ã¨/g, "è"],
+    [/Ã©/g, "é"],
+    [/Ãª/g, "ê"],
+    [/Ã«/g, "ë"],
+    [/Ã®/g, "î"],
+    [/Ã¯/g, "ï"],
+    [/Ã´/g, "ô"],
+    [/Ã¶/g, "ö"],
+    [/Ã¹/g, "ù"],
+    [/Ã»/g, "û"],
+    [/Ã¼/g, "ü"],
+    [/Ãœ/g, "Ü"],
+    [/ÃŸ/g, "ß"],
+  ];
+
+  let result = text;
+  for (const [pattern, replacement] of replacements) {
+    result = result.replace(pattern, replacement);
+  }
+
+  // Targeted fix for the common French quote in this book.
+  result = result.replace(/\?Sortez les pi\?\?ces!\?/g, "“Sortez les pièces!”");
+  result = result.replace(/Sortez les pičces!/g, "Sortez les pièces!");
+
+  return result;
+}
+
+function normalizeText(text: string): string {
+  return normalizeMojibake(normalizeApostrophes(text));
+}
+
 // Convert <i> tags to *asterisks* and clean up other HTML
 function convertItalicsToAsterisks(html: string): string {
   return html
@@ -293,7 +342,7 @@ function extractExplanations(html: string): Map<string, string[]> {
 
       // Extract move from centered paragraph
       let text = replacePieceImages(p.innerHTML);
-      text = cleanText(text);
+      text = normalizeText(cleanText(text));
 
       if (isResultMarker(text)) {
         currentMoveKey = "result";
@@ -310,7 +359,7 @@ function extractExplanations(html: string): Map<string, string[]> {
     } else {
       // Regular paragraph - preserve with italics converted to asterisks
       let text = replacePieceImages(p.innerHTML);
-      text = convertItalicsToAsterisks(text);
+      text = normalizeText(convertItalicsToAsterisks(text));
       if (text.length > 10) {
         currentParagraphs.push(text);
       }

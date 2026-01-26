@@ -1,6 +1,7 @@
 "use client";
 
 import { useGame } from "@/context/GameContext";
+import { useTheme } from "@/context/ThemeContext";
 import { PieceType } from "@/types/game";
 import { useMemo } from "react";
 
@@ -32,7 +33,13 @@ interface CapturedPiecesData {
 
 export function CapturedPieces() {
   const { state } = useGame();
+  const { colorTheme } = useTheme();
   const { game, currentMoveIndex } = state;
+
+  const themeClasses =
+    colorTheme === "orange"
+      ? "text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/30"
+      : "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30";
 
   const capturedData = useMemo((): CapturedPiecesData => {
     const whiteCaptured: PieceType[] = [];
@@ -94,7 +101,7 @@ export function CapturedPieces() {
           ))}
         </div>
         {capturedData.advantage > 0 && (
-          <span className="ml-2 text-indigo-600 dark:text-indigo-400 font-bold text-xs bg-indigo-50 dark:bg-indigo-900/30 px-1.5 py-0.5 rounded">
+          <span className={`ml-2 font-bold text-xs px-1.5 py-0.5 rounded ${themeClasses}`}>
             +{capturedData.advantage}
           </span>
         )}
@@ -103,7 +110,7 @@ export function CapturedPieces() {
       {/* Black's captures (Pieces Black captured -> White pieces) */}
       <div className="flex items-center gap-1">
         {capturedData.advantage < 0 && (
-          <span className="mr-2 text-indigo-600 dark:text-indigo-400 font-bold text-xs bg-indigo-50 dark:bg-indigo-900/30 px-1.5 py-0.5 rounded">
+          <span className={`mr-2 font-bold text-xs px-1.5 py-0.5 rounded ${themeClasses}`}>
             +{Math.abs(capturedData.advantage)}
           </span>
         )}

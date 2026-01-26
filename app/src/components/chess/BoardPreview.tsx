@@ -4,25 +4,38 @@ import { Chessboard } from "react-chessboard";
 import { X } from "lucide-react";
 import { usePreviewBoard } from "@/context/PreviewBoardContext";
 
+import { useTheme } from "@/context/ThemeContext";
+
 export function BoardPreview() {
   const { previewBoard, hidePreview } = usePreviewBoard();
+  const { colorTheme } = useTheme();
 
   if (!previewBoard) {
     return null;
   }
 
+  const highlightColor =
+    colorTheme === "orange"
+      ? "rgba(255, 170, 0, 0.5)" // Golden Orange
+      : "rgba(99, 102, 241, 0.5)"; // Indigo-500
+
+  const arrowColor =
+    colorTheme === "orange"
+      ? "rgba(255, 170, 0, 0.8)"
+      : "rgba(99, 102, 241, 0.8)";
+
   const squareStyles: Record<string, React.CSSProperties> = {};
   for (const square of previewBoard.highlights || []) {
     squareStyles[square] = {
-      backgroundColor: "rgba(99, 102, 241, 0.5)", // Indigo-500
+      backgroundColor: highlightColor,
     };
   }
 
-  // Use Indigo for arrows
+  // Use dynamic color for arrows
   const arrows = (previewBoard.arrows || []).map((arrow) => ({
     startSquare: arrow.from,
     endSquare: arrow.to,
-    color: "rgba(99, 102, 241, 0.8)", // Indigo-500
+    color: arrowColor,
   }));
 
   return (
@@ -51,8 +64,8 @@ export function BoardPreview() {
               borderRadius: "4px",
               boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
             },
-            darkSquareStyle: { backgroundColor: "#64748b" }, // Slate-500
-            lightSquareStyle: { backgroundColor: "#e2e8f0" }, // Slate-200
+            darkSquareStyle: colorTheme === "orange" ? undefined : { backgroundColor: "#64748b" }, // Default vs Slate-500
+            lightSquareStyle: colorTheme === "orange" ? undefined : { backgroundColor: "#e2e8f0" }, // Default vs Slate-200
             animationDurationInMs: 200,
           }}
         />

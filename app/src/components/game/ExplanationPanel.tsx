@@ -8,10 +8,37 @@ import { AnnotatedText } from "./AnnotatedText";
 
 const STORAGE_KEY = "logicalchess-text-mode";
 
+import { useTheme } from "@/context/ThemeContext";
+
 export function ExplanationPanel() {
   const { state, dispatch, currentHalfMove } = useGame();
   const { hidePreview } = usePreviewBoard();
+  const { colorTheme } = useTheme();
   const { showFullExplanation, currentMoveIndex } = state;
+
+  // ... existing hooks ...
+
+  const chipClasses =
+    colorTheme === "orange"
+      ? "bg-gradient-to-b from-orange-50 to-orange-100 text-orange-900 border-orange-200 dark:from-orange-900 dark:to-orange-950 dark:text-orange-100 dark:border-orange-700"
+      : "bg-gradient-to-b from-indigo-50 to-indigo-100 text-indigo-900 border-indigo-200 dark:from-indigo-900 dark:to-indigo-950 dark:text-indigo-100 dark:border-indigo-700";
+
+  const toggleActiveClasses =
+    colorTheme === "orange"
+      ? "bg-white dark:bg-gray-700 text-orange-600 dark:text-orange-100 shadow-sm ring-1 ring-gray-200 dark:ring-gray-600"
+      : "bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-100 shadow-sm ring-1 ring-gray-200 dark:ring-gray-600";
+
+  // ... inside render ...
+
+  // Update Chips:
+  // className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm font-bold border shadow-sm select-none hover:scale-105 transition-transform ${chipClasses}`}
+
+  // Update Toggle:
+  // className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all ${
+  //   !showOriginalText
+  //     ? toggleActiveClasses
+  //     : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
+  // }`}
 
   // Text mode: false = modernized (default), true = original
   const [showOriginalText, setShowOriginalText] = useState(false);
@@ -104,7 +131,7 @@ export function ExplanationPanel() {
             {explanation.keyPrinciples.map((principle, index) => (
               <span
                 key={index}
-                className="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-bold bg-gradient-to-b from-indigo-50 to-indigo-100 text-indigo-900 border border-indigo-200 shadow-sm dark:from-indigo-900 dark:to-indigo-950 dark:text-indigo-100 dark:border-indigo-700 select-none hover:scale-105 transition-transform"
+                className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm font-bold shadow-sm select-none hover:scale-105 transition-transform ${chipClasses}`}
               >
                 {principle}
               </span>
@@ -121,7 +148,7 @@ export function ExplanationPanel() {
               onClick={() => handleTextModeChange(false)}
               aria-pressed={!showOriginalText}
               className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all ${!showOriginalText
-                  ? "bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-100 shadow-sm ring-1 ring-gray-200 dark:ring-gray-600"
+                  ? toggleActiveClasses
                   : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
                 }`}
             >
@@ -132,7 +159,7 @@ export function ExplanationPanel() {
               onClick={() => handleTextModeChange(true)}
               aria-pressed={showOriginalText}
               className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all ${showOriginalText
-                  ? "bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-100 shadow-sm ring-1 ring-gray-200 dark:ring-gray-600"
+                  ? toggleActiveClasses
                   : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
                 }`}
             >

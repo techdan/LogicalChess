@@ -1,5 +1,6 @@
 import { GameMetadata } from "@/types/game";
 import { ThemeToggle } from "./ThemeToggle";
+import { ThemeSelector } from "./ThemeSelector";
 
 interface HeaderProps {
   metadata: GameMetadata;
@@ -28,7 +29,10 @@ export function Header({ metadata }: HeaderProps) {
               </p>
             </div>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <ThemeSelector />
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </header>

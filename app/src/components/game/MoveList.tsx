@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { useGame } from "@/context/GameContext";
+import { useTheme } from "@/context/ThemeContext";
 
 export function MoveList() {
   const { state, dispatch } = useGame();
@@ -71,6 +72,7 @@ export function MoveList() {
   );
 }
 
+
 const MoveButton = React.forwardRef<
   HTMLButtonElement,
   {
@@ -79,13 +81,20 @@ const MoveButton = React.forwardRef<
     onClick: () => void;
   }
 >(({ san, isActive, onClick }, ref) => {
+  const { colorTheme } = useTheme();
+
+  const themeClasses =
+    colorTheme === "orange"
+      ? "border-orange-500 dark:border-orange-400 text-orange-700 dark:text-orange-200"
+      : "border-indigo-500 dark:border-indigo-400 text-indigo-700 dark:text-indigo-200";
+
   return (
     <button
       ref={ref}
       onClick={onClick}
       className={`px-2 py-1 rounded font-mono text-left w-full transition-all cursor-pointer ${isActive
-          ? "bg-white dark:bg-slate-700 border border-indigo-500 dark:border-indigo-400 text-indigo-700 dark:text-indigo-200 font-bold shadow-sm scale-[1.02]"
-          : "hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 border border-transparent"
+        ? `bg-white dark:bg-slate-700 border ${themeClasses} font-bold shadow-sm scale-[1.02]`
+        : "hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 border border-transparent"
         }`}
     >
       {san}

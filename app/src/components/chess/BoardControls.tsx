@@ -9,6 +9,7 @@ import {
   ChevronsRight,
 } from "lucide-react";
 import { useGame } from "@/context/GameContext";
+import { useTheme } from "@/context/ThemeContext";
 
 export function BoardControls() {
   const { state, dispatch, totalHalfMoves } = useGame();
@@ -77,12 +78,19 @@ function ControlButton({
   disabled?: boolean;
   "aria-label": string;
 }) {
+  const { colorTheme } = useTheme();
+
+  const themeHoverClasses =
+    colorTheme === "orange"
+      ? "hover:bg-orange-50 dark:hover:bg-slate-700 hover:text-orange-600 dark:hover:text-orange-300"
+      : "hover:bg-indigo-50 dark:hover:bg-slate-700 hover:text-indigo-600 dark:hover:text-indigo-300";
+
   return (
     <button
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      className="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-slate-700 hover:text-indigo-600 dark:hover:text-indigo-300 active:scale-95 disabled:opacity-40 disabled:pointer-events-none transition-all duration-200 cursor-pointer"
+      className={`p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 ${themeHoverClasses} active:scale-95 disabled:opacity-40 disabled:pointer-events-none transition-all duration-200 cursor-pointer`}
     >
       {children}
     </button>

@@ -44,6 +44,28 @@ Goal: one LLM pass per selected batch that outputs final, render-ready segments.
 3) Codex writes updates into `app/src/data/games/game-01.json`.
 4) Codex reports what changed.
 
+## Shared Codex Annotator (Reusable Script)
+There is now a shared annotator that extracts move and square references, builds clickable segments, and correctly chains variation lines within a paragraph.
+
+Key rule: variation chaining
+- When text lists a sequence like `5 d4, 5...exd4, 6 cxd4`, the annotator advances a variation FEN step-by-step within that paragraph.
+- If the sequence breaks, it resets to the position before the newly referenced move and starts a fresh chain.
+- If a paragraph skips an opponent reply (for example, `7...Na5 8 Bd3 ... 9 b4`), the annotator keeps the same variation FEN and applies the later move from the referenced side.
+
+Key rule: bare SAN detection
+- Bare SAN references without a move number (for example, `Qxe4+` or `Bxf7+`) are now detected anywhere in the paragraph.
+- If a bare SAN appears after a numbered reference, it continues the variation chain; otherwise it anchors to the current position.
+- Trailing check/mate markers (`+` and `#`) are included in the clickable segment so they are not split into separate text.
+
+Recommended commands:
+- Parse or refresh the base game data first: `npx tsx scripts/parse-game2.ts`
+- Annotate with the shared script (safe default): `npx tsx scripts/annotate-game-codex.ts 2`
+- Force a full refresh (useful after annotator fixes): `npx tsx scripts/annotate-game-codex.ts 2 --mode overwrite`
+
+Game-specific wrappers:
+- `npx tsx scripts/annotate-game1-codex.ts`
+- `npx tsx scripts/annotate-game2-codex.ts`
+
 ## Prompt Template (Used Internally by Codex)
 Batch input (JSON):
 ```

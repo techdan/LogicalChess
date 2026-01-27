@@ -140,13 +140,21 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 export function GameProvider({
   children,
   game,
+  initialMoveIndex = -1,
 }: {
   children: ReactNode;
   game: Game;
+  initialMoveIndex?: number;
 }) {
+  const totalHalfMoves = getTotalHalfMoves(game);
+  const clampedInitialIndex = Math.max(
+    -1,
+    Math.min(initialMoveIndex, totalHalfMoves - 1)
+  );
+
   const [state, dispatch] = useReducer(gameReducer, {
     game,
-    currentMoveIndex: -1,
+    currentMoveIndex: clampedInitialIndex,
     isPlaying: false,
     showFullExplanation: false,
   });

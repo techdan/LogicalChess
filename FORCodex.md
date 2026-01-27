@@ -18,12 +18,13 @@ At a high level:
 
 2) Data pipeline
 - `app/scripts/parse-game1.ts` reads the HTML, replaces piece images with letters, and walks the paragraphs.
+- `app/scripts/parse-game2.ts` follows the same approach for Game 2, but keeps Claude/Codex text empty so the UI falls back to the original.
 - A known move list is used to replay the game and generate FENs via chess.js.
-- The output is `app/src/data/games/game-01.json` (metadata, moves, explanations, and diagrams).
+- The output is `app/src/data/games/game-01.json` and `app/src/data/games/game-02.json` (metadata, moves, explanations, and diagrams).
 
 3) App runtime
 - Next.js (App Router) renders the UI.
-- The game JSON is loaded once in `app/src/app/page.tsx`.
+- The game JSON is loaded in `app/src/app/page.tsx`, which now keeps a small "game registry" and switches between games on the client.
 - A React context (`app/src/context/GameContext.tsx`) keeps the current move index, FEN, and derived values.
 - Components render the board, move list, and explanations.
 
@@ -32,7 +33,15 @@ If you want a mental model: the JSON is a script, the context is the stage manag
 ## Code map (how the pieces connect)
 
 - `app/src/app/page.tsx`
-  - Entry point. Loads game data and wraps the viewer in context providers.
+  - Entry point. Holds the selected game id, feeds the header dropdown, and keys `GameProvider` so state resets cleanly when you switch games.
+
+- `app/src/components/layout/Header.tsx`
+  - Now a client component with a compact dropdown in the upper-right game metadata area.
+  - The dropdown is clickable (with a pointer cursor) and lists available games by number.
+
+- `app/scripts/parse-game2.ts`
+  - Builds `game-02.json` from `text00006.html`.
+  - Keeps Claude/Codex fields blank in annotated segments, so the UI gracefully falls back to the original book text.
 
 - `app/src/context/GameContext.tsx`
   - Holds the current move index and derives current FEN and last move.
@@ -108,6 +117,15 @@ This structure lets the UI do something important: keep original and modern text
 - Long paragraphs become walls of text.
 - Split into segments with `newParagraph` flags to keep the reading flow.
 
+5) Switching datasets needs a hard reset
+- When you change games, the move index from the old game can point past the end of the new one.
+- Fix: key the provider (`<GameProvider key={game.id} ... />`) so React remounts it and resets internal state.
+
+6) Variations must advance their own board state
+- A line like "5 d4, 5...exd4, 6 cxd4" is a *variation*, not the mainline.
+- The first version of the Game 2 auto-annotator tried each reference against the mainline position for that move number. When a variation move was illegal there, it fell back to the mainline move (e.g., castling), producing obviously wrong boards.
+- Fix: within each paragraph, maintain a "variation FEN" that chains sequential move references. If the sequence breaks, reset to the position before the referenced move and start a new chain.
+
 ## Common pitfalls (and how to avoid them)
 
 - Mixing react-chessboard v4 and v5 APIs
@@ -137,7 +155,9 @@ This structure lets the UI do something important: keep original and modern text
 ## How to extend the project cleanly
 
 - Add another game
-  - Copy the parser flow, update the known moves list, and output `game-02.json`.
+  - Copy the parser flow, update the known moves list, and output `game-0X.json`.
+  - Add the new JSON to the `games` registry in `app/src/app/page.tsx`.
+  - The header dropdown will pick it up automatically once it is in that registry.
   - Keep explanation hashes so LLM results can be reused across parses.
 
 - Add more clickable boards

@@ -3,10 +3,13 @@
 import { ClickableNotation } from "./ClickableNotation";
 import { AnnotatedExplanation, AlternativeAnalysis } from "@/types/game";
 
+type TextStyle = "original" | "claude" | "codex";
+
 interface AnnotatedTextProps {
   annotated: AnnotatedExplanation;
-  modernizedText?: string;
   originalText?: string;
+  textStyle?: TextStyle;  // "original" | "claude" | "codex"
+  // Legacy props for backward compat:
   showOriginal?: boolean;
   alternatives?: AlternativeAnalysis[];
 }
@@ -24,16 +27,36 @@ function parseItalics(text: string, keyPrefix: string): React.ReactNode[] {
 
 export function AnnotatedText({
   annotated,
-  modernizedText,
   originalText,
+  textStyle = "claude",
   showOriginal = false,
 }: AnnotatedTextProps) {
-  // Helper to get the right text based on toggle
-  const getText = (segment: { text?: string; original?: string; modern?: string }) => {
-    // If segment has original/modern fields, use those
-    if (segment.original || segment.modern) {
-      return showOriginal ? (segment.original || segment.modern || "") : (segment.modern || segment.original || "");
+  // Helper to get the right text based on selected style
+  const getText = (segment: {
+    text?: string;
+    original?: string;
+    modern?: string;
+    claude?: string;
+    codex?: string;
+  }) => {
+    // New style selection (claude/codex/original)
+    if (textStyle === "original") {
+      return segment.original || segment.text || "";
     }
+    if (textStyle === "claude") {
+      return segment.claude || segment.modern || segment.original || segment.text || "";
+    }
+    if (textStyle === "codex") {
+      return segment.codex || segment.modern || segment.original || segment.text || "";
+    }
+
+    // Legacy fallback for showOriginal prop
+    if (segment.original || segment.modern || segment.claude || segment.codex) {
+      return showOriginal
+        ? (segment.original || segment.modern || segment.claude || segment.codex || "")
+        : (segment.claude || segment.codex || segment.modern || segment.original || "");
+    }
+
     // Legacy: fall back to single text field
     return segment.text || "";
   };
@@ -121,7 +144,7 @@ export function AnnotatedText({
   }
 
   // Fallback to plain text if no annotations
-  const textToShow = showOriginal ? originalText : modernizedText;
+  const textToShow = showOriginal ? originalText : originalText;
   return (
     <div
       className="prose prose-sm max-w-none text-gray-600"

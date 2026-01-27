@@ -41,7 +41,6 @@ export interface HalfMove {
 
 export interface MoveExplanation {
   original: string;
-  modernized: string;
   summary: string;
   keyPrinciples: string[];
   alternatives?: AlternativeMove[];
@@ -63,7 +62,9 @@ export interface ExplanationSegment {
   type: "text" | "board" | "clickable";
   text?: string;              // Legacy: single text field
   original?: string;          // Original book text for this segment
-  modern?: string;            // Simplified text for this segment
+  modern?: string;            // Legacy: generic simplified text (deprecated, use claude/codex)
+  claude?: string;            // Claude Sonnet's modernization (5th-grade level)
+  codex?: string;             // Codex's modernization (5th-grade level)
   board?: BoardVisualization; // Board visualization (for clickable/board types)
   newParagraph?: boolean;     // If true, start a new paragraph before this segment
 }

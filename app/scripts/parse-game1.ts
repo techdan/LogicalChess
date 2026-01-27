@@ -3,7 +3,6 @@ import { Chess } from "chess.js";
 import * as fs from "fs";
 import * as path from "path";
 import { createHash } from "crypto";
-import Anthropic from "@anthropic-ai/sdk";
 import {
   Game,
   Move,
@@ -107,6 +106,12 @@ function normalizeMojibake(text: string): string {
   result = result.replace(/\?Sortez les pi\?\?ces!\?/g, "“Sortez les pièces!”");
   result = result.replace(/Sortez les pičces!/g, "Sortez les pièces!");
 
+  // Fix corrupted quotes that appear as "?" around quoted text.
+  // Only convert paired "?" that look like quotes, not real questions.
+  result = result.replace(/\?([^?]{5,}?)\?/g, (_match, inner: string) => {
+    return inner.trim().endsWith("?") ? `?${inner}?` : `"${inner}"`;
+  });
+
   return result;
 }
 
@@ -189,136 +194,9 @@ function buildExplanationLookup(game: Game | null): Map<string, MoveExplanation>
   return lookup;
 }
 
-// Initialize Anthropic client (requires ANTHROPIC_API_KEY env var)
-const anthropic = process.env.ANTHROPIC_API_KEY
-  ? new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
-  : null;
-
-// Use LLM to analyze explanation and generate clickable segments
-async function analyzeExplanationWithLLM(
-  san: string,
-  fen: string,
-  paragraphs: string[]
-): Promise<ExplanationSegment[] | null> {
-  if (!anthropic) {
-    console.warn("Skipping LLM analysis: ANTHROPIC_API_KEY not set");
-    return null;
-  }
-
-  const explanationText = paragraphs.join("\n\n");
-
-  const prompt = `You are analyzing chess move explanations for an interactive learning app.
-
-For move ${san} from position FEN: ${fen}
-
-Analyze this explanation (each paragraph separated by double newline):
----
-${explanationText}
----
-
-Return ONLY a valid JSON array with segments that make ALL board position references clickable.
-
-CRITICAL: Make ANY text referencing board positions clickable:
-
-What to make clickable:
-✅ Move notations: "h6 or a6" → show those pawn positions
-✅ Square references: "on e5 and d4" → highlight those squares
-✅ Piece-square descriptions: "knight on f3" → highlight f3
-✅ Diagonal/file/rank references: "the f1-bishop can reach a6" → show diagonal
-✅ Alternative moves: "2...f6: 'Terrible!'" → show position after f6
-✅ Lists of squares: "c5, d5, e5 and f5" → highlight all four
-✅ Position descriptions with specific squares
-
-What NOT to make clickable:
-❌ Generic text: "This is an excellent move"
-❌ Abstract concepts without specific squares: "control the center"
-
-Each segment structure:
-{
-  "type": "text" | "clickable",
-  "original": "Original book text for this segment",
-  "modern": "5th-grade simplified version",
-  "board": {  // only for clickable type
-    "description": "Caption describing the visualization",
-    "fen": "position FEN (apply moves from base FEN: ${fen})",
-    "highlights": ["f3", "e5", "d4"],
-    "arrows": [{"from": "f3", "to": "e5"}]
-  },
-  "newParagraph": true  // if this starts a new paragraph (not first segment)
-}
-
-Modernization rules:
-- Use 5th-grade vocabulary
-- Keep ALL chess details intact
-- Use *asterisks* for emphasis (already present in input)
-- Mark paragraph breaks with newParagraph: true
-
-IMPORTANT:
-- Split explanation at paragraph boundaries (double newlines in input)
-- First segment in each paragraph should have newParagraph: true (except very first segment)
-- Keep clickable text natural - don't split mid-sentence unless position changes
-- Generate accurate FEN by applying moves from the base position
-- Return ONLY the JSON array, no other text
-
-Example output format:
-[
-  {
-    "type": "text",
-    "original": "This is an excellent opening move.",
-    "modern": "This is a great opening move."
-  },
-  {
-    "type": "clickable",
-    "original": "h6 or a6",
-    "modern": "h6 or a6",
-    "board": {
-      "description": "Bad moves: h6 and a6 don't develop pieces",
-      "fen": "rnbqkbnr/pppppp1p/7p/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-      "highlights": ["h6", "a6"],
-      "arrows": []
-    }
-  },
-  {
-    "type": "text",
-    "original": "These moves are bad.",
-    "modern": "These moves are bad.",
-    "newParagraph": true
-  }
-]`;
-
-  try {
-    console.log(`Analyzing ${san} with LLM...`);
-    const message = await anthropic.messages.create({
-      model: "claude-haiku-4-20250604",
-      max_tokens: 4096,
-      messages: [
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
-    });
-
-    const responseText = message.content[0].type === "text"
-      ? message.content[0].text
-      : "";
-
-    // Extract JSON from response (handle markdown code blocks)
-    let jsonText = responseText.trim();
-    if (jsonText.startsWith("```json")) {
-      jsonText = jsonText.replace(/^```json\s*/, "").replace(/\s*```$/, "");
-    } else if (jsonText.startsWith("```")) {
-      jsonText = jsonText.replace(/^```\s*/, "").replace(/\s*```$/, "");
-    }
-
-    const segments = JSON.parse(jsonText) as ExplanationSegment[];
-    console.log(`✓ Generated ${segments.length} segments for ${san}`);
-    return segments;
-  } catch (error) {
-    console.error(`Failed to analyze ${san}:`, error);
-    return null;
-  }
-}
+// NOTE: LLM annotation is NOT done in this script via API calls.
+// Instead, spawn Task agents in conversation to annotate moves.
+// See claude-annotation.md for the workflow.
 
 // Extract explanations preserving paragraph structure
 function extractExplanations(html: string): Map<string, string[]> {
@@ -414,15 +292,13 @@ async function buildExplanation(
       : null;
   const canReuse = previous && previousHash === source.hash;
 
-  let annotatedSegments: ExplanationSegment[] | null = null;
+  // Preserve previous annotated segments if hash matches (from Task agent annotations)
+  let annotatedSegments: ExplanationSegment[];
   if (canReuse && previous?.annotated) {
     annotatedSegments = previous.annotated.segments;
-  } else if (originalParagraphs.length > 0) {
-    annotatedSegments = await analyzeExplanationWithLLM(
-      san,
-      fenAfter,
-      originalParagraphs
-    );
+  } else {
+    // Create basic paragraph segments (will be enhanced by Task agents later)
+    annotatedSegments = createSegmentsFromParagraphs(originalParagraphs, modernizedParagraphs);
   }
 
   const modernized = canReuse && previous?.modernized
@@ -435,8 +311,7 @@ async function buildExplanation(
     summary: generateSummary(originalText),
     keyPrinciples: extractPrinciples(originalText),
     annotated: {
-      segments: annotatedSegments
-        || createSegmentsFromParagraphs(originalParagraphs, modernizedParagraphs),
+      segments: annotatedSegments,
     },
     source,
   };

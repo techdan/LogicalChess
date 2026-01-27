@@ -469,7 +469,9 @@ interface AnnotatedExplanation {
 interface ExplanationSegment {
   type: 'text' | 'clickable';    // 'clickable' = text that shows a board when clicked
   original: string;              // Original book text for this segment
-  modern: string;                // Simplified 5th-grade text for this segment
+  claude?: string;               // Claude Sonnet's 5th-grade modernization
+  codex?: string;                // Codex's 5th-grade modernization
+  modern?: string;               // Legacy: generic modernization (deprecated)
   board?: BoardVisualization;    // Only for 'clickable' type
   newParagraph?: boolean;        // If true, start a new <p> before this segment
 }
@@ -492,10 +494,11 @@ interface AlternativeAnalysis {
 
 **Key Design Decision: Parallel Text Segments**
 
-Each segment contains BOTH original and modern text, with board data shared:
-- Identifies clickable regions once, applies to both text versions
+Each segment contains THREE text versions (original, claude, codex), with board data shared:
+- Identifies clickable regions once, applies to all text versions
 - Toggle switches which text field to render
-- Ensures original/modern stay aligned by concept
+- Ensures all three versions stay aligned by concept
+- Allows direct quality comparison between Claude and Codex annotations
 
 **Paragraph Structure Preservation**
 
@@ -537,22 +540,51 @@ The parser automatically preserves the original book's paragraph structure:
 }
 ```
 
+**Board Context Rules**
+- Default to full game positions for boards (use the real FEN after the referenced move/line).
+- Use simplified/minimal boards ONLY for abstract comparisons (e.g., center vs edge), and treat that as the exception.
+- Prefer highlights/arrows to focus attention rather than removing pieces from the position.
+
+**Multi-move Segmentation Rule**
+- If a sentence references multiple moves/plies, split it into separate segments (one per move) with its own board for each step.
+- Do not compress multi-move lines into a single clickable segment.
+
+**Clickable Move Rule**
+- Every move notation shown in text must be clickable (SAN, move numbers, or “...”, e.g., “8...Bxa5”, “9 d5”, “10 Qa4+”).
+- Walk the reader through every described step (no implied moves left unshown). If the text describes a sequence (e.g., pawn trade), include clickable steps that show each move in the line.
+- Any explicit board reference should be clickable, even without notation:
+  - Square mentions like “guard h2” or “the g3-square”
+  - Piece/pawn square claims like “bishop on a7” or “queen at e5”
+  - Pawn/piece file references like “the f-pawn” (infer the correct square from the position, e.g., f2/f7)
+  - Concrete attack/defense claims on a named target (e.g., “the f-pawn is attacked by ... and defended by ...”)
+
+**Progressive Position Rule**
+- When a sentence describes a sequence and then a resulting position (e.g., “After the trade, White has a strong center”), the board for the result must show the position AFTER the preceding steps, not the current position.
+- In other words: each board should reflect the most recent step described in the text, progressing forward through the line.
+
 **New Components:**
 - `MiniBoard.tsx` - Small (120-150px) board with highlights via `customSquareStyles`
 - `AlternativesPanel.tsx` - Grid of alternative moves with mini-boards and assessment badges
 - `AnnotatedText.tsx` - Renders explanation with inline board visualizations
 
-#### Feature 2: Modernized Text Toggle
-Provide a simplified, 5th-grade-readable version of explanations.
+#### Feature 2: Modernized Text Toggle (3-Way)
+Provide simplified, 5th-grade-readable versions of explanations from two different annotation approaches.
 
 **Requirements:**
 - Remove archaic phrases: "in compliance with the precept", "cogency of this principle"
 - Use simple words: "because" not "since", "helps" not "facilitates"
 - Keep ALL chess details and thought process intact
 - Target: 5th grade reading level (~10-11 years old)
-- Default: Show modernized text
-- Toggle: Switch between "Modern" (default) and "Original"
+- Default: Show Claude's modernization
+- Toggle: Switch between "Claude" | "Codex" | "Original"
 - Persist preference in localStorage
+
+**Three Text Styles:**
+1. **Original** - Irving Chernev's original 1957 book text
+2. **Claude** - Claude Sonnet's modernization (5th-grade level)
+3. **Codex** - Codex's modernization (5th-grade level)
+
+This allows direct comparison of annotation quality between LLMs.
 
 **Example transformation:**
 - **Original**: "The knight comes into play early in the game, in compliance with the precept: develop knights before bishops! One reason for the cogency of this principle is that the knight takes shorter steps than the bishop."
@@ -570,11 +602,14 @@ interface MoveExplanation {
 }
 ```
 
-**Parser Updates (`parse-game1.ts`):**
-1. Add `modernizeText(original: string): string` function
-2. Add `parseExplanationAnnotations(text: string, fenBefore: string)` function
-3. Extract alternative moves and generate FENs with chess.js
-4. Map assessment words: "Terrible!" → bad, "Eureka!" → best
+**Annotation Workflow:**
+1. Run `npx tsx scripts/parse-game1.ts` to extract base structure (no LLM)
+2. In conversation, request: "Generate Claude annotations for moves X-Y"
+3. Task agents spawn to:
+   - Read game-01.json
+   - Generate segments with `claude` field using the prompt from claude-annotation.md
+   - Write updated segments back to game-01.json
+4. Verify the updated JSON has proper segment structure
 
 **UI Updates (`ExplanationPanel.tsx`):**
 1. Add toggle state: `const [showOriginalText, setShowOriginalText] = useState(false)`
@@ -609,7 +644,14 @@ Use an LLM during data generation (build time) to:
 
 **Annotation Guides (agent-agnostic)**
 - `codex-annotation.md` - Manual workflow using Codex in this repo (no API required)
-- `claude-annotation.md` - Claude/Sonnet workflow, prompt, and parallelization details
+- `claude-annotation.md` - Claude/Sonnet workflow using Task agents (no API keys in scripts)
+
+**CRITICAL ARCHITECTURE NOTE:**
+- `parse-game1.ts` does NOT call the Anthropic API
+- It only extracts paragraphs and creates basic structure
+- LLM annotation happens by spawning Task agents in conversation
+- Task agents read the JSON, generate annotations, and write back
+- DO NOT add API key code to parser scripts
 
 #### Implementation Order for Phase 5
 1. Types (`types/game.ts`) - Add new interfaces

@@ -6,7 +6,9 @@ import { useGame } from "@/context/GameContext";
 import { usePreviewBoard } from "@/context/PreviewBoardContext";
 import { AnnotatedText } from "./AnnotatedText";
 
-const STORAGE_KEY = "logicalchess-text-mode";
+const STORAGE_KEY = "logicalchess-text-style";
+
+type TextStyle = "original" | "claude" | "codex";
 
 import { useTheme } from "@/context/ThemeContext";
 
@@ -40,14 +42,14 @@ export function ExplanationPanel() {
   //     : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
   // }`}
 
-  // Text mode: false = modernized (default), true = original
-  const [showOriginalText, setShowOriginalText] = useState(false);
+  // Text style: "claude" (default), "codex", or "original"
+  const [textStyle, setTextStyle] = useState<TextStyle>("claude");
 
   // Load preference from localStorage on mount
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored !== null) {
-      setShowOriginalText(stored === "original");
+    const stored = localStorage.getItem(STORAGE_KEY) as TextStyle | null;
+    if (stored && (stored === "original" || stored === "claude" || stored === "codex")) {
+      setTextStyle(stored);
     }
   }, []);
 
@@ -57,9 +59,9 @@ export function ExplanationPanel() {
   }, [currentMoveIndex, hidePreview]);
 
   // Save preference to localStorage when changed
-  const handleTextModeChange = (showOriginal: boolean) => {
-    setShowOriginalText(showOriginal);
-    localStorage.setItem(STORAGE_KEY, showOriginal ? "original" : "modern");
+  const handleTextStyleChange = (style: TextStyle) => {
+    setTextStyle(style);
+    localStorage.setItem(STORAGE_KEY, style);
   };
 
   // Show opening text at starting position
@@ -77,9 +79,8 @@ export function ExplanationPanel() {
             {opening.annotated ? (
               <AnnotatedText
                 annotated={opening.annotated}
-                modernizedText={opening.modernized}
                 originalText={opening.original}
-                showOriginal={showOriginalText}
+                textStyle={textStyle}
               />
             ) : (
               <div className="prose prose-sm max-w-none text-gray-600 dark:text-gray-300">
@@ -139,29 +140,43 @@ export function ExplanationPanel() {
           </div>
         )}
 
-        {/* Text Mode Toggle */}
+        {/* Text Style Toggle (3-way) */}
         <div className="flex items-center justify-end gap-2">
           <span className="text-xs text-gray-500 dark:text-gray-400">Text style:</span>
           <div className="flex bg-gray-100 dark:bg-gray-800 p-1 rounded-lg border border-gray-200 dark:border-gray-700" role="group">
             <button
               type="button"
-              onClick={() => handleTextModeChange(false)}
-              aria-pressed={!showOriginalText}
-              className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all ${!showOriginalText
+              onClick={() => handleTextStyleChange("codex")}
+              aria-pressed={textStyle === "codex"}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                textStyle === "codex"
                   ? toggleActiveClasses
                   : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
-                }`}
+              }`}
             >
-              Modern
+              Codex
             </button>
             <button
               type="button"
-              onClick={() => handleTextModeChange(true)}
-              aria-pressed={showOriginalText}
-              className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all ${showOriginalText
+              onClick={() => handleTextStyleChange("claude")}
+              aria-pressed={textStyle === "claude"}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                textStyle === "claude"
                   ? toggleActiveClasses
                   : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
-                }`}
+              }`}
+            >
+              Claude
+            </button>
+            <button
+              type="button"
+              onClick={() => handleTextStyleChange("original")}
+              aria-pressed={textStyle === "original"}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                textStyle === "original"
+                  ? toggleActiveClasses
+                  : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
+              }`}
             >
               Original
             </button>
@@ -172,18 +187,15 @@ export function ExplanationPanel() {
         {explanation.annotated ? (
           <AnnotatedText
             annotated={explanation.annotated}
-            modernizedText={explanation.modernized}
             originalText={explanation.original}
-            showOriginal={showOriginalText}
+            textStyle={textStyle}
             alternatives={explanation.alternativeAnalysis}
           />
         ) : (
           <div
             className="prose prose-sm max-w-none text-gray-600 dark:text-gray-300"
             dangerouslySetInnerHTML={{
-              __html: showOriginalText
-                ? explanation.original
-                : explanation.modernized || explanation.original,
+              __html: explanation.original,
             }}
           />
         )}

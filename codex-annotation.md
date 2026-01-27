@@ -9,8 +9,8 @@ This guide explains how to use Codex (this interface) to manually annotate Logic
 
 ## What Gets Produced
 For each half-move we update:
-- `explanation.modernized` (5th-grade reading level, keep all chess details)
 - `explanation.annotated.segments` (text + clickable spans)
+- Each segment gets a `codex` field (5th-grade reading level, keep all chess details)
 
 Each clickable span includes a `board` payload:
 ```
@@ -37,13 +37,71 @@ If you want a different density:
 - **Low:** Only link explicit squares or SAN moves.
 - **High:** Also link descriptive tactical claims even if squares are implied.
 
-## Annotation Workflow
-1) You specify the moves to annotate.
-2) Codex generates modernized text + annotated segments.
+## Single-Pass Batch Workflow (Required)
+Goal: one LLM pass per selected batch that outputs final, render-ready segments. No re-sending the same text for separate modernization vs. annotations.
+1) You specify the moves to annotate (batch is OK).
+2) Codex runs a single-pass transformation for the batch and returns render-ready segments.
 3) Codex writes updates into `app/src/data/games/game-01.json`.
 4) Codex reports what changed.
 
 ## Prompt Template (Used Internally by Codex)
+Batch input (JSON):
+```
+{
+  "linkDensity": "Low" | "Medium" | "High",
+  "moves": [
+    {
+      "index": 0,
+      "san": "Nf3",
+      "fenAfter": "FEN position",
+      "original": "Explanation paragraphs (with *italics*). Use \\n\\n between paragraphs."
+    }
+  ]
+}
+```
+
+Batch output (JSON):
+```
+{
+  "moves": [
+    {
+      "index": 0,
+      "segments": [
+        {
+          "type": "text" | "clickable",
+          "original": "...",
+          "codex": "...",
+          "board": {
+            "description": "...",
+            "fen": "...",
+            "highlights": ["e4", "d4"],
+            "arrows": [{ "from": "e4", "to": "e5" }]
+          },
+          "newParagraph": true
+        }
+      ]
+    }
+  ]
+}
+```
+
+Rules:
+- Single-pass only. The same text must not be sent again for a separate modernization or annotation step.
+- For each segment, populate `codex` (5th-grade reading level, keep all chess details).
+- Preserve *italics* in `original` and reflect the same emphasis in `codex`.
+- Default to full game context for boards (use the real position after the referenced move/line).
+- Use simplified/minimal boards ONLY for clearly abstract comparisons (e.g., knight in center vs edge), and note that this is the exception.
+- If a sentence references multiple moves/plies, split it into separate segments (one per move) with its own board for each step.
+- Every move notation shown in text must be clickable (SAN, move numbers, or “...”, e.g., “8...Bxa5”, “9 d5”, “10 Qa4+”).
+- Any explicit board reference should be clickable, even without notation:
+  - Square mentions like “guard h2” or “the g3-square”
+  - Piece/pawn square claims like “bishop on a7” or “queen at e5”
+  - Pawn/piece file references like “the f-pawn” (infer the correct square from the position, e.g., f2/f7)
+  - Concrete attack/defense claims on a named target (e.g., “the f-pawn is attacked by ... and defended by ...”)
+- Walk the reader through every described step (no implied moves left unshown). If the text describes a sequence (e.g., pawn trade), include clickable steps that show each move in the line.
+- For multi-step descriptions, boards must progress with the line. If a sentence describes a result after earlier moves, the board must show the position AFTER those moves.
+
+Standalone single-move format (only if needed for debugging):
 ```
 You are annotating chess explanations for an interactive app.
 
@@ -57,8 +115,8 @@ Return a JSON array of segments:
 {
   "type": "text" | "clickable",
   "original": "...",
-  "modern": "...",  // 5th-grade reading level
-  "board": {         // only for clickable
+  "codex": "...",  // Codex's 5th-grade simplified text
+  "board": {       // only for clickable
     "description": "...",
     "fen": "...",
     "highlights": ["e4", "d4"],
@@ -67,17 +125,23 @@ Return a JSON array of segments:
   "newParagraph": true // for each paragraph start (except the very first)
 }
 
+Note: Populate the `codex` field (not `modern`). The app supports three text styles:
+- `original` - Original book text
+- `claude` - Claude Sonnet's modernization (if available)
+- `codex` - Codex's modernization
+
 Clickable when:
 - Explicit squares or move notation
 - Piece‑square claims with clear targets
 - Concrete geometric references
+- Square/action references without notation (e.g., “guard h2”, “the f-pawn”)
+- Concrete attack/defense descriptions tied to a named square or pawn
 
 For comparative examples (knight center vs edge), create SEPARATE segments:
 - "knight in the center hits eight squares" → board with knight at d4 showing 8 moves
 - "On the side of the board, the knight hits only four squares" → separate board with knight at a4 showing 4 moves
 
-Use minimal FEN positions (just kings + the relevant piece) to keep focus on the concept.
-This keeps each visualization clean and focused - no clutter, no confusing arrows.
+Use simplified boards ONLY for these abstract comparisons. Otherwise, keep the full game position and guide focus with highlights/arrows.
 
 Do NOT click:
 - Purely abstract principles

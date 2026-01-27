@@ -17,7 +17,16 @@
       "Bash(npx next build)",
       "Bash(taskkill:*)",
       "Bash(netstat:*)",
-      "Bash(findstr:*)"
+      "Bash(findstr:*)",
+      "Bash(ls:*)",
+      "Bash(node extract-segments.js:*)",
+      "Bash(for file in move-1-e4-claude-segments.json move-1-e5-claude-segments.json move-2-nf3-claude-segments.json move-2-nc6-claude-segments.json)",
+      "Bash(do echo \"Testing $file:\")",
+      "Bash(done)",
+      "Bash(do echo \"$file:\")",
+      "Bash(python:*)",
+      "Bash(node update-move4.js:*)",
+      "Bash(node --version:*)"
     ]
   }
 }

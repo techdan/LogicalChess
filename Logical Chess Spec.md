@@ -132,13 +132,29 @@ export interface MoveExplanation {
   original: string;                    // Full original text (plain text, piece symbols preserved)
   summary: string;                     // Condensed (1-2 sentences)
   keyPrinciples: string[];             // Extracted chess principles
-  alternatives?: AlternativeMove[];
+  alternatives?: AlternativeMove[];    // Legacy/simple alternatives
+  alternativeAnalysis?: AlternativeAnalysis[];
   source?: ExplanationSource;          // Optional hash + paragraphs for LLM reuse
 }
 
 export interface ExplanationSource {
   hash: string;                        // Stable hash of original paragraphs
   paragraphs: string[];                // Original paragraphs (after italics conversion)
+}
+
+export interface BoardVisualization {
+  description: string;                 // Caption shown with the board
+  fen: string;                         // Position to show
+  highlights: string[];                // Squares to highlight (e.g., ["e5", "d4"])
+  arrows?: { from: string; to: string }[];
+}
+
+export interface AlternativeAnalysis {
+  san: string;
+  fullNotation: string;
+  fen: string;
+  assessment: "best" | "good" | "dubious" | "bad";
+  quote: string;
 }
 
 export interface AlternativeMove {
@@ -301,18 +317,23 @@ LogicalChess/
 │       ├── text00005.html       # Game 1 HTML
 │       └── Image*.jpg           # Piece symbols & diagrams
 ├── Logical Chess Spec.md        # This file
+├── Architecture.md              # Detailed architecture guide
+├── codex-annotation.md          # Codex LLM annotation guide
+├── claude-annotation.md         # Claude LLM annotation guide
 └── app/                         # Next.js application
     ├── scripts/
     │   ├── parse-game1.ts         # Game 1 parser (uses known moves)
     │   ├── parse-game2.ts         # Game 2 parser (uses known moves)
-    │   ├── annotate-game-codex.ts # Shared Codex annotator CLI
-    │   ├── annotate-game1-codex.ts
-    │   ├── annotate-game2-codex.ts
-    │   └── lib/codexAnnotator.ts  # Shared annotation logic (variation chaining)
+    │   ├── annotate-game-claude.ts # Claude annotation coordinator
+    │   ├── extract-annotations.js # Extract annotations to separate files
+    â   âââ deterministic/          # Deterministic annotator (alternative)
+    â       âââ annotate-game-codex.ts # Codex annotator CLI (deterministic)
+    â       âââ eval-codex-annotator.ts # Regression harness
+    â       âââ lib/codexAnnotator.ts  # Shared annotation logic (variation chaining)
     ├── src/
     │   ├── app/
     │   │   ├── layout.tsx
-    │   │   ├── page.tsx         # Home page with GameViewer
+    │   │   ├── page.tsx         # Home page - loads game + annotation files
     │   │   └── globals.css
     │   ├── components/
     │   │   ├── chess/
@@ -321,19 +342,25 @@ LogicalChess/
     │   │   ├── game/
     │   │   │   ├── GameViewer.tsx
     │   │   │   ├── MoveList.tsx
-    │   │   │   └── ExplanationPanel.tsx
+    │   │   │   ├── ExplanationPanel.tsx
+    │   │   │   └── AnnotatedText.tsx  # Renders segments from annotation files
     │   │   └── layout/
     │   │       └── Header.tsx
     │   ├── context/
-    │   │   └── GameContext.tsx
+    │   │   └── GameContext.tsx    # Stores game + codex/claude annotations
     │   ├── hooks/
     │   │   ├── useAutoPlay.ts
     │   │   └── useKeyboardNavigation.ts
     │   ├── types/
-    │   │   └── game.ts
+    │   │   └── game.ts            # Includes GameAnnotations types
     │   └── data/
     │       └── games/
-    │           └── game-01.json  # Preprocessed game data
+    │           ├── game-01.json        # Base game data
+    │           ├── game-01.codex.json  # Codex annotations (separate)
+    │           ├── game-01.claude.json # Claude annotations (separate)
+    │           ├── game-02.json
+    │           ├── game-02.codex.json
+    │           └── game-02.claude.json
     ├── package.json
     ├── tsconfig.json
     └── tailwind.config.ts
@@ -343,21 +370,32 @@ LogicalChess/
 
 ## Content Processing Pipeline
 
-### Parsing Approach (Implemented)
+### Parsing (Deterministic, required for all approaches)
 
-Due to the complex HTML structure where black moves are split across multiple `<b>` tags, we use a hybrid approach:
+Due to the complex HTML structure where black moves are split across multiple `<b>` tags, we use a hybrid parsing strategy (known moves + HTML extraction), but the parser itself stays deterministic:
 
 1. **Known Moves Array**: The game moves are defined explicitly (verified against the book)
 2. **Explanation Extraction**: Parse HTML to extract explanation text keyed by move number
    - **Intro text**: All paragraphs before the first move are stored as `game.opening` and shown at the start position
    - **Result text**: Paragraphs after a centered result marker (`1-0`, `0-1`, `1/2-1/2`) are stored as a final resign pseudo-move
-   - **LLM reuse**: If a previous `game-XX.json` exists and the explanation hash matches, preserve its existing `annotated` segments and any `claude` or `codex` text
+   - **Reuse**: The explanation hash is used to decide whether existing annotation files (`game-XX.codex.json`, `game-XX.claude.json`) can be reused; the parser should not modify them
 3. **FEN Generation**: Use chess.js to replay moves and generate FEN strings
 4. **Summary Generation**: Currently uses heuristic extraction (first 1-2 sentences)
 5. **Principle Extraction**: Pattern matching for common chess principles
-6. **Codex Annotation (Shared Script)**: Run `npx tsx scripts/annotate-game-codex.ts <gameNumber>` to create clickable segments and Codex text without overwriting manual work by default
 
-**Variation Chaining Rule (Shared Annotator)**
+### Annotation approaches (choose one; LLM-first is primary)
+
+1. **LLM-first (primary)**: Use the workflow in `codex-annotation.md` or `claude-annotation.md`.
+   - The LLM produces `game-XX.codex.json` or `game-XX.claude.json` with segments and board payloads.
+   - This runs *after* parsing. The parser does not call an API.
+2. **Deterministic annotator (alternative, not used in practice)**:
+   - CLI: `npx tsx scripts/deterministic/annotate-game-codex.ts <gameNumber>`
+   - Purpose: pattern-matching baseline that writes `game-XX.codex.json` with clickable segments + boards.
+   - Related tools live under `app/scripts/deterministic/` (including the regression harness).
+3. **Hybrid LLM advisory (alternative)**: Follow `docs/deterministic/codex-annotator.md`.
+   - LLM proposes intent/spans; deterministic validation builds legal boards.
+
+**Variation Chaining Rule (Deterministic/Hybrid Annotators)**
 - Variation lines must advance their own board state within a paragraph.
 - Example: a sequence like `5 d4, 5...exd4, 6 cxd4` should show the position after each prior step, not the mainline position for move 6.
 - The shared annotator keeps a variation FEN and advances it across sequential references. When the sequence breaks, it resets to the position before the newly referenced move.
@@ -367,7 +405,7 @@ Due to the complex HTML structure where black moves are split across multiple `<
 
 **LLM Cache / Reuse Behavior**
 - Each explanation stores a stable `source.hash` derived from the original paragraphs.
-- On re-parse, if the hash matches the previous JSON, keep the prior `annotated` output and any `claude` or `codex` text (no LLM call).
+- On re-parse, if the hash matches the previous JSON, keep the prior annotation files and skip regeneration (no LLM call).
 - To force re-generation: edit the source HTML text (changes the hash) or delete `source` from the JSON.
 
 ```typescript
@@ -476,18 +514,16 @@ Show inline chess boards that illustrate the explanation text.
 
 **New Types:**
 ```typescript
-interface AnnotatedExplanation {
-  segments: ExplanationSegment[];
+interface HalfMoveAnnotation {
+  segments: AnnotationSegment[];
 }
 
-interface ExplanationSegment {
-  type: 'text' | 'clickable';    // 'clickable' = text that shows a board when clicked
-  original: string;              // Original book text for this segment
-  claude?: string;               // Claude Sonnet's 5th-grade modernization
-  codex?: string;                // Codex's 5th-grade modernization
-  modern?: string;               // Legacy: generic modernization (deprecated)
-  board?: BoardVisualization;    // Only for 'clickable' type
-  newParagraph?: boolean;        // If true, start a new <p> before this segment
+interface AnnotationSegment {
+  type: "text" | "clickable";        // 'clickable' = text that shows a board when clicked
+  original: string;                  // Original book text for this segment
+  text: string;                      // 5th-grade modernization
+  board?: BoardVisualization;        // Board visualization (for clickable types)
+  newParagraph?: boolean;            // If true, start a new <p> before this segment
 }
 
 interface BoardVisualization {
@@ -607,20 +643,19 @@ This allows direct comparison of annotation quality between LLMs.
 **Data Model Update:**
 ```typescript
 interface MoveExplanation {
-  original: string;                     // Original book text
+  original: string;                      // Original book text
   summary: string;
   keyPrinciples: string[];
-  annotated?: AnnotatedExplanation;     // Structured with segments + boards
-  alternatives?: AlternativeAnalysis[]; // Alternative lines with FEN
-  source?: ExplanationSource;           // Hash + paragraphs for safe reuse
+  alternatives?: AlternativeMove[];      // Legacy/simple alternatives
+  alternativeAnalysis?: AlternativeAnalysis[];
+  source?: ExplanationSource;            // Hash + paragraphs for safe reuse
 }
 ```
 
-**Annotation Workflow:**
+**Annotation Workflow (LLM-first primary):**
 1. Run the parser for the target game to extract base structure (no LLM). Example: `npx tsx scripts/parse-game2.ts`
-2. Run the shared Codex annotator to add clickable segments and Codex text. Safe default: `npx tsx scripts/annotate-game-codex.ts 2`
-3. If you need to refresh all generated segments after an annotator improvement, run overwrite mode: `npx tsx scripts/annotate-game-codex.ts 2 --mode overwrite`
-4. For higher-quality semantic annotations, use the manual LLM workflows in `codex-annotation.md` or `claude-annotation.md`, then re-run the parser to preserve them via `source.hash`
+2. Use the LLM-first workflow in `codex-annotation.md` (or `claude-annotation.md`) to generate `game-XX.codex.json` / `game-XX.claude.json`.
+5. Re-run the parser as needed; matching `source.hash` lets you reuse existing annotation files.
 
 **UI Updates (`ExplanationPanel.tsx`):**
 1. Add toggle state: `const [showOriginalText, setShowOriginalText] = useState(false)`
@@ -640,7 +675,7 @@ Initial implementation used regex patterns to identify clickable move notations 
 
 #### Solution: LLM-Powered Preprocessing
 
-Use an LLM during data generation (build time) to:
+Use an LLM after parsing (still build time) to:
 
 1. **Identify clickable spans**: Find text that describes board positions, piece movements, or tactical concepts
 2. **Generate board visualizations**: For each span, determine FEN, highlights, and arrows
@@ -654,28 +689,27 @@ Use an LLM during data generation (build time) to:
 - Cost is only at build time
 
 **Annotation Guides (agent-agnostic)**
-- `codex-annotation.md` - Manual workflow using Codex in this repo (no API required)
-- `claude-annotation.md` - Claude/Sonnet workflow using Task agents (no API keys in scripts)
+- `codex-annotation.md` - Primary LLM-first workflow using Codex in this repo (no API required)
+- `claude-annotation.md` - Alternate LLM-first workflow using Task agents (no API keys in scripts)
 
 **CRITICAL ARCHITECTURE NOTE:**
-- `parse-game1.ts` does NOT call the Anthropic API
-- It only extracts paragraphs and creates basic structure
-- LLM annotation happens by spawning Task agents in conversation
-- Task agents read the JSON, generate annotations, and write back
-- DO NOT add API key code to parser scripts
+- `parse-game*.ts` never calls an LLM API.
+- Parsers only extract paragraphs and create base structure + FENs.
+- LLM annotation happens outside the parser (manual workflows or separate annotator tools).
+- Do not add API key code to parser scripts.
 
-#### Implementation Order for Phase 5
+#### Implementation Order for Phase 5 (LLM-first)
 1. Types (`types/game.ts`) - Add new interfaces
 2. MiniBoard (`components/chess/MiniBoard.tsx`) - Reusable component
-3. Parser (`scripts/parse-game1.ts`) - Add LLM-powered analysis:
-   - Call Claude API for each move explanation
-   - Extract clickable spans with board visualizations
-   - Generate truly modernized text
-   - Preserve paragraph breaks and italics
-4. Regenerate JSON - Run parser (requires ANTHROPIC_API_KEY)
+3. AnnotatedText - Inline boards with text, render paragraphs and italics
+4. Update ExplanationPanel - Toggle + integrate components
 5. AlternativesPanel - Alternative moves grid
-6. AnnotatedText - Inline boards with text, render paragraphs and italics
-7. Update ExplanationPanel - Toggle + integrate components
+6. Regenerate JSON - Run parser
+7. Run LLM-first annotation (`codex-annotation.md`) to generate `game-XX.codex.json` / `game-XX.claude.json`
+
+#### Optional alternatives
+- **Deterministic annotator (alternative)**: `app/scripts/deterministic/` contains the CLI (`annotate-game-codex.ts`), core rules (`lib/codexAnnotator.ts`), and regression harness (`eval-codex-annotator.ts`).
+- **Hybrid advisory workflow**: `docs/deterministic/codex-annotator.md` describes an LLM advisory layer validated by the deterministic annotator.
 
 ---
 
@@ -689,10 +723,12 @@ npm install
 # Parse game data (choose a game)
 npx tsx scripts/parse-game2.ts
 
-# Annotate with the shared Codex annotator
-npx tsx scripts/annotate-game-codex.ts 2
+# LLM-first annotation (primary; see codex-annotation.md)
+# - Generate game-XX.codex.json / game-XX.claude.json with modern text and segments.
+
+# Deterministic annotation (optional alternative)
 # Force a full refresh after annotator fixes
-npx tsx scripts/annotate-game-codex.ts 2 --mode overwrite
+npx tsx scripts/deterministic/annotate-game-codex.ts 2 --mode overwrite
 
 # Development server
 npm run dev
@@ -739,10 +775,11 @@ npm start
 | `epub_extracted/OEBPS/text00005.html` | Game 1 content (moves + explanations) |
 | `app/scripts/parse-game1.ts` | Parser that generates `game-01.json` |
 | `app/scripts/parse-game2.ts` | Parser that generates `game-02.json` |
-| `app/scripts/annotate-game-codex.ts` | Shared Codex annotator CLI |
-| `app/scripts/lib/codexAnnotator.ts` | Shared annotation logic with variation chaining |
+| `app/scripts/deterministic/annotate-game-codex.ts` | Shared Codex annotator CLI |
+| `app/scripts/deterministic/lib/codexAnnotator.ts` | Shared annotation logic with variation chaining |
 | `app/src/data/games/game-01.json` | Preprocessed game 1 data |
 | `app/src/data/games/game-02.json` | Preprocessed game 2 data |
 | `app/src/context/GameContext.tsx` | State management |
 | `app/src/components/chess/ChessBoard.tsx` | Board display with arrows |
 | `app/src/components/game/GameViewer.tsx` | Main game interface |
+

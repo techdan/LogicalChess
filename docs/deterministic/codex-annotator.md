@@ -43,14 +43,8 @@ Key behavior rules in the shared annotator:
 Recommended commands:
 ```
 npx tsx scripts/parse-game2.ts
-npx tsx scripts/annotate-game-codex.ts 2
-npx tsx scripts/annotate-game-codex.ts 2 --mode overwrite
-```
-
-Game-specific wrappers:
-```
-npx tsx scripts/annotate-game1-codex.ts
-npx tsx scripts/annotate-game2-codex.ts
+npx tsx scripts/deterministic/annotate-game-codex.ts 2
+npx tsx scripts/deterministic/annotate-game-codex.ts 2 --mode overwrite
 ```
 
 ## What We Were Doing Before (Deterministic Only)
@@ -60,13 +54,11 @@ npx tsx scripts/annotate-game2-codex.ts
   - `app/scripts/parse-game1.ts`
   - `app/scripts/parse-game2.ts`
 - Shared annotator:
-  - `app/scripts/lib/codexAnnotator.ts`
+  - `app/scripts/deterministic/lib/codexAnnotator.ts`
 - CLI wrappers:
-  - `app/scripts/annotate-game-codex.ts`
-  - `app/scripts/annotate-game1-codex.ts`
-  - `app/scripts/annotate-game2-codex.ts`
+  - `app/scripts/deterministic/annotate-game-codex.ts`
 - Regression/evaluation harness:
-  - `app/scripts/eval-codex-annotator.ts`
+  - `app/scripts/deterministic/eval-codex-annotator.ts`
 
 ### What deterministic scripts do well
 - Always produce legal boards (because we replay moves with `chess.js`).
@@ -144,7 +136,7 @@ This creates:
 
 ### Step 2: Deterministic annotation baseline (still available)
 You can always run:
-- `npx tsx scripts/annotate-game-codex.ts 2`
+- `npx tsx scripts/deterministic/annotate-game-codex.ts 2`
 
 This gives you a safe baseline and acts as a fallback if LLM output is unavailable or rejected.
 
@@ -189,7 +181,7 @@ This keeps the system deterministic over time even if the LLM model changes late
 
 ### Step 6: Deterministic evaluation
 Run the harness to catch regressions:
-- `npx tsx scripts/eval-codex-annotator.ts`
+- `npx tsx scripts/deterministic/eval-codex-annotator.ts`
 
 This stays valuable whether or not the LLM layer is enabled.
 
@@ -217,7 +209,7 @@ You are not forced to trust a model’s latest behavior on every run.
 ### Where to integrate the LLM layer
 Keep the integration outside the core annotator:
 - Core:
-  - `app/scripts/lib/codexAnnotator.ts`
+  - `app/scripts/deterministic/lib/codexAnnotator.ts`
 - Suggested new integration point:
   - `app/scripts/annotate-game-codex-llm.ts`
   - Or a small module under `app/scripts/lib/` that:
@@ -265,3 +257,4 @@ The safest path is:
 - Deterministic caching + evaluation to prevent drift.
 
 That combination gives you better language coverage without giving up correctness.
+

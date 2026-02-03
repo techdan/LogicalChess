@@ -44,7 +44,6 @@ export interface MoveExplanation {
   summary: string;
   keyPrinciples: string[];
   alternatives?: AlternativeMove[];
-  annotated?: AnnotatedExplanation;
   alternativeAnalysis?: AlternativeAnalysis[];
   source?: ExplanationSource;
 }
@@ -52,21 +51,6 @@ export interface MoveExplanation {
 export interface ExplanationSource {
   hash: string;
   paragraphs: string[];
-}
-
-export interface AnnotatedExplanation {
-  segments: ExplanationSegment[];
-}
-
-export interface ExplanationSegment {
-  type: "text" | "board" | "clickable";
-  text?: string;              // Legacy: single text field
-  original?: string;          // Original book text for this segment
-  modern?: string;            // Legacy: generic simplified text (deprecated, use claude/codex)
-  claude?: string;            // Claude Sonnet's modernization (5th-grade level)
-  codex?: string;             // Codex's modernization (5th-grade level)
-  board?: BoardVisualization; // Board visualization (for clickable/board types)
-  newParagraph?: boolean;     // If true, start a new paragraph before this segment
 }
 
 export interface BoardVisualization {
@@ -98,3 +82,29 @@ export interface DiagramPosition {
 }
 
 export type PieceType = "p" | "n" | "b" | "r" | "q" | "k";
+
+// Separate annotation file types
+export interface AnnotationSegment {
+  type: "text" | "clickable";
+  original: string;
+  text: string;
+  board?: BoardVisualization;
+  newParagraph?: boolean;
+}
+
+export interface HalfMoveAnnotation {
+  segments: AnnotationSegment[];
+}
+
+export interface MoveAnnotation {
+  moveNumber: number;
+  white?: HalfMoveAnnotation;
+  black?: HalfMoveAnnotation;
+}
+
+export interface GameAnnotations {
+  gameId: number;
+  annotator: "codex" | "claude";
+  opening?: HalfMoveAnnotation;
+  moves: MoveAnnotation[];
+}

@@ -12,9 +12,6 @@ import {
   PieceType,
   DiagramPosition,
   AlternativeAnalysis,
-  AnnotatedExplanation,
-  ExplanationSegment,
-  BoardVisualization,
 } from "../src/types/game";
 
 // Known moves for Game 1: von Scheve vs Teichmann, Berlin 1907
@@ -150,50 +147,6 @@ function buildSource(paragraphs: string[]): ExplanationSource {
   };
 }
 
-function loadPreviousGame(): Game | null {
-  if (!fs.existsSync(OUTPUT_PATH)) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(fs.readFileSync(OUTPUT_PATH, "utf-8")) as Game;
-  } catch (error) {
-    console.warn("Failed to load previous game data:", (error as Error).message);
-    return null;
-  }
-}
-
-function buildExplanationLookup(game: Game | null): Map<string, MoveExplanation> {
-  const lookup = new Map<string, MoveExplanation>();
-  if (!game) return lookup;
-
-  if (game.opening) {
-    lookup.set("intro", game.opening);
-  }
-
-  for (const move of game.moves) {
-    if (move.white) {
-      lookup.set(`${move.moveNumber}w`, move.white.explanation);
-    }
-    if (move.black) {
-      lookup.set(`${move.moveNumber}b`, move.black.explanation);
-    }
-  }
-
-  const lastMove = game.moves[game.moves.length - 1];
-  const resign =
-    lastMove?.white?.san === "Resigns"
-      ? lastMove.white
-      : lastMove?.black?.san === "Resigns"
-        ? lastMove.black
-        : null;
-  if (resign) {
-    lookup.set("result", resign.explanation);
-  }
-
-  return lookup;
-}
-
 // NOTE: LLM annotation is NOT done in this script via API calls.
 // Instead, spawn Task agents in conversation to annotate moves.
 // See claude-annotation.md for the workflow.
@@ -253,66 +206,16 @@ function extractExplanations(html: string): Map<string, string[]> {
 }
 
 // Create segments from paragraphs with proper newParagraph flags
-function createSegmentsFromParagraphs(
-  originalParagraphs: string[],
-  modernizedParagraphs: string[]
-): ExplanationSegment[] {
-  const segments: ExplanationSegment[] = [];
-
-  for (let i = 0; i < originalParagraphs.length; i++) {
-    const original = originalParagraphs[i];
-    const modern = modernizedParagraphs[i] || original;
-
-    segments.push({
-      type: "text",
-      original,
-      modern,
-      newParagraph: i > 0, // First paragraph doesn't need newParagraph flag
-    });
-  }
-
-  return segments;
-}
-
 async function buildExplanation(
-  san: string,
-  fenAfter: string,
-  originalParagraphs: string[],
-  previous?: MoveExplanation
+  originalParagraphs: string[]
 ): Promise<MoveExplanation> {
   const originalText = originalParagraphs.join(" ");
-  const modernizedParagraphs = originalParagraphs.map((p) => modernizeText(p));
-  const modernizedText = modernizedParagraphs.join(" ");
   const source = buildSource(originalParagraphs);
-
-  const previousHash = previous?.source?.hash
-    ? previous.source.hash
-    : previous?.original
-      ? hashText(previous.original)
-      : null;
-  const canReuse = previous && previousHash === source.hash;
-
-  // Preserve previous annotated segments if hash matches (from Task agent annotations)
-  let annotatedSegments: ExplanationSegment[];
-  if (canReuse && previous?.annotated) {
-    annotatedSegments = previous.annotated.segments;
-  } else {
-    // Create basic paragraph segments (will be enhanced by Task agents later)
-    annotatedSegments = createSegmentsFromParagraphs(originalParagraphs, modernizedParagraphs);
-  }
-
-  const modernized = canReuse && previous?.modernized
-    ? previous.modernized
-    : modernizedText;
 
   return {
     original: originalText,
-    modernized,
     summary: generateSummary(originalText),
     keyPrinciples: extractPrinciples(originalText),
-    annotated: {
-      segments: annotatedSegments,
-    },
     source,
   };
 }
@@ -359,71 +262,6 @@ function extractPrinciples(text: string): string[] {
   }
 
   return [...new Set(principles)].slice(0, 3);
-}
-
-// Modernization replacements - simplify archaic language
-const MODERNIZATION_RULES: Array<[RegExp, string]> = [
-  // Archaic phrases
-  [/in compliance with the precept/gi, "following the rule"],
-  [/the cogency of this principle/gi, "why this rule works"],
-  [/One reason for the cogency of this principle is that/gi, "Why? Because"],
-  [/futile speculation/gi, "useless guessing"],
-  [/positional judgement/gi, "chess sense"],
-  [/a potent secret weapon/gi, "a powerful tool"],
-  [/eliminates from consideration/gi, "rules out"],
-  [/devotes much thought/gi, "spends a lot of time thinking about"],
-  [/violations of principle/gi, "bad moves"],
-  [/I would caution you/gi, "Keep in mind"],
-  [/Let me hasten to assure you/gi, "Don't worry"],
-  [/you will note that/gi, "notice that"],
-  [/At this point/gi, "Now"],
-  [/\bsince\b/gi, "because"],
-  [/\bwhence\b/gi, "from where"],
-  [/\bhence\b/gi, "so"],
-  [/\bthus\b/gi, "so"],
-  [/\btherefore\b/gi, "so"],
-  [/\bmoreover\b/gi, "also"],
-  [/\bfurthermore\b/gi, "also"],
-  [/\bhowever\b/gi, "but"],
-  [/\bnevertheless\b/gi, "but"],
-  [/\bwhereupon\b/gi, "then"],
-  [/facilitates/gi, "helps"],
-  [/utilizes/gi, "uses"],
-  [/commences/gi, "starts"],
-  [/endeavour/gi, "try"],
-  [/endeavor/gi, "try"],
-  [/ascertain/gi, "find out"],
-  [/subsequently/gi, "later"],
-  [/prior to/gi, "before"],
-  [/in order to/gi, "to"],
-  [/a great many/gi, "many"],
-  [/at the present time/gi, "now"],
-  [/in the event that/gi, "if"],
-  [/with regard to/gi, "about"],
-  [/in the vicinity of/gi, "near"],
-  [/\bquite\b/gi, "very"],
-  [/\brather\b/gi, "pretty"],
-  [/\bindeed\b/gi, "really"],
-  [/\bprecept\b/gi, "rule"],
-  [/\bmaxim\b/gi, "guideline"],
-  // Keep chess clarity
-  [/centre/gi, "center"],
-];
-
-function modernizeText(original: string): string {
-  if (!original) return "";
-
-  let text = original;
-
-  // Apply replacement rules
-  for (const [pattern, replacement] of MODERNIZATION_RULES) {
-    text = text.replace(pattern, replacement);
-  }
-
-  // Clean up double spaces
-  text = text.replace(/\s+/g, " ").trim();
-
-  return text;
 }
 
 // Extract alternative moves analysis for move 2 (Nf3)
@@ -490,55 +328,6 @@ function extractMove2Alternatives(fenBefore: string): AlternativeAnalysis[] {
   return alternatives;
 }
 
-// Extract board visualizations from explanation text
-function extractBoardAnnotations(
-  text: string,
-  fenAfter: string,
-  moveKey: string
-): AnnotatedExplanation | undefined {
-  // For move 2w (Nf3), create annotation for knight pressure on e5 and d4
-  if (moveKey === "2w") {
-    const segments: ExplanationSegment[] = [];
-
-    // Find the text about knight pressure
-    const knightPressureMatch = text.match(
-      /(The knight exerts pressure on two of the strategically important squares in the centre, e5 and d4\.)/i
-    );
-
-    if (knightPressureMatch) {
-      const beforeText = text.substring(0, text.indexOf(knightPressureMatch[0]));
-      const afterText = text.substring(
-        text.indexOf(knightPressureMatch[0]) + knightPressureMatch[0].length
-      );
-
-      if (beforeText.trim()) {
-        segments.push({ type: "text", text: beforeText.trim() });
-      }
-
-      segments.push({ type: "text", text: knightPressureMatch[0] });
-
-      const boardViz: BoardVisualization = {
-        description: "Knight on f3 controls e5 and d4",
-        fen: fenAfter,
-        highlights: ["f3", "e5", "d4"],
-        arrows: [
-          { from: "f3", to: "e5" },
-          { from: "f3", to: "d4" },
-        ],
-      };
-      segments.push({ type: "board", board: boardViz });
-
-      if (afterText.trim()) {
-        segments.push({ type: "text", text: afterText.trim() });
-      }
-
-      return { segments };
-    }
-  }
-
-  return undefined;
-}
-
 async function parseGame1(): Promise<Game> {
   const htmlPath = path.join(
     __dirname,
@@ -548,9 +337,6 @@ async function parseGame1(): Promise<Game> {
 
   // Extract explanations from HTML
   const explanations = extractExplanations(html);
-  const previousGame = loadPreviousGame();
-  const previousExplanations = buildExplanationLookup(previousGame);
-
   // Parse the game using chess.js
   const chess = new Chess();
   const moves: Move[] = [];
@@ -575,12 +361,7 @@ async function parseGame1(): Promise<Game> {
 
   const introParagraphs = explanations.get("intro") || [];
   const opening = introParagraphs.length > 0
-    ? await buildExplanation(
-      "Intro",
-      chess.fen(),
-      introParagraphs,
-      previousExplanations.get("intro")
-    )
+    ? await buildExplanation(introParagraphs)
     : undefined;
 
   for (let i = 0; i < GAME1_MOVES.length; i++) {
@@ -599,12 +380,7 @@ async function parseGame1(): Promise<Game> {
       const originalParagraphs = explanations.get(explanationKey) || [];
       const fenAfter = chess.fen();
 
-      const explanation = await buildExplanation(
-        result.san,
-        fenAfter,
-        originalParagraphs,
-        previousExplanations.get(explanationKey)
-      );
+      const explanation = await buildExplanation(originalParagraphs);
 
       // For move 2w (Nf3), extract alternative analysis
       // The alternatives are Black's responses to Nf3, so use fenAfter (position after Nf3)
@@ -664,12 +440,7 @@ async function parseGame1(): Promise<Game> {
 
   const resultParagraphs = explanations.get("result") || [];
   if (resultParagraphs.length > 0) {
-    const resignExplanation = await buildExplanation(
-      "Resigns",
-      chess.fen(),
-      resultParagraphs,
-      previousExplanations.get("result")
-    );
+    const resignExplanation = await buildExplanation(resultParagraphs);
     const resignHalfMove: HalfMove = {
       san: "Resigns",
       uci: "",

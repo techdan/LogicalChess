@@ -102,7 +102,7 @@ cd app && npx tsx scripts/parse-game1.ts
 
 **Run with:**
 ```bash
-cd app && npx tsx scripts/annotate-game-codex.ts 1 --mode overwrite
+cd app && npx tsx scripts/deterministic/annotate-game-codex.ts 1 --mode overwrite
 ```
 
 ## LLM Layer (Task Agents)
@@ -175,8 +175,8 @@ User toggles between these in the explanation panel.
 |------|------|---------|
 | `scripts/parse-game1.ts` | Deterministic | Extract text from Game 1 HTML |
 | `scripts/parse-game2.ts` | Deterministic | Extract text from Game 2 HTML |
-| `scripts/lib/codexAnnotator.ts` | Deterministic | Create clickable segments |
-| `scripts/annotate-game-codex.ts` | Deterministic | CLI for codex annotator |
+| `scripts/deterministic/lib/codexAnnotator.ts` | Deterministic | Create clickable segments |
+| `scripts/deterministic/annotate-game-codex.ts` | Deterministic | CLI for codex annotator |
 | `claude-annotation.md` | Documentation | Task agent prompt and guidelines |
 
 ## Common Mistakes to Avoid
@@ -207,7 +207,7 @@ The `codexAnnotator.ts` is deterministic pattern matching, not an LLM. The name 
 
 2. **Run codex annotator** (deterministic):
    ```bash
-   npx tsx scripts/annotate-game-codex.ts X --mode overwrite
+   npx tsx scripts/deterministic/annotate-game-codex.ts X --mode overwrite
    ```
 
 3. **Generate LLM annotations** (in conversation):
@@ -223,3 +223,4 @@ The `source.hash` field enables smart caching:
 - Use `--mode overwrite` to regenerate all segments
 
 When spawning Task agents for re-annotation, specify whether to overwrite or skip existing `claude` fields.
+

@@ -8,10 +8,20 @@ import { GameViewer } from "@/components/game/GameViewer";
 import { Header } from "@/components/layout/Header";
 import game01Data from "@/data/games/game-01.json";
 import game02Data from "@/data/games/game-02.json";
-import { Game } from "@/types/game";
+import game01CodexAnnotations from "@/data/games/game-01.codex.json";
+import game01ClaudeAnnotations from "@/data/games/game-01.claude.json";
+import game02CodexAnnotations from "@/data/games/game-02.codex.json";
+import game02ClaudeAnnotations from "@/data/games/game-02.claude.json";
+import { Game, GameAnnotations } from "@/types/game";
 
 const games: Game[] = [game01Data as Game, game02Data as Game];
 const gameSummaries = games.map((game) => ({ id: game.id, metadata: game.metadata }));
+
+// Map game IDs to their annotation files
+const annotationsMap: Record<number, { codex: GameAnnotations; claude: GameAnnotations }> = {
+  1: { codex: game01CodexAnnotations as GameAnnotations, claude: game01ClaudeAnnotations as GameAnnotations },
+  2: { codex: game02CodexAnnotations as GameAnnotations, claude: game02ClaudeAnnotations as GameAnnotations },
+};
 
 export default function Home() {
   const router = useRouter();
@@ -64,6 +74,8 @@ export default function Home() {
           <GameProvider
             key={selectedGame.id}
             game={selectedGame}
+            codexAnnotations={annotationsMap[selectedGame.id]?.codex ?? null}
+            claudeAnnotations={annotationsMap[selectedGame.id]?.claude ?? null}
             initialMoveIndex={providerInitialMoveIndex}
           >
             <GameViewer />

@@ -5,15 +5,40 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { useGame } from "@/context/GameContext";
 import { usePreviewBoard } from "@/context/PreviewBoardContext";
 import { AnnotatedText } from "./AnnotatedText";
+import { HalfMoveAnnotation, GameAnnotations } from "@/types/game";
 
 const STORAGE_KEY = "logicalchess-text-style";
+
+/**
+ * Get annotation for a specific move from an annotation file
+ */
+function getAnnotationForMove(
+  annotations: GameAnnotations | null,
+  moveIndex: number, // -1 = opening, 0+ = half-move index
+  isOpening: boolean
+): HalfMoveAnnotation | null {
+  if (!annotations) return null;
+
+  if (isOpening) {
+    return annotations.opening ?? null;
+  }
+
+  // Convert half-move index to move number and color
+  const moveNumber = Math.floor(moveIndex / 2) + 1;
+  const isWhite = moveIndex % 2 === 0;
+
+  const moveAnnotation = annotations.moves.find((m) => m.moveNumber === moveNumber);
+  if (!moveAnnotation) return null;
+
+  return isWhite ? (moveAnnotation.white ?? null) : (moveAnnotation.black ?? null);
+}
 
 type TextStyle = "original" | "claude" | "codex";
 
 import { useTheme } from "@/context/ThemeContext";
 
 export function ExplanationPanel() {
-  const { state, dispatch, currentHalfMove } = useGame();
+  const { state, dispatch, currentHalfMove, codexAnnotations, claudeAnnotations } = useGame();
   const { hidePreview } = usePreviewBoard();
   const { colorTheme } = useTheme();
   const { showFullExplanation, currentMoveIndex } = state;
@@ -68,6 +93,14 @@ export function ExplanationPanel() {
   if (currentMoveIndex === -1) {
     const opening = state.game.opening;
     if (opening) {
+      // Get annotation based on textStyle
+      const openingAnnotation =
+        textStyle === "codex"
+          ? getAnnotationForMove(codexAnnotations, -1, true)
+          : textStyle === "claude"
+            ? getAnnotationForMove(claudeAnnotations, -1, true)
+            : getAnnotationForMove(codexAnnotations, -1, true); // Use codex for original (same segments, show original text)
+
       return (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
           <div className="px-4 py-3 bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
@@ -76,9 +109,9 @@ export function ExplanationPanel() {
             </h3>
           </div>
           <div className="p-4">
-            {opening.annotated ? (
+            {openingAnnotation ? (
               <AnnotatedText
-                annotated={opening.annotated}
+                annotation={openingAnnotation}
                 originalText={opening.original}
                 textStyle={textStyle}
               />
@@ -184,21 +217,33 @@ export function ExplanationPanel() {
         </div>
 
         {/* Explanation Text (with annotations if available) */}
-        {explanation.annotated ? (
-          <AnnotatedText
-            annotated={explanation.annotated}
-            originalText={explanation.original}
-            textStyle={textStyle}
-            alternatives={explanation.alternativeAnalysis}
-          />
-        ) : (
-          <div
-            className="prose prose-sm max-w-none text-gray-600 dark:text-gray-300"
-            dangerouslySetInnerHTML={{
-              __html: explanation.original,
-            }}
-          />
-        )}
+        {(() => {
+          // Get annotation based on textStyle
+          const moveAnnotation =
+            textStyle === "codex"
+              ? getAnnotationForMove(codexAnnotations, currentMoveIndex, false)
+              : textStyle === "claude"
+                ? getAnnotationForMove(claudeAnnotations, currentMoveIndex, false)
+                : getAnnotationForMove(codexAnnotations, currentMoveIndex, false); // Use codex for original (same segments, show original text)
+
+          if (moveAnnotation) {
+            return (
+              <AnnotatedText
+                annotation={moveAnnotation}
+                originalText={explanation.original}
+                textStyle={textStyle}
+              />
+            );
+          }
+          return (
+            <div
+              className="prose prose-sm max-w-none text-gray-600 dark:text-gray-300"
+              dangerouslySetInnerHTML={{
+                __html: explanation.original,
+              }}
+            />
+          );
+        })()}
       </div>
     </div>
   );

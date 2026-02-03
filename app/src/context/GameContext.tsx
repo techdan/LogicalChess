@@ -8,10 +8,12 @@ import React, {
   useMemo,
 } from "react";
 import { Chess } from "chess.js";
-import { Game, HalfMove } from "@/types/game";
+import { Game, HalfMove, GameAnnotations } from "@/types/game";
 
 interface GameState {
   game: Game;
+  codexAnnotations: GameAnnotations | null;
+  claudeAnnotations: GameAnnotations | null;
   currentMoveIndex: number; // -1 = starting position, 0 = after 1.white, 1 = after 1...black, etc.
   isPlaying: boolean;
   showFullExplanation: boolean;
@@ -34,6 +36,8 @@ interface GameContextValue {
   currentHalfMove: HalfMove | null;
   totalHalfMoves: number;
   lastMove: { from: string; to: string } | null;
+  codexAnnotations: GameAnnotations | null;
+  claudeAnnotations: GameAnnotations | null;
 }
 
 const GameContext = createContext<GameContextValue | null>(null);
@@ -140,10 +144,14 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 export function GameProvider({
   children,
   game,
+  codexAnnotations = null,
+  claudeAnnotations = null,
   initialMoveIndex = -1,
 }: {
   children: ReactNode;
   game: Game;
+  codexAnnotations?: GameAnnotations | null;
+  claudeAnnotations?: GameAnnotations | null;
   initialMoveIndex?: number;
 }) {
   const totalHalfMoves = getTotalHalfMoves(game);
@@ -154,6 +162,8 @@ export function GameProvider({
 
   const [state, dispatch] = useReducer(gameReducer, {
     game,
+    codexAnnotations,
+    claudeAnnotations,
     currentMoveIndex: clampedInitialIndex,
     isPlaying: false,
     showFullExplanation: false,
@@ -172,6 +182,8 @@ export function GameProvider({
       lastMove: currentHalfMove?.from && currentHalfMove?.to
         ? { from: currentHalfMove.from, to: currentHalfMove.to }
         : null,
+      codexAnnotations: state.codexAnnotations,
+      claudeAnnotations: state.claudeAnnotations,
     };
   }, [state]);
 

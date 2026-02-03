@@ -1,11 +1,13 @@
-import { Chess } from "chess.js";
+import { Chess, Square } from "chess.js";
 import {
   Game,
-  Move,
   MoveExplanation,
-  ExplanationSegment,
+  AnnotationSegment,
   BoardVisualization,
-} from "../../src/types/game";
+  GameAnnotations,
+  HalfMoveAnnotation,
+  MoveAnnotation,
+} from "../../../src/types/game";
 
 type Side = "w" | "b";
 
@@ -19,7 +21,7 @@ export interface AnnotateStats {
   halfMoves: number;
   annotatedHalfMoves: number;
   clickableSegments: number;
-  missingCodexSegments: number;
+  missingTextSegments: number;
 }
 
 interface HalfMoveContext {
@@ -209,7 +211,7 @@ function resolveMoveReference(
     positionBeforeMove(ref.moveNumber, ref.side, beforeByKey) ?? current.beforeFen;
   const chess = new Chess(beforeFen);
   try {
-    const attempted = chess.move(ref.sanToken, { sloppy: true });
+    const attempted = chess.move(ref.sanToken, { strict: false });
     if (attempted) {
       return { fen: chess.fen(), from: attempted.from, to: attempted.to };
     }
@@ -233,7 +235,7 @@ function tryApplyMove(
   const fenToUse = turnOverride ? fenWithTurn(fen, turnOverride) : fen;
   const chess = new Chess(fenToUse);
   try {
-    const result = chess.move(sanToken, { sloppy: true });
+    const result = chess.move(sanToken, { strict: false });
     if (!result) return null;
     return { fen: chess.fen(), from: result.from, to: result.to };
   } catch {
@@ -327,7 +329,7 @@ function movesToTarget(
 
 function canArrowFromSquare(fen: string, from: string, to: string): boolean {
   const chess = new Chess(fen);
-  const piece = chess.get(from);
+  const piece = chess.get(from as Square);
   if (!piece) return false;
   const candidates = movesToTarget(fen, piece.color as Side, to);
   return candidates.some((c) => c.from === from);
@@ -465,7 +467,7 @@ function traceSlidingRay(
     if (currentTo && sq === currentTo) passesThroughCurrentTo = true;
     if (contextSquares.has(sq)) passesThroughContext = true;
 
-    const piece = chess.get(sq);
+    const piece = chess.get(sq as Square);
     if (piece) {
       return {
         endSquare: sq,
@@ -530,7 +532,7 @@ function buildBoardFromSquare(
   const pieceHints = collectPieceHints(normalizedContext);
   const contextSquares = collectSquaresInContext(normalizedContext, square);
   const chess = new Chess(fen);
-  const pieceAtSquare = chess.get(square);
+  const pieceAtSquare = chess.get(square as Square);
   const focusColor = detectFocusColor(
     normalizedContext,
     current,
@@ -555,7 +557,7 @@ function buildBoardFromSquare(
 
     if (rays.length > 0) {
       const scored = rays.map((r) => {
-        const blockerPiece = r.blockerSquare ? chess.get(r.blockerSquare) : null;
+        const blockerPiece = r.blockerSquare ? chess.get(r.blockerSquare as Square) : null;
         const blockerIsEnemy = blockerPiece && blockerPiece.color !== pieceAtSquare.color;
         const blockerIsOwn = blockerPiece && blockerPiece.color === pieceAtSquare.color;
         const score =
@@ -599,7 +601,7 @@ function buildBoardFromSquare(
           pieceSupportsLine(pieceAtSquare.type, squareToCoords(kingSquare).file - squareToCoords(square).file, squareToCoords(kingSquare).rank - squareToCoords(square).rank)
         ) {
           for (const sq of raySquares) {
-            const blocker = chess.get(sq);
+            const blocker = chess.get(sq as Square);
             if (blocker) highlights.add(sq);
           }
           highlights.add(kingSquare);
@@ -821,7 +823,7 @@ function buildAnnotatedSegments(
   current: HalfMoveContext,
   byKey: Map<string, HalfMoveContext>,
   beforeByKey: Map<string, string>
-): ExplanationSegment[] {
+): AnnotationSegment[] {
   const numberedMoveRefs = collectMoveReferences(paragraph);
   const bareSanCandidates = collectBareSanCandidates(paragraph).filter(
     (bare) => !overlapsAny(bare, numberedMoveRefs)
@@ -835,17 +837,17 @@ function buildAnnotatedSegments(
   );
 
   if (refs.length === 0) {
-    const codex = simplifyForCodex(paragraph);
+    const text = simplifyForCodex(paragraph);
     return [
       {
         type: "text",
         original: paragraph,
-        codex,
+        text,
       },
     ];
   }
 
-  const segments: ExplanationSegment[] = [];
+  const segments: AnnotationSegment[] = [];
   let cursor = 0;
   let variationFen: string | null = null;
   let variationMoveNumber: number | null = null;
@@ -859,7 +861,7 @@ function buildAnnotatedSegments(
         segments.push({
           type: "text",
           original: trimmed,
-          codex: simplifyForCodex(trimmed),
+          text: simplifyForCodex(trimmed),
         });
       }
     }
@@ -888,7 +890,7 @@ function buildAnnotatedSegments(
           }
         }
 
-        const chained = variationFen
+        const chained: { fen: string; from?: string; to?: string } | null = variationFen
           ? tryApplyMove(variationFen, ref.sanToken, ref.side)
           : null;
         if (chained) {
@@ -914,7 +916,7 @@ function buildAnnotatedSegments(
       segments.push({
         type: "clickable",
         original: refText,
-        codex: simplifyForCodex(refText),
+        text: simplifyForCodex(refText),
         board,
       });
     }
@@ -928,7 +930,7 @@ function buildAnnotatedSegments(
       segments.push({
         type: "text",
         original: tail,
-        codex: simplifyForCodex(tail),
+        text: simplifyForCodex(tail),
       });
     }
   }
@@ -937,9 +939,9 @@ function buildAnnotatedSegments(
 }
 
 function applyParagraphBreaks(
-  paragraphSegments: ExplanationSegment[],
+  paragraphSegments: AnnotationSegment[],
   paragraphIndex: number
-): ExplanationSegment[] {
+): AnnotationSegment[] {
   if (paragraphSegments.length === 0) return paragraphSegments;
 
   paragraphSegments[0] = {
@@ -949,31 +951,32 @@ function applyParagraphBreaks(
   return paragraphSegments;
 }
 
-function hasClickables(exp: MoveExplanation): boolean {
-  return (exp.annotated?.segments ?? []).some((s) => s.type === "clickable");
+function hasClickables(annotation: HalfMoveAnnotation | undefined): boolean {
+  return (annotation?.segments ?? []).some((s) => s.type === "clickable");
 }
 
-function hasMissingCodex(exp: MoveExplanation): boolean {
-  return (exp.annotated?.segments ?? []).some((s) => !s.codex || !s.codex.trim());
+function hasMissingText(annotation: HalfMoveAnnotation | undefined): boolean {
+  return (annotation?.segments ?? []).some((s) => !s.text || !s.text.trim());
 }
 
-function shouldAnnotate(exp: MoveExplanation, mode: AnnotateMode): boolean {
+function shouldAnnotate(existing: HalfMoveAnnotation | undefined, mode: AnnotateMode): boolean {
   if (mode === "overwrite") return true;
-  if (!exp.annotated?.segments || exp.annotated.segments.length === 0) return true;
-  if (hasMissingCodex(exp)) return true;
-  if (!hasClickables(exp)) return true;
+  if (!existing?.segments || existing.segments.length === 0) return true;
+  if (hasMissingText(existing)) return true;
+  if (!hasClickables(existing)) return true;
   return false;
 }
 
-function annotateExplanation(
+function buildHalfMoveAnnotation(
   explanation: MoveExplanation,
   current: HalfMoveContext,
   byKey: Map<string, HalfMoveContext>,
   beforeByKey: Map<string, string>,
+  existing: HalfMoveAnnotation | undefined,
   mode: AnnotateMode
-): MoveExplanation {
-  if (!shouldAnnotate(explanation, mode)) {
-    return explanation;
+): HalfMoveAnnotation {
+  if (!shouldAnnotate(existing, mode) && existing) {
+    return existing;
   }
 
   const paragraphs =
@@ -984,28 +987,24 @@ function annotateExplanation(
           .map((p) => p.trim())
           .filter(Boolean);
 
-  const segments: ExplanationSegment[] = [];
+  const segments: AnnotationSegment[] = [];
 
   paragraphs.forEach((paragraph, index) => {
     const paragraphSegments = buildAnnotatedSegments(paragraph, current, byKey, beforeByKey);
     segments.push(...applyParagraphBreaks(paragraphSegments, index));
   });
 
-  return {
-    ...explanation,
-    annotated: {
-      segments,
-    },
-  };
+  return { segments };
 }
 
 function annotateOpening(
   opening: MoveExplanation | undefined,
   byKey: Map<string, HalfMoveContext>,
   beforeByKey: Map<string, string>,
+  existing: HalfMoveAnnotation | undefined,
   mode: AnnotateMode
-): MoveExplanation | undefined {
-  if (!opening) return opening;
+): HalfMoveAnnotation | undefined {
+  if (!opening) return undefined;
 
   const pseudoContext: HalfMoveContext = {
     key: "intro",
@@ -1019,39 +1018,19 @@ function annotateOpening(
     explanation: opening,
   };
 
-  return annotateExplanation(opening, pseudoContext, byKey, beforeByKey, mode);
+  return buildHalfMoveAnnotation(opening, pseudoContext, byKey, beforeByKey, existing, mode);
 }
 
-function annotateHalfMove(
-  move: Move,
-  side: Side,
-  contextByKey: Map<string, HalfMoveContext>,
-  byKey: Map<string, HalfMoveContext>,
-  beforeByKey: Map<string, string>,
-  mode: AnnotateMode
-): boolean {
-  const half = side === "w" ? move.white : move.black;
-  if (!half) return false;
-
-  const key = `${move.moveNumber}${side}`;
-  const ctx = contextByKey.get(key);
-  if (!ctx) return false;
-
-  const before = half.explanation;
-  half.explanation = annotateExplanation(half.explanation, ctx, byKey, beforeByKey, mode);
-  return before !== half.explanation;
-}
-
-function computeStats(game: Game): AnnotateStats {
+function computeStats(annotations: GameAnnotations): AnnotateStats {
   let halfMoves = 0;
   let clickableSegments = 0;
-  let missingCodexSegments = 0;
+  let missingTextSegments = 0;
 
-  const scan = (exp: MoveExplanation | undefined): void => {
-    if (!exp?.annotated?.segments) return;
-    for (const segment of exp.annotated.segments) {
-      if (!segment.codex || !segment.codex.trim()) {
-        missingCodexSegments++;
+  const scan = (half: HalfMoveAnnotation | undefined): void => {
+    if (!half?.segments) return;
+    for (const segment of half.segments) {
+      if (!segment.text || !segment.text.trim()) {
+        missingTextSegments++;
       }
       if (segment.type === "clickable") {
         clickableSegments++;
@@ -1059,18 +1038,18 @@ function computeStats(game: Game): AnnotateStats {
     }
   };
 
-  if (game.opening) {
-    scan(game.opening);
+  if (annotations.opening) {
+    scan(annotations.opening);
   }
 
-  for (const move of game.moves) {
+  for (const move of annotations.moves) {
     if (move.white) {
       halfMoves++;
-      scan(move.white.explanation);
+      scan(move.white);
     }
     if (move.black) {
       halfMoves++;
-      scan(move.black.explanation);
+      scan(move.black);
     }
   }
 
@@ -1078,12 +1057,16 @@ function computeStats(game: Game): AnnotateStats {
     halfMoves,
     annotatedHalfMoves: halfMoves,
     clickableSegments,
-    missingCodexSegments,
+    missingTextSegments,
   };
 }
 
-export function annotateGameCodex(game: Game, options?: AnnotateOptions): {
-  game: Game;
+export function annotateGameCodex(
+  game: Game,
+  existing: GameAnnotations | undefined,
+  options?: AnnotateOptions
+): {
+  annotations: GameAnnotations;
   stats: AnnotateStats;
 } {
   const mode: AnnotateMode = options?.mode ?? "fill-missing";
@@ -1092,21 +1075,73 @@ export function annotateGameCodex(game: Game, options?: AnnotateOptions): {
     contexts.map((ctx) => [ctx.key, ctx])
   );
 
-  let annotatedHalfMoves = 0;
-
-  game.opening = annotateOpening(game.opening, byKey, beforeByKey, mode);
-
-  for (const move of game.moves) {
-    if (annotateHalfMove(move, "w", contextByKey, byKey, beforeByKey, mode)) {
-      annotatedHalfMoves++;
-    }
-    if (annotateHalfMove(move, "b", contextByKey, byKey, beforeByKey, mode)) {
-      annotatedHalfMoves++;
+  const existingMoves = new Map<number, MoveAnnotation>();
+  if (existing?.moves) {
+    for (const move of existing.moves) {
+      existingMoves.set(move.moveNumber, move);
     }
   }
 
-  const stats = computeStats(game);
+  const annotations: GameAnnotations = {
+    gameId: game.id,
+    annotator: "codex",
+    opening: undefined,
+    moves: [],
+  };
+
+  let annotatedHalfMoves = 0;
+
+  annotations.opening = annotateOpening(
+    game.opening,
+    byKey,
+    beforeByKey,
+    existing?.opening,
+    mode
+  );
+
+  for (const move of game.moves) {
+    const existingMove = existingMoves.get(move.moveNumber);
+    const next: MoveAnnotation = { moveNumber: move.moveNumber };
+
+    if (move.white) {
+      const existingWhite = existingMove?.white;
+      const should = shouldAnnotate(existingWhite, mode);
+      const ctx = contextByKey.get(`${move.moveNumber}w`);
+      if (ctx) {
+        next.white = buildHalfMoveAnnotation(
+          move.white.explanation,
+          ctx,
+          byKey,
+          beforeByKey,
+          existingWhite,
+          mode
+        );
+        if (should) annotatedHalfMoves++;
+      }
+    }
+
+    if (move.black) {
+      const existingBlack = existingMove?.black;
+      const should = shouldAnnotate(existingBlack, mode);
+      const ctx = contextByKey.get(`${move.moveNumber}b`);
+      if (ctx) {
+        next.black = buildHalfMoveAnnotation(
+          move.black.explanation,
+          ctx,
+          byKey,
+          beforeByKey,
+          existingBlack,
+          mode
+        );
+        if (should) annotatedHalfMoves++;
+      }
+    }
+
+    annotations.moves.push(next);
+  }
+
+  const stats = computeStats(annotations);
   stats.annotatedHalfMoves = annotatedHalfMoves;
 
-  return { game, stats };
+  return { annotations, stats };
 }

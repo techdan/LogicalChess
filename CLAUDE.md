@@ -10,23 +10,23 @@ Everything clickable (buttons, links, expandable text, etc) should have a pointe
 ### Project Structure
 ```
 LogicalChess/
-├── book/epub_extracted/OEBPS/    # Source book content (HTML + images)
-├── Logical Chess Spec.md         # Full technical spec
-└── app/                          # Next.js application
-    ├── scripts/parse-game1.ts    # Data extraction script
-    └── src/
-        ├── app/page.tsx          # Entry point, loads game data
-        ├── types/game.ts         # TypeScript interfaces (Game, Move, HalfMove, etc.)
-        ├── context/GameContext.tsx  # State management (useReducer)
-        ├── hooks/                # useAutoPlay, useKeyboardNavigation
-        ├── data/games/game-01.json  # Preprocessed game data
-        └── components/
-            ├── chess/ChessBoard.tsx     # react-chessboard wrapper
-            ├── chess/BoardControls.tsx  # Navigation buttons
-            ├── game/GameViewer.tsx      # Main layout orchestrator
-            ├── game/MoveList.tsx        # Clickable move table
-            ├── game/ExplanationPanel.tsx # Summary + principles + full text
-            └── layout/Header.tsx        # Game metadata
+|-- book/epub_extracted/OEBPS/    # Source book content (HTML + images)
+|-- Logical Chess Spec.md         # Full technical spec
+`-- app/                          # Next.js application
+    |-- scripts/parse-game1.ts    # Data extraction script
+    `-- src/
+        |-- app/page.tsx          # Entry point, loads game data
+        |-- types/game.ts         # TypeScript interfaces (Game, Move, HalfMove, etc.)
+        |-- context/GameContext.tsx  # State management (useReducer)
+        |-- hooks/                # useAutoPlay, useKeyboardNavigation
+        |-- data/games/game-01.json  # Preprocessed game data
+        `-- components/
+            |-- chess/ChessBoard.tsx     # react-chessboard wrapper
+            |-- chess/BoardControls.tsx  # Navigation buttons
+            |-- game/GameViewer.tsx      # Main layout orchestrator
+            |-- game/MoveList.tsx        # Clickable move table
+            |-- game/ExplanationPanel.tsx # Summary + principles + full text
+            `-- layout/Header.tsx        # Game metadata
 ```
 
 ### Key Technologies
@@ -85,7 +85,7 @@ npx tsx scripts/parse-game1.ts  # Regenerate game data
 4. **Styling**: Use Tailwind utility classes
 
 ### Planned Features (Phase 5)
-See `Logical Chess Spec.md` → "Phase 5: Enhanced Explanations" for full details:
+See `Logical Chess Spec.md` -> "Phase 5: Enhanced Explanations" for full details:
 1. **Visual Mini-Boards**: Inline boards showing highlighted squares, alternative moves
 2. **Modernized Text Toggle**: Simplified 5th-grade-readable explanations (default) with original text option
 

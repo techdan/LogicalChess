@@ -9,7 +9,6 @@ import {
   HalfMove,
   MoveExplanation,
   ExplanationSource,
-  ExplanationSegment,
   DiagramPosition,
   PieceType,
 } from "../src/types/game";
@@ -133,50 +132,6 @@ function buildSource(paragraphs: string[]): ExplanationSource {
   };
 }
 
-function loadPreviousGame(): Game | null {
-  if (!fs.existsSync(OUTPUT_PATH)) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(fs.readFileSync(OUTPUT_PATH, "utf-8")) as Game;
-  } catch (error) {
-    console.warn("Failed to load previous game data:", (error as Error).message);
-    return null;
-  }
-}
-
-function buildExplanationLookup(game: Game | null): Map<string, MoveExplanation> {
-  const lookup = new Map<string, MoveExplanation>();
-  if (!game) return lookup;
-
-  if (game.opening) {
-    lookup.set("intro", game.opening);
-  }
-
-  for (const move of game.moves) {
-    if (move.white) {
-      lookup.set(`${move.moveNumber}w`, move.white.explanation);
-    }
-    if (move.black) {
-      lookup.set(`${move.moveNumber}b`, move.black.explanation);
-    }
-  }
-
-  const lastMove = game.moves[game.moves.length - 1];
-  const resign =
-    lastMove?.white?.san === "Resigns"
-      ? lastMove.white
-      : lastMove?.black?.san === "Resigns"
-        ? lastMove.black
-        : null;
-  if (resign) {
-    lookup.set("result", resign.explanation);
-  }
-
-  return lookup;
-}
-
 // Extract explanations preserving paragraph structure. We include list items so
 // "maxims" lists stay attached to the move that introduces them.
 function extractExplanations(html: string): Map<string, string[]> {
@@ -228,17 +183,6 @@ function extractExplanations(html: string): Map<string, string[]> {
   return explanations;
 }
 
-function createSegmentsFromParagraphs(paragraphs: string[]): ExplanationSegment[] {
-  return paragraphs.map((original, index) => ({
-    type: "text",
-    original,
-    // Leave Claude/Codex blank for now; UI will fall back to original.
-    claude: "",
-    codex: "",
-    newParagraph: index > 0,
-  }));
-}
-
 function generateSummary(text: string): string {
   if (!text) return "";
   const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 15);
@@ -275,24 +219,15 @@ function extractPrinciples(text: string): string[] {
 }
 
 async function buildExplanation(
-  paragraphs: string[],
-  previous?: MoveExplanation
+  paragraphs: string[]
 ): Promise<MoveExplanation> {
   const original = paragraphs.join(" ");
   const source = buildSource(paragraphs);
-
-  const previousHash = previous?.source?.hash ?? (previous?.original ? hashText(previous.original) : null);
-  const canReuse = previous && previousHash === source.hash && previous.annotated;
-
-  const segments = canReuse ? previous.annotated!.segments : createSegmentsFromParagraphs(paragraphs);
 
   return {
     original,
     summary: generateSummary(original),
     keyPrinciples: extractPrinciples(original),
-    annotated: {
-      segments,
-    },
     source,
   };
 }
@@ -302,8 +237,6 @@ async function parseGame2(): Promise<Game> {
   const html = fs.readFileSync(htmlPath, "utf-8");
 
   const explanations = extractExplanations(html);
-  const previousGame = loadPreviousGame();
-  const previousExplanations = buildExplanationLookup(previousGame);
 
   const chess = new Chess();
   const moves: Move[] = [];
@@ -326,7 +259,7 @@ async function parseGame2(): Promise<Game> {
 
   const introParagraphs = explanations.get("intro") || [];
   const opening = introParagraphs.length > 0
-    ? await buildExplanation(introParagraphs, previousExplanations.get("intro"))
+    ? await buildExplanation(introParagraphs)
     : undefined;
 
   for (let i = 0; i < GAME2_MOVES.length; i++) {
@@ -345,10 +278,7 @@ async function parseGame2(): Promise<Game> {
       const originalParagraphs = explanations.get(explanationKey) || [];
       const fenAfter = chess.fen();
 
-      const explanation = await buildExplanation(
-        originalParagraphs,
-        previousExplanations.get(explanationKey)
-      );
+      const explanation = await buildExplanation(originalParagraphs);
 
       const halfMove: HalfMove = {
         san: result.san,
@@ -392,10 +322,7 @@ async function parseGame2(): Promise<Game> {
   // Add a separate "Resigns" half-move for the result text.
   const resultParagraphs = explanations.get("result") || [];
   if (resultParagraphs.length > 0) {
-    const resignExplanation = await buildExplanation(
-      resultParagraphs,
-      previousExplanations.get("result")
-    );
+    const resignExplanation = await buildExplanation(resultParagraphs);
     const resignHalfMove: HalfMove = {
       san: "Resigns",
       uci: "",

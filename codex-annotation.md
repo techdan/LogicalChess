@@ -80,6 +80,12 @@ Avoid clicks for:
 - General principles without position references.
 - Piece mentions that are purely abstract (no square, line, or action).
 
+## Plan Visualization Safety (Required)
+- **No unmentioned moves:** Do not add any move that is not explicitly mentioned in the segment text.
+- **Plans use the current position:** When text says a plan like "bring the queen to b3," use the position **after the move being explained** (the current FEN) and draw an arrow from the piece to the target square.
+- **Do not insert opponent moves** to make a planned move legal. If the plan is not legal immediately, still show it as a plan arrow on the current position.
+- **If a plan depends on an unmentioned opponent reply:** Do not invent the opponent's move. Instead, you may keep the same piece placement and flip the FEN side-to-move purely to visualize the planned move sequence. Do not move any unmentioned pieces.
+
 Alternate densities:
 - Low: only explicit squares or SAN.
 - High: also link implied tactical claims.
@@ -209,4 +215,3 @@ Details: `docs/deterministic/codex-annotator.md`
 ## Notes
 - This guide is LLM-first and assumes the parser only extracts original text.
 - The deterministic script is an alternative approach, not a requirement.
-

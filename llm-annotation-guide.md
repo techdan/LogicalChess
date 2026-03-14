@@ -188,6 +188,13 @@ When a sentence transitions into a move sequence:
 | Resign explanation | Position AFTER the last played move |
 | Abstract comparison (knight center vs edge) | Minimal board with just the piece |
 
+### Plan Visualization Safety (Required)
+- **No unmentioned moves:** Do not add any move that is not explicitly mentioned in the segment text.
+  - **Plans use the current position:** When text says a plan like "bring the queen to b3," use the position **after the move being explained** and draw an arrow from the piece to the target square.
+  - **Do not insert opponent moves** to make a planned move legal. If the plan is not legal immediately, still show it as a plan arrow on the current position.
+  - **If a plan depends on an unmentioned opponent reply:** Do not invent the opponent's move. Instead, you may keep the same piece placement and flip the FEN side-to-move purely to visualize the planned move sequence. Do not move any unmentioned pieces.
+  - **Exception - explicit hypotheticals:** When text explicitly describes a future state (e.g., "The two pawns will then control c5, d5, e5, f5"), you MAY show that hypothetical position. The key distinction: show positions the text describes, but don't invent intermediate moves to reach them.
+
 ### Action-to-Target Visualization
 
 When text claims a piece **attacks, pressures, guards, or targets** something:
@@ -432,4 +439,3 @@ This guide supersedes:
 - `claude-annotation.md` - Claude-specific instructions (now subset of this guide)
 
 Those files remain for reference but this guide is the authoritative source.
-

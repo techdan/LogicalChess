@@ -1,99 +1,107 @@
-## General Rules
+## Mission
 
-Everything clickable (buttons, links, expandable text, etc) should have a pointer cursor to indicate it is clickable.
+Build a readable, board-assisted version of "Logical Chess: Move By Move" for a bright young intermediate player who can follow multi-step ideas but is not fluent in notation yet.
 
+The root source of truth is `Logical Chess Spec.md`.
 
-## Architecture Quick Reference
+Legacy architecture and annotation docs have been moved to `docs/archive/`.
 
-**See `Logical Chess Spec.md` for full technical documentation.**
+## Non-Negotiables
 
-### Project Structure
-```
+- Everything clickable must have a pointer cursor.
+- Chess correctness comes first. All real board states must come from deterministic move replay with `chess.js`.
+- Keep all instructional content from the book, including alternative moves and side lines discussed in the text.
+- Prefer clearer explanations over preserving Chernev's voice.
+- Keep SAN visible, but make it easier to read with a gloss such as `Nf3 (Knight to f3)`.
+- Do not add runtime LLM calls.
+
+## Product Direction
+
+- The learner-facing product should have one default annotation track, not a `Codex` vs `Claude` comparison.
+- `Original` text can remain as a comparison view.
+- Avoid inline board expansion that pushes the explanation text around.
+- Prefer the preview area for sentence-linked boards.
+- The preview area should eventually support multiple cards at once for dense passages and alternative-move lists.
+- Preserve the book's paragraph structure unless a split is necessary for understanding.
+- Do not over-fragment passages just because many words could be clickable.
+
+## Current Transitional State
+
+The current app still uses:
+
+- `game-XX.codex.json`
+- `game-XX.claude.json`
+- a learner-facing text-style toggle for `Codex / Claude / Original`
+
+Treat that as transitional. When changing the product, move toward one annotation file per game.
+
+## Important Paths
+
+```text
 LogicalChess/
-├── book/epub_extracted/OEBPS/    # Source book content (HTML + images)
-├── Logical Chess Spec.md         # Full technical spec
-└── app/                          # Next.js application
-    ├── scripts/parse-game1.ts    # Data extraction script
-    └── src/
-        ├── app/page.tsx          # Entry point, loads game data
-        ├── types/game.ts         # TypeScript interfaces (Game, Move, HalfMove, etc.)
-        ├── context/GameContext.tsx  # State management (useReducer)
-        ├── hooks/                # useAutoPlay, useKeyboardNavigation
-        ├── data/games/game-01.json  # Preprocessed game data
-        └── components/
-            ├── chess/ChessBoard.tsx     # react-chessboard wrapper
-            ├── chess/BoardControls.tsx  # Navigation buttons
-            ├── game/GameViewer.tsx      # Main layout orchestrator
-            ├── game/MoveList.tsx        # Clickable move table
-            ├── game/ExplanationPanel.tsx # Summary + principles + full text
-            └── layout/Header.tsx        # Game metadata
+|-- AGENTS.md
+|-- Logical Chess Spec.md
+|-- docs/archive/
+|-- book/epub_extracted/OEBPS/
+`-- app/
+    |-- scripts/
+    |   |-- parse-game1.ts
+    |   |-- parse-game2.ts
+    |   `-- deterministic/
+    `-- src/
+        |-- app/page.tsx
+        |-- context/GameContext.tsx
+        |-- types/game.ts
+        |-- data/games/
+        `-- components/
+            |-- chess/
+            |-- game/
+            `-- layout/
 ```
 
-### Key Technologies
-- **Next.js 16 + React 19 + TypeScript** - Core framework
-- **react-chessboard v5** - Board rendering (uses `options` prop API, NOT v4 individual props)
-- **chess.js** - Game logic and FEN generation
-- **Tailwind CSS v4** - Styling
-- **lucide-react** - Icons
+## Key Technical Notes
 
-### State Management
-GameContext provides:
-- `currentMoveIndex` (-1 = start, 0-33 = half-move index)
-- `currentFen` - Board position at current move
-- `currentHalfMove` - Move object with san, from, to, fenAfter, explanation
-- `lastMove` - For arrow display on board
+- Framework: Next.js 16 + React 19 + TypeScript
+- Board library: `react-chessboard` v5 using the `options` prop API
+- Chess engine/state: `chess.js`
+- Styling: Tailwind CSS v4
 
-### Data Model (see types/game.ts)
-```typescript
-HalfMove {
-  san: string;           // "Nf3"
-  from: string;          // "g1"
-  to: string;            // "f3"
-  fenAfter: string;      // FEN position after move
-  explanation: {
-    original: string;    // Full book text
-    summary: string;     // 1-2 sentence condensed
-    keyPrinciples: string[];  // Chess principles
-  }
-}
-```
+`GameContext` is the runtime state hub. It currently exposes:
 
-### react-chessboard v5 Usage
-```tsx
-<Chessboard
-  options={{
-    position: fenString,
-    allowDragging: false,
-    arrows: [{ startSquare: "e2", endSquare: "e4", color: "rgba(255,170,0,0.8)" }],
-    customSquareStyles: { e4: { backgroundColor: "rgba(255,255,0,0.4)" } },
-  }}
-/>
-```
+- `currentMoveIndex`
+- `currentFen`
+- `currentHalfMove`
+- `lastMove`
 
-### Running the App
+If you change the explanation or annotation model, update:
+
+1. `app/src/types/game.ts`
+2. parser or annotation scripts under `app/scripts/`
+3. data files under `app/src/data/games/`
+4. UI consumers such as `page.tsx`, `GameContext.tsx`, `ExplanationPanel.tsx`, and `AnnotatedText.tsx`
+
+## Working Rules
+
+- Use per-game files. Do not create one giant cross-game annotation file.
+- Use the real game position by default for previews.
+- Only use minimal boards for truly abstract concepts.
+- If the text describes a plan or hypothetical, do not invent unmentioned moves just to make the position legal-looking.
+- If a sentence, clause, or move reference opens a preview, the preview must clearly correspond to that exact text.
+- Keep alternative moves from the book in the product, but prefer stacked preview cards over text reflow.
+
+## Commands
+
 ```bash
 cd app
 npm install
-npm run dev              # Dev server at localhost:3000
-npx tsx scripts/parse-game1.ts  # Regenerate game data
+npm run dev
+npm run lint
+npx tsx scripts/parse-game1.ts
+npx tsx scripts/parse-game2.ts
 ```
 
-### Adding New Features
-1. **New component**: Add to appropriate folder under `components/`
-2. **New state**: Add action type to GameContext reducer
-3. **New game data field**: Update types/game.ts, then parse-game1.ts, then regenerate JSON
-4. **Styling**: Use Tailwind utility classes
+## Documentation Hygiene
 
-### Planned Features (Phase 5)
-See `Logical Chess Spec.md` → "Phase 5: Enhanced Explanations" for full details:
-1. **Visual Mini-Boards**: Inline boards showing highlighted squares, alternative moves
-2. **Modernized Text Toggle**: Simplified 5th-grade-readable explanations (default) with original text option
-
-
-## Architecture Guide
-
-For every project, write a detailed FOR[yourname].md file that explains the whole project in plain language.
-
-Explain the technical architecture, the structure of the codebase and how the various parts are connected, the technologies used, why we made these technical decisions, and lessons I can learn from it (this should include the bugs we ran into and how we fixed them, potential pitfalls and how to avoid them in the future, new technologies used, how good engineers think and work, best practices, etc).
-
-It should be very engaging to read; don't make it sound like boring technical documentation/textbook. Where appropriate, use analogies and anecdotes to make it more understandable and memorable.
+- Update `Logical Chess Spec.md` when the product direction changes.
+- Keep old docs in `docs/archive/`; do not scatter new spec fragments across the root.
+- If you create personal exploratory notes, put them outside the root spec set so the root stays clean.

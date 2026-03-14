@@ -1,7 +1,7 @@
 export interface Game {
   id: number;
   metadata: GameMetadata;
-  opening?: MoveExplanation;      // Intro text shown at starting position
+  opening?: MoveExplanation; // Intro text shown at starting position
   moves: Move[];
   diagrams: DiagramPosition[];
 }
@@ -83,14 +83,37 @@ export interface DiagramPosition {
 
 export type PieceType = "p" | "n" | "b" | "r" | "q" | "k";
 
-// Separate annotation file types
-export interface AnnotationSegment {
-  type: "text" | "clickable";
+export interface PreviewItem {
+  id: string;
+  title: string;
+  description: string;
+  fen: string;
+  highlights: string[];
+  arrows?: { from: string; to: string }[];
+}
+
+export interface PreviewPayload {
+  mode: "single" | "stack";
+  items: PreviewItem[];
+}
+
+interface BaseAnnotationSegment {
   original: string;
   text: string;
-  board?: BoardVisualization;
   newParagraph?: boolean;
+  notationGloss?: string;
 }
+
+export interface TextAnnotationSegment extends BaseAnnotationSegment {
+  type: "text";
+}
+
+export interface PreviewAnnotationSegment extends BaseAnnotationSegment {
+  type: "preview";
+  preview: PreviewPayload;
+}
+
+export type AnnotationSegment = TextAnnotationSegment | PreviewAnnotationSegment;
 
 export interface HalfMoveAnnotation {
   segments: AnnotationSegment[];
@@ -104,7 +127,32 @@ export interface MoveAnnotation {
 
 export interface GameAnnotations {
   gameId: number;
-  annotator: "codex" | "claude";
   opening?: HalfMoveAnnotation;
   moves: MoveAnnotation[];
+}
+
+// Transitional legacy annotation file types kept for Game 2 compatibility.
+export interface LegacyAnnotationSegment {
+  type: "text" | "clickable";
+  original: string;
+  text: string;
+  board?: BoardVisualization;
+  newParagraph?: boolean;
+}
+
+export interface LegacyHalfMoveAnnotation {
+  segments: LegacyAnnotationSegment[];
+}
+
+export interface LegacyMoveAnnotation {
+  moveNumber: number;
+  white?: LegacyHalfMoveAnnotation;
+  black?: LegacyHalfMoveAnnotation;
+}
+
+export interface LegacyGameAnnotations {
+  gameId: number;
+  annotator: "codex" | "claude";
+  opening?: LegacyHalfMoveAnnotation;
+  moves: LegacyMoveAnnotation[];
 }

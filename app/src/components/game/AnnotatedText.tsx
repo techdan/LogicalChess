@@ -2,13 +2,15 @@
 
 import { ClickableNotation } from "./ClickableNotation";
 import { HalfMoveAnnotation, AnnotationSegment } from "@/types/game";
+import { normalizeBookText } from "@/lib/text";
 
-type TextStyle = "original" | "claude" | "codex";
+type TextStyle = "modern" | "original";
 
 interface AnnotatedTextProps {
   annotation: HalfMoveAnnotation;
   originalText?: string;
-  textStyle?: TextStyle;  // "original" | "claude" | "codex"
+  textStyle?: TextStyle;
+  contextLabel: string;
 }
 
 // Parse *italics* in text and return React nodes
@@ -25,16 +27,16 @@ function parseItalics(text: string, keyPrefix: string): React.ReactNode[] {
 export function AnnotatedText({
   annotation,
   originalText,
-  textStyle = "claude",
+  textStyle = "modern",
+  contextLabel,
 }: AnnotatedTextProps) {
   // Helper to get the right text based on selected style
   const getText = (segment: AnnotationSegment) => {
     // For "original" style, show the original text
     if (textStyle === "original") {
-      return segment.original || segment.text || "";
+      return normalizeBookText(segment.original || segment.text || "");
     }
-    // For "codex" or "claude" styles, show the modernized text
-    return segment.text || segment.original || "";
+    return normalizeBookText(segment.text || segment.original || "");
   };
 
   // If we have annotated segments, render them
@@ -77,16 +79,20 @@ export function AnnotatedText({
                 );
               }
 
-              // Clickable text that shows a board when clicked - render inline
-              if (segment.type === "clickable" && text && segment.board) {
+              if (segment.type === "preview" && text) {
+                const previewId = `${contextLabel}-${pIndex}-${sIndex}`
+                  .toLowerCase()
+                  .replace(/[^a-z0-9-]+/g, "-");
+
                 return (
                   <span key={sIndex}>
                     {needsSpace && " "}
                     <ClickableNotation
-                      fen={segment.board.fen}
-                      highlights={segment.board.highlights}
-                      arrows={segment.board.arrows}
-                      caption={segment.board.description}
+                      previewId={previewId}
+                      preview={segment.preview}
+                      triggerText={text}
+                      contextLabel={contextLabel}
+                      caption={segment.preview.items[0]?.title ?? text}
                     >
                       {parseItalics(text, `seg${pIndex}-${sIndex}`)}
                     </ClickableNotation>
@@ -105,8 +111,8 @@ export function AnnotatedText({
   // Fallback to plain text if no annotations
   return (
     <div
-      className="prose prose-sm max-w-none text-gray-600"
-      dangerouslySetInnerHTML={{ __html: originalText || "" }}
+      className="prose prose-sm max-w-none text-gray-600 dark:text-gray-300"
+      dangerouslySetInnerHTML={{ __html: normalizeBookText(originalText || "") }}
     />
   );
 }

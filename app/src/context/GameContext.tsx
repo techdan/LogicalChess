@@ -7,16 +7,13 @@ import React, {
   ReactNode,
   useMemo,
 } from "react";
-import { Chess } from "chess.js";
 import { Game, HalfMove, GameAnnotations } from "@/types/game";
 
 interface GameState {
   game: Game;
-  codexAnnotations: GameAnnotations | null;
-  claudeAnnotations: GameAnnotations | null;
+  annotations: GameAnnotations | null;
   currentMoveIndex: number; // -1 = starting position, 0 = after 1.white, 1 = after 1...black, etc.
   isPlaying: boolean;
-  showFullExplanation: boolean;
 }
 
 type GameAction =
@@ -26,8 +23,7 @@ type GameAction =
   | { type: "FIRST_MOVE" }
   | { type: "LAST_MOVE" }
   | { type: "TOGGLE_PLAY" }
-  | { type: "STOP_PLAY" }
-  | { type: "TOGGLE_EXPLANATION" };
+  | { type: "STOP_PLAY" };
 
 interface GameContextValue {
   state: GameState;
@@ -36,8 +32,7 @@ interface GameContextValue {
   currentHalfMove: HalfMove | null;
   totalHalfMoves: number;
   lastMove: { from: string; to: string } | null;
-  codexAnnotations: GameAnnotations | null;
-  claudeAnnotations: GameAnnotations | null;
+  annotations: GameAnnotations | null;
 }
 
 const GameContext = createContext<GameContextValue | null>(null);
@@ -129,13 +124,6 @@ function gameReducer(state: GameState, action: GameAction): GameState {
         ...state,
         isPlaying: false,
       };
-
-    case "TOGGLE_EXPLANATION":
-      return {
-        ...state,
-        showFullExplanation: !state.showFullExplanation,
-      };
-
     default:
       return state;
   }
@@ -144,14 +132,12 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 export function GameProvider({
   children,
   game,
-  codexAnnotations = null,
-  claudeAnnotations = null,
+  annotations = null,
   initialMoveIndex = -1,
 }: {
   children: ReactNode;
   game: Game;
-  codexAnnotations?: GameAnnotations | null;
-  claudeAnnotations?: GameAnnotations | null;
+  annotations?: GameAnnotations | null;
   initialMoveIndex?: number;
 }) {
   const totalHalfMoves = getTotalHalfMoves(game);
@@ -162,16 +148,13 @@ export function GameProvider({
 
   const [state, dispatch] = useReducer(gameReducer, {
     game,
-    codexAnnotations,
-    claudeAnnotations,
+    annotations,
     currentMoveIndex: clampedInitialIndex,
     isPlaying: false,
-    showFullExplanation: false,
   });
 
   const value = useMemo(() => {
     const currentHalfMove = getHalfMoveAtIndex(state.game, state.currentMoveIndex);
-    const previousHalfMove = getHalfMoveAtIndex(state.game, state.currentMoveIndex - 1);
 
     return {
       state,
@@ -182,8 +165,7 @@ export function GameProvider({
       lastMove: currentHalfMove?.from && currentHalfMove?.to
         ? { from: currentHalfMove.from, to: currentHalfMove.to }
         : null,
-      codexAnnotations: state.codexAnnotations,
-      claudeAnnotations: state.claudeAnnotations,
+      annotations: state.annotations,
     };
   }, [state]);
 

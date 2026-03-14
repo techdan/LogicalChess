@@ -2,10 +2,15 @@
 
 import { usePreviewBoard } from "@/context/PreviewBoardContext";
 import { useTheme } from "@/context/ThemeContext";
+import { PreviewPayload } from "@/types/game";
 
 interface ClickableNotationProps {
   children: React.ReactNode;
-  fen: string;
+  previewId?: string;
+  preview?: PreviewPayload;
+  triggerText?: string;
+  contextLabel?: string;
+  fen?: string;
   highlights?: string[];
   arrows?: { from: string; to: string }[];
   caption: string;
@@ -13,15 +18,37 @@ interface ClickableNotationProps {
 
 export function ClickableNotation({
   children,
+  previewId,
+  preview,
+  triggerText,
+  contextLabel = "Linked preview",
   fen,
   highlights = [],
   arrows = [],
   caption,
 }: ClickableNotationProps) {
-  const { showPreview, hidePreview, previewBoard } = usePreviewBoard();
+  const { togglePreviewGroup, isPreviewGroupOpen } = usePreviewBoard();
   const { colorTheme } = useTheme();
+  const resolvedPreviewId = previewId ?? caption;
+  const resolvedPreview =
+    preview ??
+    (fen
+      ? {
+          mode: "single" as const,
+          items: [
+            {
+              id: `${resolvedPreviewId}-item-0`,
+              title: caption,
+              description: triggerText ?? caption,
+              fen,
+              highlights,
+              arrows,
+            },
+          ],
+        }
+      : null);
 
-  const isActive = previewBoard?.caption === caption;
+  const isActive = isPreviewGroupOpen(resolvedPreviewId);
 
   const themeClasses =
     colorTheme === "orange"
@@ -33,19 +60,25 @@ export function ClickableNotation({
         : "text-indigo-600 dark:text-indigo-300 hover:text-indigo-800 dark:hover:text-indigo-100 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 decoration-indigo-300";
 
   const handleClick = () => {
-    if (isActive) {
-      hidePreview();
-    } else {
-      showPreview({ fen, highlights, arrows, caption });
+    if (!resolvedPreview) {
+      return;
     }
+
+    togglePreviewGroup({
+      id: resolvedPreviewId,
+      contextLabel,
+      triggerText: triggerText ?? caption,
+      payload: resolvedPreview,
+    });
   };
 
   return (
-    <span
+    <button
+      type="button"
       onClick={handleClick}
-      className={`cursor-pointer underline decoration-dotted underline-offset-4 transition-all rounded px-0.5 -mx-0.5 ${themeClasses}`}
+      className={`inline cursor-pointer text-left underline decoration-dotted underline-offset-4 transition-all rounded px-0.5 -mx-0.5 ${themeClasses}`}
     >
       {children}
-    </span>
+    </button>
   );
 }

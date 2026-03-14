@@ -12,18 +12,20 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-    const [colorTheme, setColorTheme] = useState<ThemeColor>("orange");
+    const [colorTheme, setColorTheme] = useState<ThemeColor>(() => {
+        if (typeof window === "undefined") {
+            return "orange";
+        }
+
+        const savedTheme = localStorage.getItem("color-theme") as ThemeColor | null;
+        return savedTheme === "indigo" || savedTheme === "orange" ? savedTheme : "orange";
+    });
 
     useEffect(() => {
-        // Check local storage or default to orange
-        const savedTheme = localStorage.getItem("color-theme") as ThemeColor;
-        const themeToUse = (savedTheme === "indigo" || savedTheme === "orange") ? savedTheme : "orange";
-
-        setColorTheme(themeToUse);
         if (typeof document !== 'undefined') {
-            document.documentElement.dataset.colorTheme = themeToUse;
+            document.documentElement.dataset.colorTheme = colorTheme;
         }
-    }, []);
+    }, [colorTheme]);
 
     const setThemeColor = (theme: ThemeColor) => {
         setColorTheme(theme);

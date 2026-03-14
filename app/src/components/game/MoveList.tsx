@@ -3,6 +3,8 @@
 import React, { useEffect, useRef } from "react";
 import { useGame } from "@/context/GameContext";
 import { useTheme } from "@/context/ThemeContext";
+import { getHalfMoveGloss } from "@/lib/chessNotation";
+import { HalfMove } from "@/types/game";
 
 export function MoveList() {
   const { state, dispatch } = useGame();
@@ -41,7 +43,7 @@ export function MoveList() {
                   <td className="w-1/2 py-1">
                     {move.white && (
                       <MoveButton
-                        san={move.white.san}
+                        move={move.white}
                         isActive={currentMoveIndex === whiteIndex}
                         onClick={() =>
                           dispatch({ type: "GO_TO_MOVE", index: whiteIndex! })
@@ -53,7 +55,7 @@ export function MoveList() {
                   <td className="w-1/2 py-1">
                     {move.black && (
                       <MoveButton
-                        san={move.black.san}
+                        move={move.black}
                         isActive={currentMoveIndex === blackIndex}
                         onClick={() =>
                           dispatch({ type: "GO_TO_MOVE", index: blackIndex! })
@@ -76,12 +78,13 @@ export function MoveList() {
 const MoveButton = React.forwardRef<
   HTMLButtonElement,
   {
-    san: string;
+    move: HalfMove;
     isActive: boolean;
     onClick: () => void;
   }
->(({ san, isActive, onClick }, ref) => {
+>(({ move, isActive, onClick }, ref) => {
   const { colorTheme } = useTheme();
+  const gloss = getHalfMoveGloss(move);
 
   const themeClasses =
     colorTheme === "orange"
@@ -97,7 +100,10 @@ const MoveButton = React.forwardRef<
         : "hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 border border-transparent"
         }`}
     >
-      {san}
+      <span className="block">{move.san}</span>
+      <span className="mt-0.5 block font-sans text-[11px] font-medium leading-tight text-slate-500 dark:text-slate-400">
+        {gloss}
+      </span>
     </button>
   );
 });

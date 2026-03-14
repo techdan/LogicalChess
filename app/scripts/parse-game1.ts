@@ -266,8 +266,6 @@ function extractPrinciples(text: string): string[] {
 
 // Extract alternative moves analysis for move 2 (Nf3)
 function extractMove2Alternatives(fenBefore: string): AlternativeAnalysis[] {
-  const chess = new Chess(fenBefore);
-
   const alternatives: AlternativeAnalysis[] = [
     {
       san: "f6",

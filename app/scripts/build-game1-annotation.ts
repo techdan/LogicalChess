@@ -83,6 +83,7 @@ function adaptLegacyAnnotations(legacy: LegacyGameAnnotations): GameAnnotations 
             items: [
               {
                 id: `legacy-preview-${segmentIndex}-item-0`,
+                category: "san-reference" as const,
                 title: normalizeBookText(segment.board.description),
                 description: normalizeBookText(segment.text),
                 fen: segment.board.fen,
@@ -181,11 +182,12 @@ function buildPreviewItemFromSan({
 
   return {
     id,
+    category: "san-reference",
     title: `${label} (${getMoveGloss(result)})`,
     description: normalizeBookText(description),
     fen: chess.fen(),
     highlights,
-    arrows,
+    arrows: arrows ?? [{ from: result.from, to: result.to }],
   };
 }
 
@@ -369,6 +371,7 @@ function buildMove18WhiteSegments(baseSegments: AnnotationSegment[]): Annotation
         items: [
           {
             id: "game-01-move-18w-threat",
+            category: "tactical-motif",
             title: "Main threat on h2",
             description:
               "Black threatens ...Qh3+ and then ...Qxh2#. The bishop on f2 controls g1, so the king stays trapped in the corner.",

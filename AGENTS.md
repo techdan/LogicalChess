@@ -2,7 +2,7 @@
 
 Build a readable, board-assisted version of "Logical Chess: Move By Move" for a bright young intermediate player who can follow multi-step ideas but is not fluent in notation yet.
 
-The root source of truth is `Logical Chess Spec.md`.
+The root source of truth is `Logical Chess Spec.md`. Operational annotation rubric (categories, prompt, validators) is in `Annotation Guide.md`.
 
 Legacy architecture and annotation docs have been moved to `docs/archive/`.
 

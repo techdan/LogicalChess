@@ -83,8 +83,23 @@ export interface DiagramPosition {
 
 export type PieceType = "p" | "n" | "b" | "r" | "q" | "k";
 
+export type PreviewCategory =
+  | "played-move"
+  | "san-reference"
+  | "square-reference"
+  | "piece-action"
+  | "geometric-line"
+  | "plan"
+  | "alternative-move"
+  | "variation-step"
+  | "tactical-motif"
+  | "weakness-map"
+  | "counterfactual"
+  | "comparative-diagram";
+
 export interface PreviewItem {
   id: string;
+  category: PreviewCategory;
   title: string;
   description: string;
   fen: string;

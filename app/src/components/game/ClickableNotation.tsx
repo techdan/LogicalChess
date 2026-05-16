@@ -38,6 +38,7 @@ export function ClickableNotation({
           items: [
             {
               id: `${resolvedPreviewId}-item-0`,
+              category: "san-reference",
               title: caption,
               description: triggerText ?? caption,
               fen,

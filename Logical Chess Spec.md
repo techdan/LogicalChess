@@ -6,6 +6,8 @@ Logical Chess turns Irving Chernev's "Logical Chess: Move By Move" into an inter
 
 This document is now the single root spec for the project. Older architecture and annotation docs have been moved to `docs/archive/`.
 
+Operational guide for generating annotations: see `Annotation Guide.md` (rubric, 12-category preview taxonomy, prompt template, validators).
+
 ## Product Goal
 
 Build an interactive reading experience for a bright young intermediate player who can follow multi-step reasoning but is not yet comfortable with chess notation.
@@ -131,6 +133,7 @@ When a sentence is clicked:
 - the linked preview should open in the preview area
 - the clicked text should be visually active
 - the preview should feel aligned with the clicked sentence
+- preview pagination should live in the explanation header so the board area does not shift between moves
 
 Dense passages may open a vertical stack of preview cards rather than one oversized board.
 
@@ -210,6 +213,8 @@ Every preview should be able to render:
 - highlights
 - arrows
 - short caption
+
+If a preview highlights a moved piece, the learner should also be able to see where that piece came from by an origin highlight or an arrow.
 
 ### Full Positions vs Minimal Boards
 
@@ -341,6 +346,8 @@ The codebase today still has some transitional behavior:
 - learner-facing `Codex / Claude / Original` text toggle
 - separate model-specific annotation files
 - preview area that shows one board at a time
+
+The explanation panel header is the stable home for move navigation and preview paging. Consecutive linked annotations in the text should be visually separated so they do not read like one long sentence.
 
 These are implementation leftovers from annotation experimentation. They are not the final product direction.
 

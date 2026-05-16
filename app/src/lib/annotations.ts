@@ -17,6 +17,7 @@ function buildPreviewItem(
 
   return {
     id: `${previewId}-item-0`,
+    category: "san-reference",
     title: normalizeBookText(segment.board.description),
     description: normalizeBookText(segment.text),
     fen: segment.board.fen,

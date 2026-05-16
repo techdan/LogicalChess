@@ -495,7 +495,10 @@ ID convention for `PreviewItem.id`: `game-<NN>-<move><color>-<category>-<index>`
 
 ### Implementation preflight
 
-Before using `scripts/annotate-game-claude.ts`, confirm that it emits the canonical `game-NN.annotation.json` shape from §2. Older versions of the script wrote legacy `game-NN.claude.json` segments with `type: "clickable"` and `board`; those outputs are useful only as migration input and will fail the validator.
+The old `scripts/annotate-game-claude.ts` and deterministic Codex annotator have
+been removed. They wrote model-named legacy files with `type: "clickable"` and
+`board`, which fail this guide's canonical schema. Any new annotation helper
+must write `game-NN.annotation.json` directly and emit the shape in section 2.
 
 For Game `N`:
 
@@ -505,40 +508,25 @@ For Game `N`:
    npx tsx scripts/parse-game<N>.ts        # writes game-NN.json (base game data)
    ```
 
-2. **Annotate each half-move** (LLM, one call per half-move):
-   - Use `scripts/annotate-game-claude.ts` to list half-moves and emit per-move prompts:
-     ```bash
-     npx tsx scripts/annotate-game-claude.ts <N> --list
-     npx tsx scripts/annotate-game-claude.ts <N> --prompt 1w
-     ```
-   - Pipe each prompt to the model, then write the JSON segments back:
-     ```bash
-     echo '[...]' | npx tsx scripts/annotate-game-claude.ts <N> --write 1w
-     ```
-   - Output: `game-NN.annotation.json` (directly — no model-named intermediate file).
+2. **Annotate each half-move** (one generation pass per half-move):
+   - Use the prompt template in section 13.
+   - Write strict `AnnotationSegment[]` output into `game-NN.annotation.json`
+     directly. Do not create model-named intermediate files.
 
-3. **Build pass** (optional structural overlay):
-   - `scripts/build-game<N>-annotation.ts` should be small or empty. Its job is only:
-     - merge the opening section
-     - apply per-move overrides only if absolutely necessary (and prefer fixing the prompt instead)
-
-4. **Validate**:
+3. **Validate**:
    ```bash
    npx tsx scripts/validate-annotation.ts <N>      # exits non-zero on any error
    npx tsx scripts/report-annotation.ts <N>        # prints the coverage table
    ```
 
-5. **Eyeball Game 1** as the golden file. If a prompt change regenerates Game 1 with surprising diffs, decide: is the prompt now better, or worse? Update the golden file deliberately.
+4. **Eyeball Game 1** as the golden file. If a prompt change regenerates Game 1 with surprising diffs, decide: is the prompt now better, or worse? Update the golden file deliberately.
 
 ### Re-running Game 1 against this guide
 
-1. Update `app/src/types/game.ts` to add `category: PreviewCategory` on `PreviewItem`.
-2. Update `app/scripts/build-game1-annotation.ts` to:
-   - emit `category` on every item it constructs,
-   - prepend a `played-move` preview as segment #1 of every half-move,
-   - replace the three hand-tuned move builders (2w, 12w, 18w) with stacks that follow the §5 rules.
-3. Confirm `scripts/validate-annotation.ts` and `scripts/report-annotation.ts` cover the new categories and any prompt changes.
-4. Regenerate Game 1, run the validator, fix until green.
+1. Keep `app/src/types/game.ts`, `scripts/validate-annotation.ts`, and `scripts/report-annotation.ts` aligned with this guide.
+2. Regenerate `app/src/data/games/game-01.annotation.json` directly in the canonical shape.
+3. Run the validator and report.
+4. Fix the annotation, prompt, or guide until validation is green and report warnings are understood.
 5. Promote the result to the golden file.
 
 ---
@@ -658,4 +646,4 @@ If a generated half-move violates one of these, the fix is the prompt or the rub
 
 - `docs/archive/root/llm-annotation-guide.md` — the previous canonical guide. Its taxonomy was looser, its reading-level target was wrong, and it predated the `preview`/`stack` data model.
 - `docs/archive/root/codex-annotation.md`, `docs/archive/root/claude-annotation.md` — model-specific variants of the same guide; obsolete now that we ship one annotation track per game.
-- Ad-hoc per-move TypeScript in `app/scripts/build-game1-annotation.ts` — should shrink to near-empty once the prompt produces the same output. The build script becomes a thin merge step, not an editorial layer.
+- Ad-hoc per-move TypeScript annotation builders — removed from the active path. Fix the prompt, guide, or annotation JSON directly instead of adding editorial TypeScript overlays.

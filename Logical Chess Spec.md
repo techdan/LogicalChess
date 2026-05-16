@@ -152,18 +152,18 @@ Recommended target file shape:
 
 This keeps each game isolated and avoids giant global files.
 
-### Transitional Reality
+### Current Reality
 
-The current codebase still uses:
+The current runtime loads only the clean Game 1 path:
 
-- `game-XX.codex.json`
-- `game-XX.claude.json`
+- `app/src/data/games/game-01.json`
+- `app/src/data/games/game-01.annotation.json`
 
-and a learner-facing toggle between those outputs.
+The learner-facing UI has one modernized annotation track plus `Original` as a
+comparison view. The old Codex-vs-Claude model comparison files, `*.claude.json`
+annotation files, and Game 2 legacy data have been removed.
 
-That is now considered transitional implementation detail, not product direction.
-
-The migration target is:
+The active annotation target is:
 
 - one annotation source per game
 - one default modernized explanation set
@@ -277,7 +277,8 @@ Notes:
 
 - `notationGloss` exists to support displays like `Nf3 (Knight to f3)`.
 - `mode: "stack"` supports grouped preview cards for alternatives.
-- This is the target direction. Current code still uses the older `clickable` + single-board preview model.
+- This is the current annotation shape. Deprecated `clickable` + single-board
+  annotation files are not part of the active app.
 
 ## Runtime Architecture
 
@@ -327,8 +328,8 @@ LogicalChess/
 `-- app/
     |-- scripts/
     |   |-- parse-game1.ts
-    |   |-- parse-game2.ts
-    |   `-- deterministic/
+    |   |-- validate-annotation.ts
+    |   `-- report-annotation.ts
     `-- src/
         |-- app/page.tsx
         |-- components/
@@ -341,11 +342,10 @@ LogicalChess/
 
 ## Current Implementation Notes
 
-The codebase today still has some transitional behavior:
+The codebase today has one remaining transitional concern:
 
-- learner-facing `Codex / Claude / Original` text toggle
-- separate model-specific annotation files
-- preview area that shows one board at a time
+- Game 1 annotation data is still being cleaned against `Annotation Guide.md`
+- preview area currently shows one preview group at a time
 
 The explanation panel header is the stable home for move navigation and preview paging. Consecutive linked annotations in the text should be visually separated so they do not read like one long sentence.
 
@@ -379,7 +379,8 @@ npm install
 npm run dev
 npm run lint
 npx tsx scripts/parse-game1.ts
-npx tsx scripts/parse-game2.ts
+npx tsx scripts/validate-annotation.ts 1
+npx tsx scripts/report-annotation.ts 1
 ```
 
 ## Documentation Policy

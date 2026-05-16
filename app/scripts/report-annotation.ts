@@ -11,7 +11,6 @@ import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
 import type {
-  AnnotationSegment,
   Game,
   GameAnnotations,
   HalfMove,

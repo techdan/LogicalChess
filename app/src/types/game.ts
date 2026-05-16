@@ -53,13 +53,6 @@ export interface ExplanationSource {
   paragraphs: string[];
 }
 
-export interface BoardVisualization {
-  description: string;
-  fen: string;
-  highlights: string[];
-  arrows?: { from: string; to: string }[];
-}
-
 export interface AlternativeAnalysis {
   san: string;
   fullNotation: string;
@@ -144,30 +137,4 @@ export interface GameAnnotations {
   gameId: number;
   opening?: HalfMoveAnnotation;
   moves: MoveAnnotation[];
-}
-
-// Transitional legacy annotation file types kept for Game 2 compatibility.
-export interface LegacyAnnotationSegment {
-  type: "text" | "clickable";
-  original: string;
-  text: string;
-  board?: BoardVisualization;
-  newParagraph?: boolean;
-}
-
-export interface LegacyHalfMoveAnnotation {
-  segments: LegacyAnnotationSegment[];
-}
-
-export interface LegacyMoveAnnotation {
-  moveNumber: number;
-  white?: LegacyHalfMoveAnnotation;
-  black?: LegacyHalfMoveAnnotation;
-}
-
-export interface LegacyGameAnnotations {
-  gameId: number;
-  annotator: "codex" | "claude";
-  opening?: LegacyHalfMoveAnnotation;
-  moves: LegacyMoveAnnotation[];
 }

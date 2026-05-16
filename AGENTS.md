@@ -27,13 +27,16 @@ Legacy architecture and annotation docs have been moved to `docs/archive/`.
 
 ## Current Transitional State
 
-The current app still uses:
+The current app now loads only the clean Game 1 path:
 
-- `game-XX.codex.json`
-- `game-XX.claude.json`
-- a learner-facing text-style toggle for `Codex / Claude / Original`
+- `app/src/data/games/game-01.json`
+- `app/src/data/games/game-01.annotation.json`
+- a learner-facing text-style toggle for `Modern / Original`
 
-Treat that as transitional. When changing the product, move toward one annotation file per game.
+The old Codex-vs-Claude annotation split is deprecated. Do not recreate `*.codex.json`
+or `game-02.*` data unless a new clean pipeline is being built deliberately.
+Do not recreate `game-01.claude.json` or any `*.claude.json` annotation file.
+The only active annotation path is `game-NN.annotation.json`.
 
 ## Important Paths
 
@@ -46,8 +49,8 @@ LogicalChess/
 `-- app/
     |-- scripts/
     |   |-- parse-game1.ts
-    |   |-- parse-game2.ts
-    |   `-- deterministic/
+    |   |-- validate-annotation.ts
+    |   `-- report-annotation.ts
     `-- src/
         |-- app/page.tsx
         |-- context/GameContext.tsx
@@ -97,7 +100,8 @@ npm install
 npm run dev
 npm run lint
 npx tsx scripts/parse-game1.ts
-npx tsx scripts/parse-game2.ts
+npx tsx scripts/validate-annotation.ts 1
+npx tsx scripts/report-annotation.ts 1
 ```
 
 ## Documentation Hygiene

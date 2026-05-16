@@ -16,14 +16,14 @@ export function GameViewer() {
   return (
     <PreviewBoardProvider>
       <UrlSync />
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 pb-4 pt-0.5">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-3 pb-3 pt-0.5 sm:px-4 md:h-full md:min-h-0 md:overflow-hidden lg:gap-4 lg:pb-4">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:items-start lg:gap-4">
           <div className="flex flex-col items-center">
             <ChessBoard />
             <CapturedPieces />
           </div>
 
-          <div className="mx-auto w-full max-w-[500px]">
+          <div className="flex flex-col items-center">
             <BoardPreview />
           </div>
         </div>

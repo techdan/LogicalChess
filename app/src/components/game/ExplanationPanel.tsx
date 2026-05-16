@@ -12,7 +12,7 @@ import { normalizeBookText } from "@/lib/text";
 import { AnnotatedText } from "./AnnotatedText";
 
 const STORAGE_KEY = "logicalchess-text-view";
-const VIEWPORT_BOTTOM_MARGIN = 44;
+const VIEWPORT_BOTTOM_MARGIN = 24;
 
 type TextView = "modern" | "original";
 
@@ -67,15 +67,18 @@ export function ExplanationPanel() {
       }
 
       const panelTop = panelRef.current.getBoundingClientRect().top;
-      const viewportAvailable = window.innerHeight - panelTop - VIEWPORT_BOTTOM_MARGIN;
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      const viewportAvailable = viewportHeight - panelTop - VIEWPORT_BOTTOM_MARGIN;
       setPanelMaxHeight(Math.max(0, Math.floor(viewportAvailable)));
     };
 
     updateHeight();
 
     window.addEventListener("resize", updateHeight);
+    window.visualViewport?.addEventListener("resize", updateHeight);
     return () => {
       window.removeEventListener("resize", updateHeight);
+      window.visualViewport?.removeEventListener("resize", updateHeight);
     };
   }, [currentMoveIndex, textView]);
 
@@ -234,16 +237,16 @@ function PanelHeader({
   hasPreviewStack: boolean;
 }) {
   return (
-    <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-600 dark:bg-gray-700">
-      <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
+    <div className="border-b border-gray-200 bg-gray-50 px-3 py-2 lg:px-4 lg:py-3 dark:border-gray-600 dark:bg-gray-700">
+      <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_auto] md:items-center lg:gap-3">
         <div className="min-w-0">
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
-            <p className="text-sm text-gray-500 dark:text-gray-300">{subtitle}</p>
+          <div className="flex min-w-0 flex-nowrap items-baseline gap-x-2">
+            <h3 className="shrink-0 text-base font-semibold text-gray-900 lg:text-lg dark:text-gray-100">{title}</h3>
+            <p className="min-w-0 truncate text-xs text-gray-500 lg:text-sm dark:text-gray-300">{subtitle}</p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-2 md:min-w-[27rem]">
+        <div className="flex flex-nowrap items-center justify-end gap-1.5 lg:gap-2">
           <ControlBlock label="Move">
             <CompactBoardControls />
           </ControlBlock>
@@ -286,8 +289,8 @@ function TextViewToggle({
   toggleActiveClasses: string;
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white/80 px-2 py-1.5 dark:border-gray-600 dark:bg-gray-800/80">
-      <span className="text-xs text-gray-500 dark:text-gray-400">View:</span>
+    <div className="flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white/80 px-1.5 py-1 dark:border-gray-600 dark:bg-gray-800/80 lg:gap-2 lg:px-2 lg:py-1.5">
+      <span className="hidden text-xs text-gray-500 lg:inline dark:text-gray-400">View:</span>
       <div
         className="flex rounded-lg border border-gray-200 bg-gray-100 p-1 dark:border-gray-700 dark:bg-gray-800"
         role="group"
@@ -296,7 +299,7 @@ function TextViewToggle({
           type="button"
           onClick={() => onChange("modern")}
           aria-pressed={textView === "modern"}
-          className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition-all ${
+          className={`cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition-all lg:px-3 lg:py-1.5 ${
             textView === "modern"
               ? toggleActiveClasses
               : "text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
@@ -308,7 +311,7 @@ function TextViewToggle({
           type="button"
           onClick={() => onChange("original")}
           aria-pressed={textView === "original"}
-          className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition-all ${
+          className={`cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition-all lg:px-3 lg:py-1.5 ${
             textView === "original"
               ? toggleActiveClasses
               : "text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
@@ -334,16 +337,16 @@ function ControlBlock({
 }) {
   return (
     <div
-      className={`flex min-w-[8.75rem] items-center justify-between gap-2 rounded-lg border border-gray-200 bg-white/80 px-2.5 py-1.5 dark:border-gray-600 dark:bg-gray-800/80 ${
+      className={`flex min-w-[7.25rem] items-center justify-between gap-1.5 rounded-lg border border-gray-200 bg-white/80 px-2 py-1 dark:border-gray-600 dark:bg-gray-800/80 lg:min-w-[8.75rem] lg:gap-2 lg:px-2.5 lg:py-1.5 ${
         subdued ? "text-gray-400 dark:text-gray-500" : ""
       }`}
     >
       <div className="min-w-0">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500 lg:text-[11px] dark:text-gray-400">
           {label}
         </p>
         {value ? (
-          <p className="truncate text-xs font-semibold text-gray-700 dark:text-gray-200">{value}</p>
+          <p className="truncate text-[11px] font-semibold text-gray-700 lg:text-xs dark:text-gray-200">{value}</p>
         ) : null}
       </div>
       <div className="flex items-center gap-1">{children}</div>

@@ -45,37 +45,37 @@ export function Header({ metadata, games, selectedGameId, onSelectGame }: Header
   }, []);
 
   return (
-    <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-      <div className="max-w-7xl mx-auto px-4 py-3">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex min-w-0 flex-1 items-center gap-4">
-            <div className="shrink-0">
-              <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
+    <header className="border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
+      <div className="mx-auto max-w-7xl px-3 py-2 sm:px-4 lg:py-3">
+        <div className="flex min-w-0 flex-nowrap items-center justify-between gap-2 lg:gap-4">
+          <div className="flex min-w-0 flex-1 items-center gap-2 lg:gap-4">
+            <div className="min-w-0 shrink">
+              <h1 className="truncate text-base font-bold text-gray-900 sm:text-lg lg:text-xl dark:text-gray-100">
                 Logical Chess: Move By Move
               </h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-xs text-gray-500 sm:text-sm dark:text-gray-400">
                 Game {metadata.gameNumber} of 33
               </p>
             </div>
 
-            <div className="hidden min-w-0 flex-1 lg:flex lg:justify-center">
+            <div className="hidden min-w-0 flex-1 md:flex md:justify-center">
               <MoveBrowser compact />
             </div>
           </div>
 
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="relative" ref={dropdownRef}>
+          <div className="flex shrink-0 items-center gap-1.5 lg:gap-3">
+            <div className="relative min-w-0" ref={dropdownRef}>
               <button
                 type="button"
-                className="text-sm text-gray-600 dark:text-gray-300 text-left rounded-md px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer inline-flex items-start gap-2"
+                className="inline-flex max-w-[11.5rem] cursor-pointer items-start gap-1.5 rounded-md px-2 py-1.5 text-left text-xs text-gray-600 transition-colors hover:bg-gray-50 sm:max-w-[14rem] md:max-w-[13rem] lg:max-w-none lg:gap-2 lg:px-3 lg:py-2 lg:text-sm dark:text-gray-300 dark:hover:bg-gray-700"
                 aria-haspopup="listbox"
                 aria-expanded={isOpen}
                 aria-controls="game-selector-listbox"
                 onClick={() => setIsOpen((open) => !open)}
               >
-                <span>
-                  <p className="font-medium">{selectedLabel}</p>
-                  <p>
+                <span className="min-w-0">
+                  <p className="truncate font-medium">{selectedLabel}</p>
+                  <p className="truncate">
                     {metadata.location} {metadata.year} - {metadata.opening}
                   </p>
                 </span>
@@ -130,7 +130,7 @@ export function Header({ metadata, games, selectedGameId, onSelectGame }: Header
           </div>
         </div>
 
-        <div className="mt-3 lg:hidden">
+        <div className="mt-2 md:hidden">
           <MoveBrowser compact />
         </div>
       </div>

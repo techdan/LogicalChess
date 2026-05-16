@@ -147,9 +147,9 @@ function buildSource(paragraphs: string[]): ExplanationSource {
   };
 }
 
-// NOTE: LLM annotation is NOT done in this script via API calls.
-// Instead, spawn Task agents in conversation to annotate moves.
-// See claude-annotation.md for the workflow.
+// NOTE: Annotation is not done in this script. This parser only creates
+// chess.js-verified base game data. See the root Annotation Guide for the
+// canonical per-game annotation workflow.
 
 // Extract explanations preserving paragraph structure
 function extractExplanations(html: string): Map<string, string[]> {

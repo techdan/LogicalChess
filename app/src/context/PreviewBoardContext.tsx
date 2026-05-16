@@ -21,6 +21,7 @@ interface PreviewBoardContextValue {
   isPreviewGroupOpen: (groupId: string) => boolean;
   goToPreviousPreviewItem: () => void;
   goToNextPreviewItem: () => void;
+  setActiveItemIndex: (index: number) => void;
   canGoToPreviousPreviewItem: boolean;
   canGoToNextPreviewItem: boolean;
 }
@@ -76,6 +77,18 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
     });
   }, [activeGroup]);
 
+  const setActiveItemIndexClamped = useCallback(
+    (index: number) => {
+      if (!activeGroup) {
+        setActiveItemIndex(0);
+        return;
+      }
+      const max = activeGroup.payload.items.length - 1;
+      setActiveItemIndex(Math.max(0, Math.min(index, max)));
+    },
+    [activeGroup]
+  );
+
   const canGoToPreviousPreviewItem = boundedActiveItemIndex > 0;
   const canGoToNextPreviewItem =
     activeGroup !== null && boundedActiveItemIndex < activeItemCount - 1;
@@ -92,6 +105,7 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
       isPreviewGroupOpen,
       goToPreviousPreviewItem,
       goToNextPreviewItem,
+      setActiveItemIndex: setActiveItemIndexClamped,
       canGoToPreviousPreviewItem,
       canGoToNextPreviewItem,
     }),
@@ -106,6 +120,7 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
       isPreviewGroupOpen,
       goToPreviousPreviewItem,
       goToNextPreviewItem,
+      setActiveItemIndexClamped,
       canGoToPreviousPreviewItem,
       canGoToNextPreviewItem,
     ]

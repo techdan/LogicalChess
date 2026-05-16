@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logical Chess Architecture</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08110f;
+      --panel: #101c19;
+      --panel-soft: #0d1815;
+      --surface: #152421;
+      --surface-soft: #1b2d29;
+      --ink: #edf7f4;
+      --muted: #a8bbb5;
+      --line: #2b423d;
+      --accent: #62d4c8;
+      --accent-strong: #9af0e6;
+      --warning: #f3c15b;
+      --danger: #ff8f8f;
+      --code: #20322e;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    a,
+    button,
+    summary {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--accent-strong);
+      font-weight: 650;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(154, 240, 230, 0.38);
+    }
+
+    a:hover {
+      color: var(--accent);
+      border-bottom-color: currentColor;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    header {
+      background: #0c211e;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 40px 0 32px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #8bd9cf;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.15;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 920px;
+      font-size: clamp(2.15rem, 5vw, 4.75rem);
+      font-weight: 820;
+    }
+
+    .subtitle {
+      max-width: 820px;
+      margin: 18px 0 0;
+      color: #c4ddd8;
+      font-size: 1.05rem;
+    }
+
+    nav {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 14px 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      background: rgba(154, 240, 230, 0.08);
+    }
+
+    nav a:hover {
+      background: rgba(154, 240, 230, 0.16);
+      color: var(--accent-strong);
+    }
+
+    main {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+
+    section {
+      margin: 18px 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    section.soft {
+      background: var(--panel-soft);
+      box-shadow: none;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin: 20px 0 8px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    ul,
+    ol {
+      margin: 10px 0 0;
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    code,
+    .path {
+      background: var(--code);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.08rem 0.34rem;
+      font-family:
+        "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.92em;
+    }
+
+    pre {
+      overflow-x: auto;
+      background: #06110f;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      line-height: 1.45;
+      font-size: 0.9rem;
+    }
+
+    pre code {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 14px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.6rem;
+      margin: 0 6px 6px 0;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--accent-strong);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .status.active {
+      color: #bcfff3;
+      background: #14473e;
+    }
+
+    .status.transitional {
+      color: #ffe0a3;
+      background: #4a3412;
+    }
+
+    .status.deleted {
+      color: #ffd1d1;
+      background: #4c1e21;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: #132b27;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+
+    .callout.warning {
+      border-left-color: var(--warning);
+      background: #2d2411;
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: #2f1719;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .grid,
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 18px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="hero">
+        <p class="eyebrow">Logical Chess architecture</p>
+        <h1>Readable chess lessons backed by deterministic board state.</h1>
+        <p class="subtitle">
+          This document explains the current system architecture after removing
+          deprecated model-split annotators and old Game 2 data. The active
+          product path is a clean Game 1 built from chess.js-verified move replay
+          and one learner-facing annotation file.
+        </p>
+      </div>
+      <nav aria-label="Document sections">
+        <a href="#summary">Summary</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#runtime">Runtime</a>
+        <a href="#data-model">Data Model</a>
+        <a href="#notation">Notation Basics</a>
+        <a href="#taxonomy">Annotation Categories</a>
+        <a href="#deprecated">Deprecated Items</a>
+        <a href="#workflows">Workflows</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="summary">
+        <h2>System Summary</h2>
+        <p>
+          Logical Chess is a Next.js app that turns Irving Chernev's
+          <em>Logical Chess: Move By Move</em> into a board-assisted reading
+          experience. The learner reads modernized explanation text, clicks
+          selected sentences or move references, and sees the corresponding
+          board preview without text reflow.
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Active Runtime</h3>
+            <p><span class="status active">active</span></p>
+            <p>
+              The app currently imports <code>game-01.json</code> and
+              <code>game-01.annotation.json</code> only.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Current Cleanup Focus</h3>
+            <p><span class="status transitional">in progress</span></p>
+            <p>
+              Game 1 annotation is being brought into full compliance with
+              <code>Annotation Guide.md</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Removed Direction</h3>
+            <p><span class="status deleted">deleted</span></p>
+            <p>
+              The Codex-vs-Claude comparison architecture and old Game 2 data
+              are deprecated and removed from runtime.
+            </p>
+          </div>
+        </div>
+
+        <h3>Core Constraints</h3>
+        <ul>
+          <li>All real board states come from deterministic replay with <code>chess.js</code>.</li>
+          <li>No runtime LLM calls are allowed.</li>
+          <li>Keep SAN visible and pair it with a plain-English gloss.</li>
+          <li>Use the preview area for sentence-linked boards instead of inline board expansion.</li>
+          <li>Everything clickable must use a pointer cursor.</li>
+        </ul>
+      </section>
+
+      <section id="pipeline">
+        <h2>Build-Time Pipeline</h2>
+        <p>
+          The app ships static JSON. Parsing and annotation happen before the
+          app runs, which keeps chess state deterministic and avoids runtime LLM
+          dependencies.
+        </p>
+
+        <pre><code>book/epub_extracted/OEBPS/*.html
+        |
+        | parse-game1.ts
+        v
+app/src/data/games/game-01.json
+        |
+        | offline annotation authoring
+        | game-01.json + Annotation Guide prompt
+        v
+app/src/data/games/game-01.annotation.json
+        |
+        | imported statically by page.tsx
+        v
+Next.js interactive reader</code></pre>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Parse Stage</h3>
+            <ul>
+              <li>Script: <code>app/scripts/parse-game1.ts</code>.</li>
+              <li>Reads the extracted epub HTML.</li>
+              <li>Replaces inline piece images with SAN letters such as <code>N</code> and <code>B</code>.</li>
+              <li>Extracts explanation paragraphs and basic teaching tags.</li>
+              <li>Hard-codes the game move list and replays it through <code>chess.js</code>.</li>
+              <li>Writes <code>fenAfter</code>, origin and destination squares, piece type, captures, checks, and castling metadata.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Annotation Stage</h3>
+            <ul>
+              <li>Canonical output: <code>game-NN.annotation.json</code>.</li>
+              <li>Input: the parsed <code>game-NN.json</code> plus the rubric and prompt template in <code>Annotation Guide.md</code>, section 13: <code>Prompt Template (Single-Pass)</code>.</li>
+              <li>Annotation generation is LLM-based, but it happens offline before runtime.</li>
+              <li>The LLM receives one half-move at a time and returns strict canonical <code>AnnotationSegment[]</code> JSON; that JSON is written into <code>game-NN.annotation.json</code>.</li>
+              <li>Segments are either <code>text</code> or <code>preview</code>.</li>
+              <li>Preview items include FEN, highlights, arrows, captions, and one of the 12 preview categories.</li>
+              <li>Deprecated <code>*.claude.json</code> and <code>*.codex.json</code> files are not part of the active path.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <strong>Important:</strong> The old annotators wrote model-specific
+          files with <code>clickable</code> segments and a single <code>board</code>
+          payload. That shape is deprecated. New annotation work should write
+          the canonical <code>preview</code> shape into
+          <code>game-NN.annotation.json</code> without creating model-named
+          intermediate files. There are still no runtime LLM calls.
+        </div>
+      </section>
+
+      <section id="runtime">
+        <h2>Runtime Architecture</h2>
+        <p>
+          Runtime is a client-side interactive reader built with Next.js 16,
+          React 19, TypeScript, Tailwind CSS v4, <code>react-chessboard</code>
+          v5, and <code>chess.js</code>.
+        </p>
+
+        <pre><code>src/app/page.tsx
+  ThemeProvider
+    GameProvider
+      Header
+      GameViewer
+        PreviewBoardProvider
+          UrlSync
+          ChessBoard
+          CapturedPieces
+          BoardPreview
+          ExplanationPanel
+            AnnotatedText
+            ClickableNotation</code></pre>
+
+        <h3>Contexts</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Context</th>
+              <th>Responsibility</th>
+              <th>Important State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>GameContext</code></td>
+              <td>Single source of runtime game navigation state.</td>
+              <td><code>game</code>, <code>annotations</code>, <code>currentMoveIndex</code>, <code>currentFen</code>, <code>currentHalfMove</code>, <code>lastMove</code>, <code>totalHalfMoves</code>.</td>
+            </tr>
+            <tr>
+              <td><code>PreviewBoardContext</code></td>
+              <td>Tracks the active preview group and paging within its preview stack.</td>
+              <td><code>previewGroups</code>, <code>activeGroup</code>, <code>activeItemIndex</code>, preview paging actions.</td>
+            </tr>
+            <tr>
+              <td><code>ThemeContext</code></td>
+              <td>Controls light/dark mode and board color theme.</td>
+              <td>Theme mode and color theme.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Rendering Flow</h3>
+        <ol>
+          <li><code>page.tsx</code> statically imports Game 1 base data and annotations.</li>
+          <li><code>GameProvider</code> initializes the selected game and move from URL params.</li>
+          <li><code>ChessBoard</code> renders the current <code>currentFen</code> using the <code>react-chessboard</code> v5 <code>options</code> API.</li>
+          <li><code>ExplanationPanel</code> asks <code>getAnnotationForMove</code> for the current half-move's annotation.</li>
+          <li><code>AnnotatedText</code> renders paragraph-preserving segments.</li>
+          <li><code>ClickableNotation</code> opens a preview group in <code>PreviewBoardContext</code>.</li>
+          <li><code>BoardPreview</code> renders the active preview item, including highlights and arrows.</li>
+        </ol>
+      </section>
+
+      <section id="data-model">
+        <h2>Data Model</h2>
+        <p>
+          Shared TypeScript types live in <code>app/src/types/game.ts</code>.
+          Runtime data uses two files per active game: base game data plus
+          learner-facing annotations.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Purpose</th>
+              <th>Key Fields</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Game</code></td>
+              <td>Base game record from the parser.</td>
+              <td><code>id</code>, <code>metadata</code>, <code>opening</code>, <code>moves</code>, <code>diagrams</code>.</td>
+            </tr>
+            <tr>
+              <td><code>Move</code></td>
+              <td>One full move number.</td>
+              <td><code>moveNumber</code>, optional <code>white</code> and <code>black</code> half-moves.</td>
+            </tr>
+            <tr>
+              <td><code>HalfMove</code></td>
+              <td>One ply, such as White's <code>1.e4</code> or Black's <code>1...e5</code>.</td>
+              <td><code>san</code>, <code>uci</code>, <code>from</code>, <code>to</code>, <code>piece</code>, <code>captured</code>, <code>isCheck</code>, <code>fenAfter</code>, <code>explanation</code>.</td>
+            </tr>
+            <tr>
+              <td><code>GameAnnotations</code></td>
+              <td>Canonical learner-facing annotation file.</td>
+              <td><code>gameId</code>, optional <code>opening</code>, <code>moves</code>.</td>
+            </tr>
+            <tr>
+              <td><code>AnnotationSegment</code></td>
+              <td>One paragraph-aware text or preview span.</td>
+              <td><code>type</code>, <code>original</code>, <code>text</code>, <code>newParagraph</code>, <code>notationGloss</code>, optional <code>preview</code>.</td>
+            </tr>
+            <tr>
+              <td><code>PreviewItem</code></td>
+              <td>One board card in a single preview or stack.</td>
+              <td><code>id</code>, <code>category</code>, <code>title</code>, <code>description</code>, <code>fen</code>, <code>highlights</code>, <code>arrows</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="notation">
+        <h2>Chess Annotation Basics</h2>
+        <p>
+          This app is for readers who can understand chess ideas but are not
+          fluent in notation. The system should teach notation by keeping it
+          visible and pairing it with a gloss.
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>SAN</h3>
+            <p>
+              <strong>Standard Algebraic Notation</strong> is the human chess
+              move notation used in books: <code>Nf3</code>, <code>Bxf7+</code>,
+              <code>O-O</code>, <code>e8=Q</code>. The UI keeps SAN visible and
+              adds a gloss such as <code>Nf3 (Knight to f3)</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>FEN</h3>
+            <p>
+              <strong>Forsyth-Edwards Notation</strong> is a complete board
+              state string. It records piece placement, side to move, castling
+              rights, en-passant square, halfmove clock, and fullmove number.
+              Example starting position:
+            </p>
+            <p><code>rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</code></p>
+          </div>
+          <div class="card">
+            <h3>UCI</h3>
+            <p>
+              <strong>UCI coordinate notation</strong> is machine-oriented:
+              <code>e2e4</code>, <code>g1f3</code>, or <code>e7e8q</code>.
+              It is useful internally but not the main teaching display.
+            </p>
+          </div>
+        </div>
+
+        <h3>Other Terms</h3>
+        <ul>
+          <li><strong>Half-move / ply:</strong> one move by one side. <code>1.e4</code> is one half-move; <code>1...e5</code> is the next.</li>
+          <li><strong>Full move:</strong> White's move and Black's reply under one move number.</li>
+          <li><strong><code>fenAfter</code>:</strong> the authoritative FEN after a played half-move, generated by replaying SAN through <code>chess.js</code>.</li>
+          <li><strong>Highlights:</strong> squares the preview card wants the learner to inspect.</li>
+          <li><strong>Arrows:</strong> move, attack, or plan lines. Each arrow should correspond to a claim in the text.</li>
+        </ul>
+      </section>
+
+      <section id="taxonomy">
+        <h2>Annotation Categories</h2>
+        <p>
+          Every preview item carries one category. The category tells future UI
+          code what visual idiom to use and tells validators what to check.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Use It For</th>
+              <th>FEN Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>played-move</code></td>
+              <td>The actual half-move being explained.</td>
+              <td>Position after the move; arrow from <code>from</code> to <code>to</code>.</td>
+            </tr>
+            <tr>
+              <td><code>san-reference</code></td>
+              <td>A SAN move mentioned in prose but not the current played move.</td>
+              <td>Position after the referenced move, replayed from the relevant base position.</td>
+            </tr>
+            <tr>
+              <td><code>square-reference</code></td>
+              <td>Bare squares such as <code>c5</code>, <code>d5</code>, or <code>f7</code>.</td>
+              <td>Current game FEN; highlight the named squares.</td>
+            </tr>
+            <tr>
+              <td><code>piece-action</code></td>
+              <td>A piece doing something to a target: attacking, guarding, pressuring.</td>
+              <td>Current game FEN; highlight actor and target, with arrows for the action.</td>
+            </tr>
+            <tr>
+              <td><code>geometric-line</code></td>
+              <td>A diagonal, file, rank, or piece range claim.</td>
+              <td>Current game FEN; arrow traces the line being taught.</td>
+            </tr>
+            <tr>
+              <td><code>plan</code></td>
+              <td>A future intention stated in prose, without a concrete SAN sequence.</td>
+              <td>Current game FEN; show the intended direction without inventing moves.</td>
+            </tr>
+            <tr>
+              <td><code>alternative-move</code></td>
+              <td>Candidate moves the book lists instead of the played move.</td>
+              <td>Position after each candidate, replayed from the before-FEN of that decision point.</td>
+            </tr>
+            <tr>
+              <td><code>variation-step</code></td>
+              <td>One ply in a multi-ply variation.</td>
+              <td>Chained from the start of the variation, one explicit move at a time.</td>
+            </tr>
+            <tr>
+              <td><code>tactical-motif</code></td>
+              <td>Named tactics: pin, fork, skewer, discovery, overload, mate threat.</td>
+              <td>Current FEN or the FEN after the move that creates the tactic.</td>
+            </tr>
+            <tr>
+              <td><code>weakness-map</code></td>
+              <td>Weak squares, missing defenders, or vulnerable pawn shields.</td>
+              <td>Current game FEN; highlight the weak squares and relevant attackers or defenders.</td>
+            </tr>
+            <tr>
+              <td><code>counterfactual</code></td>
+              <td>An explicitly described hypothetical position not reached in the game.</td>
+              <td>Validated FEN built only from moves or placements the text actually names.</td>
+            </tr>
+            <tr>
+              <td><code>comparative-diagram</code></td>
+              <td>Minimal teaching diagrams, such as center knight vs edge knight.</td>
+              <td>Minimal legal board with quiet kings; use only when the full board is worse for teaching.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Stack vs Single</h3>
+        <p>
+          Use <code>mode: "single"</code> for one board card. Use
+          <code>mode: "stack"</code> only for grouped alternatives, multi-ply
+          variations, multiple threat cards, or pairwise comparisons. Dense
+          passages should use stacked preview cards rather than expanding
+          boards inline inside the explanation text.
+        </p>
+      </section>
+
+      <section id="deprecated">
+        <h2>Deprecated and Removed Items</h2>
+        <p>
+          The following items were confirmed as old architecture or broken
+          transitional paths during this review.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Status</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>app/scripts/annotate-game-claude.ts</code></td>
+              <td><span class="status deleted">deleted</span></td>
+              <td>Still emitted legacy <code>game-NN.claude.json</code> data with <code>clickable</code>/<code>board</code> segments and old wording guidance.</td>
+            </tr>
+            <tr>
+              <td><code>app/scripts/deterministic/</code></td>
+              <td><span class="status deleted">deleted</span></td>
+              <td>Generated legacy <code>*.codex.json</code> files and no longer matched the canonical TypeScript annotation shape.</td>
+            </tr>
+            <tr>
+              <td><code>app/src/data/games/*.codex.json</code></td>
+              <td><span class="status deleted">deleted</span></td>
+              <td>Model-comparison artifacts from the retired Codex-vs-Claude product direction.</td>
+            </tr>
+            <tr>
+              <td><code>app/scripts/parse-game2.ts</code> and <code>game-02.*</code></td>
+              <td><span class="status deleted">deleted</span></td>
+              <td>Game 2 was generated with the old system and should not remain in the active app while Game 1 is being cleaned.</td>
+            </tr>
+            <tr>
+              <td>Runtime legacy adapter</td>
+              <td><span class="status deleted">deleted</span></td>
+              <td><code>adaptLegacyAnnotations</code> and shared <code>Legacy*</code> runtime types existed only for Game 2 compatibility.</td>
+            </tr>
+            <tr>
+              <td><code>@anthropic-ai/sdk</code></td>
+              <td><span class="status deleted">deleted</span></td>
+              <td>Unused dependency after removing the old coordinator; runtime LLM calls are prohibited.</td>
+            </tr>
+            <tr>
+              <td><code>MiniBoard</code>, <code>AlternativesPanel</code>, <code>PaginatedAnnotatedText</code></td>
+              <td><span class="status deleted">deleted</span></td>
+              <td>Unreferenced UI leftovers from older inline-board and text-pagination experiments.</td>
+            </tr>
+            <tr>
+              <td><code>build-game1-annotation.ts</code></td>
+              <td><span class="status deleted">deleted</span></td>
+              <td>Removed with the migration bridge. Game annotations are authored directly in the canonical schema.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="workflows" class="soft">
+        <h2>Current Workflows</h2>
+        <h3>Run the app</h3>
+        <pre><code>cd app
+npm install
+npm run dev</code></pre>
+
+        <h3>Regenerate Game 1 base data</h3>
+        <pre><code>cd app
+npx tsx scripts/parse-game1.ts</code></pre>
+
+        <h3>Inspect Game 1 annotations</h3>
+        <pre><code>cd app
+npx tsx scripts/validate-annotation.ts 1
+npx tsx scripts/report-annotation.ts 1</code></pre>
+
+        <h3>Regenerate Game 1 annotations</h3>
+        <ol>
+          <li>Use <code>app/src/data/games/game-01.json</code> as the source data for each half-move.</li>
+          <li>Use <code>Annotation Guide.md</code> section 13, <code>Prompt Template (Single-Pass)</code>, plus the rules in the rest of the guide.</li>
+          <li>Run the offline LLM annotation pass one half-move at a time and require strict canonical <code>AnnotationSegment[]</code> JSON.</li>
+          <li>Write those segments into <code>app/src/data/games/game-01.annotation.json</code>.</li>
+          <li>Run validator and coverage report until errors are gone and warnings are understood.</li>
+        </ol>
+
+        <div class="callout warning">
+          <strong>Windows note:</strong> if PowerShell blocks <code>npm.ps1</code>
+          or <code>npx.ps1</code>, use <code>npm.cmd</code> and
+          <code>npx.cmd</code>.
+        </div>
+
+        <h3>Adding Future Games</h3>
+        <ol>
+          <li>Create a parser for the new game that replays SAN through <code>chess.js</code>.</li>
+          <li>Write <code>game-NN.json</code> base data.</li>
+          <li>Use <code>game-NN.json</code> and <code>Annotation Guide.md</code> in an offline authoring pass to produce <code>game-NN.annotation.json</code> in the canonical preview schema.</li>
+          <li>Run validator and coverage report until errors are gone and warnings are understood.</li>
+          <li>Add the game to the static import list only after the annotation file is clean enough for learners.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

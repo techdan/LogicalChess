@@ -154,14 +154,16 @@ This keeps each game isolated and avoids giant global files.
 
 ### Current Reality
 
-The current runtime loads only the clean Game 1 path:
+The current runtime loads the clean Game 1 and Game 2 paths:
 
 - `app/src/data/games/game-01.json`
 - `app/src/data/games/game-01.annotation.json`
+- `app/src/data/games/game-02.json`
+- `app/src/data/games/game-02.annotation.json`
 
 The learner-facing UI has one modernized annotation track plus `Original` as a
 comparison view. The old Codex-vs-Claude model comparison files, `*.claude.json`
-annotation files, and Game 2 legacy data have been removed.
+annotation files, and legacy Game 2 data have been removed.
 
 The active annotation target is:
 
@@ -328,6 +330,7 @@ LogicalChess/
 `-- app/
     |-- scripts/
     |   |-- parse-game1.ts
+    |   |-- parse-game2.ts
     |   |-- validate-annotation.ts
     |   `-- report-annotation.ts
     `-- src/
@@ -342,9 +345,9 @@ LogicalChess/
 
 ## Current Implementation Notes
 
-The codebase today has one remaining transitional concern:
+The codebase today has two remaining transitional concerns:
 
-- Game 1 annotation data is still being cleaned against `Annotation Guide.md`
+- Games are being added one at a time through per-game parser and annotation files
 - preview area currently shows one preview group at a time
 
 The explanation panel header is the stable home for move navigation and preview paging. Consecutive linked annotations in the text should be visually separated so they do not read like one long sentence.
@@ -379,8 +382,11 @@ npm install
 npm run dev
 npm run lint
 npx tsx scripts/parse-game1.ts
+npx tsx scripts/parse-game2.ts
 npx tsx scripts/validate-annotation.ts 1
+npx tsx scripts/validate-annotation.ts 2
 npx tsx scripts/report-annotation.ts 1
+npx tsx scripts/report-annotation.ts 2
 ```
 
 ## Documentation Policy

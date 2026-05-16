@@ -22,7 +22,7 @@ export function ChessBoard() {
   }
 
   return (
-    <div className="w-full max-w-[500px] aspect-square shadow-xl rounded-lg overflow-hidden ring-1 ring-black/5 dark:ring-white/10">
+    <div className="aspect-square w-full max-w-[450px] overflow-hidden rounded-lg shadow-xl ring-1 ring-black/5 dark:ring-white/10">
       <Chessboard
         options={{
           position: currentFen,

@@ -12,20 +12,50 @@ import { useGame } from "@/context/GameContext";
 import { useTheme } from "@/context/ThemeContext";
 
 export function BoardControls() {
+  return <BoardControlsInline mode="full" />;
+}
+
+export function CompactBoardControls() {
+  return <BoardControlsInline mode="compact" />;
+}
+
+function BoardControlsInline({ mode }: { mode: "full" | "compact" }) {
   const { state, dispatch, totalHalfMoves } = useGame();
   const { currentMoveIndex, isPlaying } = state;
 
   const isAtStart = currentMoveIndex === -1;
   const isAtEnd = currentMoveIndex === totalHalfMoves - 1;
 
+  if (mode === "compact") {
+    return (
+      <div className="flex items-center gap-1">
+        <ControlButton
+          onClick={() => dispatch({ type: "PREV_MOVE" })}
+          disabled={isAtStart}
+          aria-label="Previous move"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </ControlButton>
+
+        <ControlButton
+          onClick={() => dispatch({ type: "NEXT_MOVE" })}
+          disabled={isAtEnd}
+          aria-label="Next move"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </ControlButton>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex items-center justify-center gap-1 mt-4">
+    <div className="flex items-center justify-center gap-0.5">
       <ControlButton
         onClick={() => dispatch({ type: "FIRST_MOVE" })}
         disabled={isAtStart}
         aria-label="Go to start"
       >
-        <ChevronsLeft className="w-5 h-5" />
+        <ChevronsLeft className="h-4 w-4" />
       </ControlButton>
 
       <ControlButton
@@ -33,7 +63,7 @@ export function BoardControls() {
         disabled={isAtStart}
         aria-label="Previous move"
       >
-        <ChevronLeft className="w-5 h-5" />
+        <ChevronLeft className="h-4 w-4" />
       </ControlButton>
 
       <ControlButton
@@ -42,9 +72,9 @@ export function BoardControls() {
         aria-label={isPlaying ? "Pause" : "Play"}
       >
         {isPlaying ? (
-          <Pause className="w-5 h-5" />
+          <Pause className="h-4 w-4" />
         ) : (
-          <Play className="w-5 h-5" />
+          <Play className="h-4 w-4" />
         )}
       </ControlButton>
 
@@ -53,7 +83,7 @@ export function BoardControls() {
         disabled={isAtEnd}
         aria-label="Next move"
       >
-        <ChevronRight className="w-5 h-5" />
+        <ChevronRight className="h-4 w-4" />
       </ControlButton>
 
       <ControlButton
@@ -61,7 +91,7 @@ export function BoardControls() {
         disabled={isAtEnd}
         aria-label="Go to end"
       >
-        <ChevronsRight className="w-5 h-5" />
+        <ChevronsRight className="h-4 w-4" />
       </ControlButton>
     </div>
   );
@@ -90,7 +120,7 @@ function ControlButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      className={`p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 ${themeHoverClasses} active:scale-95 disabled:opacity-40 disabled:pointer-events-none transition-all duration-200 cursor-pointer`}
+      className={`cursor-pointer rounded-full bg-slate-100 p-1.5 text-slate-600 transition-all duration-200 active:scale-95 disabled:pointer-events-none disabled:opacity-40 dark:bg-slate-800 dark:text-slate-400 ${themeHoverClasses}`}
     >
       {children}
     </button>

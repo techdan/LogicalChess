@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { MoveBrowser } from "@/components/game/MoveBrowser";
 import { GameMetadata } from "@/types/game";
 import { ThemeToggle } from "./ThemeToggle";
 import { ThemeSelector } from "./ThemeSelector";
@@ -45,10 +46,10 @@ export function Header({ metadata, games, selectedGameId, onSelectGame }: Header
 
   return (
     <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-      <div className="max-w-6xl mx-auto px-4 py-4">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 flex-1">
-            <div>
+      <div className="max-w-7xl mx-auto px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-0 flex-1 items-center gap-4">
+            <div className="shrink-0">
               <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
                 Logical Chess: Move By Move
               </h1>
@@ -57,6 +58,12 @@ export function Header({ metadata, games, selectedGameId, onSelectGame }: Header
               </p>
             </div>
 
+            <div className="hidden min-w-0 flex-1 lg:flex lg:justify-center">
+              <MoveBrowser compact />
+            </div>
+          </div>
+
+          <div className="flex min-w-0 items-center gap-3">
             <div className="relative" ref={dropdownRef}>
               <button
                 type="button"
@@ -117,12 +124,14 @@ export function Header({ metadata, games, selectedGameId, onSelectGame }: Header
                 </div>
               )}
             </div>
-          </div>
 
-          <div className="flex items-center gap-2">
             <ThemeSelector />
             <ThemeToggle />
           </div>
+        </div>
+
+        <div className="mt-3 lg:hidden">
+          <MoveBrowser compact />
         </div>
       </div>
     </header>

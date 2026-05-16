@@ -89,8 +89,12 @@ export function CapturedPieces() {
     (a, b) => PIECE_VALUES[b] - PIECE_VALUES[a]
   );
 
+  if (sortedWhiteCaptured.length === 0 && sortedBlackCaptured.length === 0) {
+    return null;
+  }
+
   return (
-    <div className="w-full max-w-[500px] mt-2 flex justify-between items-center text-sm px-1">
+    <div className="mt-1 flex w-full max-w-[450px] items-center justify-between px-1 text-sm">
       {/* White's captures (Pieces White captured -> Black pieces) */}
       <div className="flex items-center gap-1">
         <div className="flex items-center gap-0.5 min-h-[1.5rem]">

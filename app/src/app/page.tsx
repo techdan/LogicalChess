@@ -62,22 +62,22 @@ export default function Home() {
   return (
     <ThemeProvider>
       <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
-        <Header
-          metadata={selectedGame.metadata}
-          games={gameSummaries}
-          selectedGameId={selectedGame.id}
-          onSelectGame={handleSelectGame}
-        />
-        <main className="py-6">
-          <GameProvider
-            key={selectedGame.id}
-            game={selectedGame}
-            annotations={annotationsMap[selectedGame.id] ?? null}
-            initialMoveIndex={providerInitialMoveIndex}
-          >
+        <GameProvider
+          key={selectedGame.id}
+          game={selectedGame}
+          annotations={annotationsMap[selectedGame.id] ?? null}
+          initialMoveIndex={providerInitialMoveIndex}
+        >
+          <Header
+            metadata={selectedGame.metadata}
+            games={gameSummaries}
+            selectedGameId={selectedGame.id}
+            onSelectGame={handleSelectGame}
+          />
+          <main className="pb-5 pt-2">
             <GameViewer />
-          </GameProvider>
-        </main>
+          </main>
+        </GameProvider>
       </div>
     </ThemeProvider>
   );

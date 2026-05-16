@@ -476,6 +476,12 @@
                   "fen": "rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
                   "highlights": [
                     "f6"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "f7",
+                      "to": "f6"
+                    }
                   ]
                 },
                 {
@@ -485,6 +491,12 @@
                   "fen": "rnb1kbnr/pppp1ppp/5q2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
                   "highlights": [
                     "f6"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "d8",
+                      "to": "f6"
+                    }
                   ]
                 },
                 {
@@ -494,6 +506,12 @@
                   "fen": "rnb1kbnr/ppppqppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
                   "highlights": [
                     "e7"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "d8",
+                      "to": "e7"
+                    }
                   ]
                 },
                 {
@@ -503,6 +521,12 @@
                   "fen": "rnbqk1nr/pppp1ppp/3b4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
                   "highlights": [
                     "d6"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "f8",
+                      "to": "d6"
+                    }
                   ]
                 },
                 {
@@ -512,6 +536,12 @@
                   "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
                   "highlights": [
                     "d6"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "d7",
+                      "to": "d6"
+                    }
                   ]
                 },
                 {
@@ -521,6 +551,12 @@
                   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
                   "highlights": [
                     "c6"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "b8",
+                      "to": "c6"
+                    }
                   ]
                 }
               ]

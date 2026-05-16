@@ -12,36 +12,44 @@ export interface PreviewGroup {
 
 interface PreviewBoardContextValue {
   previewGroups: PreviewGroup[];
+  activeGroup: PreviewGroup | null;
+  activeItemIndex: number;
+  activeItemCount: number;
   togglePreviewGroup: (group: PreviewGroup) => void;
   closePreviewGroup: (groupId: string) => void;
   clearPreviews: () => void;
   isPreviewGroupOpen: (groupId: string) => boolean;
+  goToPreviousPreviewItem: () => void;
+  goToNextPreviewItem: () => void;
+  canGoToPreviousPreviewItem: boolean;
+  canGoToNextPreviewItem: boolean;
 }
 
 const PreviewBoardContext = createContext<PreviewBoardContextValue | null>(null);
 
 export function PreviewBoardProvider({ children }: { children: ReactNode }) {
   const [previewGroups, setPreviewGroups] = useState<PreviewGroup[]>([]);
+  const [activeItemIndex, setActiveItemIndex] = useState(0);
 
   const togglePreviewGroup = useCallback((group: PreviewGroup) => {
     setPreviewGroups((currentGroups) => {
-      const alreadyOpen = currentGroups.some((candidate) => candidate.id === group.id);
-      if (alreadyOpen) {
-        return currentGroups.filter((candidate) => candidate.id !== group.id);
-      }
-
-      return [...currentGroups, group];
+      const activeGroup = currentGroups[0];
+      const alreadyOpen = activeGroup?.id === group.id;
+      return alreadyOpen ? [] : [group];
     });
+    setActiveItemIndex(0);
   }, []);
 
   const closePreviewGroup = useCallback((groupId: string) => {
     setPreviewGroups((currentGroups) =>
       currentGroups.filter((candidate) => candidate.id !== groupId)
     );
+    setActiveItemIndex(0);
   }, []);
 
   const clearPreviews = useCallback(() => {
     setPreviewGroups([]);
+    setActiveItemIndex(0);
   }, []);
 
   const isPreviewGroupOpen = useCallback(
@@ -49,15 +57,58 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
     [previewGroups]
   );
 
+  const activeGroup = previewGroups[0] ?? null;
+  const activeItemCount = activeGroup?.payload.items.length ?? 0;
+  const boundedActiveItemIndex =
+    activeItemCount === 0 ? 0 : Math.min(activeItemIndex, activeItemCount - 1);
+
+  const goToPreviousPreviewItem = useCallback(() => {
+    setActiveItemIndex((currentIndex) => Math.max(currentIndex - 1, 0));
+  }, []);
+
+  const goToNextPreviewItem = useCallback(() => {
+    setActiveItemIndex((currentIndex) => {
+      if (!activeGroup) {
+        return 0;
+      }
+
+      return Math.min(currentIndex + 1, activeGroup.payload.items.length - 1);
+    });
+  }, [activeGroup]);
+
+  const canGoToPreviousPreviewItem = boundedActiveItemIndex > 0;
+  const canGoToNextPreviewItem =
+    activeGroup !== null && boundedActiveItemIndex < activeItemCount - 1;
+
   const value = useMemo(
     () => ({
       previewGroups,
+      activeGroup,
+      activeItemIndex: boundedActiveItemIndex,
+      activeItemCount,
       togglePreviewGroup,
       closePreviewGroup,
       clearPreviews,
       isPreviewGroupOpen,
+      goToPreviousPreviewItem,
+      goToNextPreviewItem,
+      canGoToPreviousPreviewItem,
+      canGoToNextPreviewItem,
     }),
-    [previewGroups, togglePreviewGroup, closePreviewGroup, clearPreviews, isPreviewGroupOpen]
+    [
+      previewGroups,
+      activeGroup,
+      boundedActiveItemIndex,
+      activeItemCount,
+      togglePreviewGroup,
+      closePreviewGroup,
+      clearPreviews,
+      isPreviewGroupOpen,
+      goToPreviousPreviewItem,
+      goToNextPreviewItem,
+      canGoToPreviousPreviewItem,
+      canGoToNextPreviewItem,
+    ]
   );
 
   return (

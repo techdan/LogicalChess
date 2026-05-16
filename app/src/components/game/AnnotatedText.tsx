@@ -4,7 +4,13 @@ import { ClickableNotation } from "./ClickableNotation";
 import { HalfMoveAnnotation, AnnotationSegment } from "@/types/game";
 import { normalizeBookText } from "@/lib/text";
 
-type TextStyle = "modern" | "original";
+export type TextStyle = "modern" | "original";
+
+export interface AnnotationParagraph {
+  id: string;
+  paragraphIndex: number;
+  segments: AnnotationSegment[];
+}
 
 interface AnnotatedTextProps {
   annotation: HalfMoveAnnotation;
@@ -13,15 +19,226 @@ interface AnnotatedTextProps {
   contextLabel: string;
 }
 
-// Parse *italics* in text and return React nodes
-function parseItalics(text: string, keyPrefix: string): React.ReactNode[] {
-  const parts = text.split(/(\*[^*]+\*)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith("*") && part.endsWith("*")) {
-      return <em key={`${keyPrefix}-i${i}`}>{part.slice(1, -1)}</em>;
+const INLINE_NOTATION_REGEX =
+  /(\d+\.(?:\.\.)?)?(O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|[a-h][1-8](?:=[QRBN])?[+#]?)/g;
+
+const PIECE_LABELS: Record<string, string> = {
+  K: "King",
+  Q: "Queen",
+  R: "Rook",
+  B: "Bishop",
+  N: "Knight",
+};
+
+function getInlineNotationGloss(candidate: string): string | null {
+  const movePrefixMatch = candidate.match(/^\d+\.(?:\.\.)?/);
+  const movePrefix = movePrefixMatch?.[0] ?? "";
+  const san = movePrefix ? candidate.slice(movePrefix.length) : candidate;
+
+  if (!(movePrefix || /^O-O/.test(san) || /^[KQRBN]/.test(san) || san.includes("x") || san.includes("="))) {
+    return null;
+  }
+
+  const sanitizedSan = san.replace(/[?!]+$/g, "");
+
+  if (sanitizedSan.startsWith("O-O-O")) {
+    return sanitizedSan.includes("#")
+      ? "Castle queenside, checkmate"
+      : sanitizedSan.includes("+")
+        ? "Castle queenside, check"
+        : "Castle queenside";
+  }
+
+  if (sanitizedSan.startsWith("O-O")) {
+    return sanitizedSan.includes("#")
+      ? "Castle kingside, checkmate"
+      : sanitizedSan.includes("+")
+        ? "Castle kingside, check"
+        : "Castle kingside";
+  }
+
+  const destinationMatch = sanitizedSan.match(/([a-h][1-8])(?!.*[a-h][1-8])/);
+  if (!destinationMatch) {
+    return null;
+  }
+
+  const destination = destinationMatch[1];
+  const pieceLabel = PIECE_LABELS[sanitizedSan[0]] ?? "Pawn";
+  let gloss = sanitizedSan.includes("x")
+    ? `${pieceLabel} takes on ${destination}`
+    : `${pieceLabel} to ${destination}`;
+
+  const promotionMatch = sanitizedSan.match(/=([QRBN])/);
+  if (promotionMatch) {
+    gloss += `, promotes to ${PIECE_LABELS[promotionMatch[1]]}`;
+  }
+
+  if (sanitizedSan.endsWith("#")) {
+    gloss += ", checkmate";
+  } else if (sanitizedSan.endsWith("+")) {
+    gloss += ", check";
+  }
+
+  return gloss;
+}
+
+function renderInlineNotation(text: string, keyPrefix: string): React.ReactNode[] {
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(INLINE_NOTATION_REGEX)) {
+    const candidate = match[0];
+    const startIndex = match.index ?? 0;
+    const endIndex = startIndex + candidate.length;
+    const previousChar = startIndex > 0 ? text[startIndex - 1] : "";
+    const nextChar = endIndex < text.length ? text[endIndex] : "";
+
+    if (/[A-Za-z0-9]/.test(previousChar) || /[A-Za-z0-9]/.test(nextChar)) {
+      continue;
     }
-    return part;
+
+    const gloss = getInlineNotationGloss(candidate);
+    if (!gloss) {
+      continue;
+    }
+
+    if (lastIndex < startIndex) {
+      nodes.push(text.slice(lastIndex, startIndex));
+    }
+
+    nodes.push(
+      <span key={`${keyPrefix}-n${startIndex}`} className="font-medium">
+        {candidate}
+        <span className="opacity-75"> ({gloss})</span>
+      </span>
+    );
+
+    lastIndex = endIndex;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return nodes.length > 0 ? nodes : [text];
+}
+
+// Parse *italics* in text and return React nodes
+function parseItalics(
+  text: string,
+  keyPrefix: string,
+  enableNotationGloss: boolean
+): React.ReactNode[] {
+  const parts = text.split(/(\*[^*]+\*)/g);
+  return parts.flatMap((part, i) => {
+    if (part.startsWith("*") && part.endsWith("*")) {
+      return (
+        <em key={`${keyPrefix}-i${i}`}>
+          {enableNotationGloss
+            ? renderInlineNotation(part.slice(1, -1), `${keyPrefix}-i${i}`)
+            : part.slice(1, -1)}
+        </em>
+      );
+    }
+    return enableNotationGloss ? renderInlineNotation(part, `${keyPrefix}-t${i}`) : part;
   });
+}
+
+function getSegmentText(segment: AnnotationSegment, textStyle: TextStyle) {
+  if (textStyle === "original") {
+    return normalizeBookText(segment.original || segment.text || "");
+  }
+  return normalizeBookText(segment.text || segment.original || "");
+}
+
+export function buildAnnotationParagraphs(annotation: HalfMoveAnnotation): AnnotationParagraph[] {
+  const paragraphs: AnnotationSegment[][] = [];
+  let currentParagraph: AnnotationSegment[] = [];
+
+  annotation.segments.forEach((segment) => {
+    if (segment.newParagraph && currentParagraph.length > 0) {
+      paragraphs.push(currentParagraph);
+      currentParagraph = [segment];
+    } else {
+      currentParagraph.push(segment);
+    }
+  });
+
+  if (currentParagraph.length > 0) {
+    paragraphs.push(currentParagraph);
+  }
+
+  return paragraphs.map((segments, paragraphIndex) => ({
+    id: `paragraph-${paragraphIndex}`,
+    paragraphIndex,
+    segments,
+  }));
+}
+
+export function AnnotatedParagraph({
+  paragraph,
+  textStyle,
+  contextLabel,
+}: {
+  paragraph: AnnotationParagraph;
+  textStyle: TextStyle;
+  contextLabel: string;
+}) {
+  return (
+    <p>
+      {paragraph.segments.map((segment, sIndex) => {
+        const text = getSegmentText(segment, textStyle);
+        const previousSegment = paragraph.segments[sIndex - 1];
+        const needsSpace = sIndex > 0;
+        const needsPreviewBreak = previousSegment?.type === "preview" && segment.type === "preview";
+        const prefix = needsPreviewBreak ? (
+          <>
+            <br />
+            <br />
+          </>
+        ) : needsSpace ? (
+          " "
+        ) : null;
+        const renderedText = parseItalics(
+          text,
+          `seg${paragraph.paragraphIndex}-${sIndex}`,
+          textStyle === "modern"
+        );
+
+        if (segment.type === "text" && text) {
+          return (
+            <span key={sIndex}>
+              {prefix}
+              {renderedText}
+            </span>
+          );
+        }
+
+        if (segment.type === "preview" && text) {
+          const previewId = `${contextLabel}-${paragraph.paragraphIndex}-${sIndex}`
+            .toLowerCase()
+            .replace(/[^a-z0-9-]+/g, "-");
+
+          return (
+            <span key={sIndex}>
+              {prefix}
+              <ClickableNotation
+                previewId={previewId}
+                preview={segment.preview}
+                triggerText={text}
+                contextLabel={contextLabel}
+                caption={segment.preview.items[0]?.title ?? text}
+              >
+                {renderedText}
+              </ClickableNotation>
+            </span>
+          );
+        }
+
+        return null;
+      })}
+    </p>
+  );
 }
 
 export function AnnotatedText({
@@ -30,79 +247,18 @@ export function AnnotatedText({
   textStyle = "modern",
   contextLabel,
 }: AnnotatedTextProps) {
-  // Helper to get the right text based on selected style
-  const getText = (segment: AnnotationSegment) => {
-    // For "original" style, show the original text
-    if (textStyle === "original") {
-      return normalizeBookText(segment.original || segment.text || "");
-    }
-    return normalizeBookText(segment.text || segment.original || "");
-  };
-
-  // If we have annotated segments, render them
   if (annotation?.segments && annotation.segments.length > 0) {
-    // Group segments into paragraphs based on newParagraph flag
-    const paragraphs: AnnotationSegment[][] = [];
-    let currentParagraph: AnnotationSegment[] = [];
+    const paragraphs = buildAnnotationParagraphs(annotation);
 
-    annotation.segments.forEach((segment) => {
-      if (segment.newParagraph && currentParagraph.length > 0) {
-        paragraphs.push(currentParagraph);
-        currentParagraph = [segment];
-      } else {
-        currentParagraph.push(segment);
-      }
-    });
-
-    if (currentParagraph.length > 0) {
-      paragraphs.push(currentParagraph);
-    }
-
-    // Render each paragraph
     return (
       <div className="text-gray-600 dark:text-gray-300 leading-relaxed text-left space-y-4">
-        {paragraphs.map((paragraphSegments, pIndex) => (
-          <p key={pIndex}>
-            {paragraphSegments.map((segment, sIndex) => {
-              const text = getText(segment);
-
-              // Add space before segment if not the first in this paragraph
-              const needsSpace = sIndex > 0;
-
-              // Plain text segment - render inline
-              if (segment.type === "text" && text) {
-                return (
-                  <span key={sIndex}>
-                    {needsSpace && " "}
-                    {parseItalics(text, `seg${pIndex}-${sIndex}`)}
-                  </span>
-                );
-              }
-
-              if (segment.type === "preview" && text) {
-                const previewId = `${contextLabel}-${pIndex}-${sIndex}`
-                  .toLowerCase()
-                  .replace(/[^a-z0-9-]+/g, "-");
-
-                return (
-                  <span key={sIndex}>
-                    {needsSpace && " "}
-                    <ClickableNotation
-                      previewId={previewId}
-                      preview={segment.preview}
-                      triggerText={text}
-                      contextLabel={contextLabel}
-                      caption={segment.preview.items[0]?.title ?? text}
-                    >
-                      {parseItalics(text, `seg${pIndex}-${sIndex}`)}
-                    </ClickableNotation>
-                  </span>
-                );
-              }
-
-              return null;
-            })}
-          </p>
+        {paragraphs.map((paragraph) => (
+          <AnnotatedParagraph
+            key={paragraph.id}
+            paragraph={paragraph}
+            textStyle={textStyle}
+            contextLabel={contextLabel}
+          />
         ))}
       </div>
     );

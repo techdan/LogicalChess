@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { CompactBoardControls } from "@/components/chess/BoardControls";
 import { useGame } from "@/context/GameContext";
 import { usePreviewBoard } from "@/context/PreviewBoardContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -10,14 +12,25 @@ import { normalizeBookText } from "@/lib/text";
 import { AnnotatedText } from "./AnnotatedText";
 
 const STORAGE_KEY = "logicalchess-text-view";
+const VIEWPORT_BOTTOM_MARGIN = 44;
 
 type TextView = "modern" | "original";
 
 export function ExplanationPanel() {
   const { state, currentHalfMove, annotations } = useGame();
-  const { clearPreviews } = usePreviewBoard();
+  const {
+    activeGroup,
+    activeItemCount,
+    activeItemIndex,
+    canGoToNextPreviewItem,
+    canGoToPreviousPreviewItem,
+    clearPreviews,
+    goToNextPreviewItem,
+    goToPreviousPreviewItem,
+  } = usePreviewBoard();
   const { colorTheme } = useTheme();
   const { currentMoveIndex } = state;
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const [textView, setTextView] = useState<TextView>(() => {
     if (typeof window === "undefined") {
       return "modern";
@@ -26,6 +39,7 @@ export function ExplanationPanel() {
     const stored = localStorage.getItem(STORAGE_KEY) as TextView | null;
     return stored === "original" ? "original" : "modern";
   });
+  const [panelMaxHeight, setPanelMaxHeight] = useState<number | null>(null);
 
   useEffect(() => {
     clearPreviews();
@@ -46,6 +60,25 @@ export function ExplanationPanel() {
       ? "bg-white dark:bg-gray-700 text-orange-600 dark:text-orange-100 shadow-sm ring-1 ring-gray-200 dark:ring-gray-600"
       : "bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-100 shadow-sm ring-1 ring-gray-200 dark:ring-gray-600";
 
+  useLayoutEffect(() => {
+    const updateHeight = () => {
+      if (!panelRef.current) {
+        return;
+      }
+
+      const panelTop = panelRef.current.getBoundingClientRect().top;
+      const viewportAvailable = window.innerHeight - panelTop - VIEWPORT_BOTTOM_MARGIN;
+      setPanelMaxHeight(Math.max(0, Math.floor(viewportAvailable)));
+    };
+
+    updateHeight();
+
+    window.addEventListener("resize", updateHeight);
+    return () => {
+      window.removeEventListener("resize", updateHeight);
+    };
+  }, [currentMoveIndex, textView]);
+
   if (currentMoveIndex === -1) {
     const opening = state.game.opening;
     const openingAnnotation = getAnnotationForMove(annotations, -1);
@@ -61,23 +94,29 @@ export function ExplanationPanel() {
     }
 
     return (
-      <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
-        <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-600 dark:bg-gray-700">
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Introduction</h3>
-            <TextViewToggle
-              textView={textView}
-              onChange={handleTextViewChange}
-              toggleActiveClasses={toggleActiveClasses}
-            />
-          </div>
-        </div>
+      <div
+        ref={panelRef}
+        className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800"
+        style={panelMaxHeight ? { maxHeight: `${panelMaxHeight}px` } : undefined}
+      >
+        <PanelHeader
+          title="Introduction"
+          subtitle="Starting position and opening notes"
+          textView={textView}
+          onTextViewChange={handleTextViewChange}
+          toggleActiveClasses={toggleActiveClasses}
+          previewLabel={getPreviewLabel(activeGroup !== null, activeItemCount, activeItemIndex)}
+          canGoToPreviousPreviewItem={canGoToPreviousPreviewItem}
+          canGoToNextPreviewItem={canGoToNextPreviewItem}
+          onPreviousPreview={goToPreviousPreviewItem}
+          onNextPreview={goToNextPreviewItem}
+          hasPreviewStack={activeGroup !== null && activeItemCount > 1}
+        />
 
-        <div className="p-4">
+        <div className="min-h-0 overflow-y-auto p-4">
           {openingAnnotation ? (
             <AnnotatedText
               annotation={openingAnnotation}
-              originalText={opening.original}
               textStyle={textView}
               contextLabel="Introduction"
             />
@@ -108,22 +147,26 @@ export function ExplanationPanel() {
   const contextLabel = `${moveNotation} (${moveGloss})`;
 
   return (
-    <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
-      <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-600 dark:bg-gray-700">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{moveNotation}</h3>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-300">{moveGloss}</p>
-          </div>
-          <TextViewToggle
-            textView={textView}
-            onChange={handleTextViewChange}
-            toggleActiveClasses={toggleActiveClasses}
-          />
-        </div>
-      </div>
+    <div
+      ref={panelRef}
+      className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800"
+      style={panelMaxHeight ? { maxHeight: `${panelMaxHeight}px` } : undefined}
+    >
+      <PanelHeader
+        title={moveNotation}
+        subtitle={moveGloss}
+        textView={textView}
+        onTextViewChange={handleTextViewChange}
+        toggleActiveClasses={toggleActiveClasses}
+        previewLabel={getPreviewLabel(activeGroup !== null, activeItemCount, activeItemIndex)}
+        canGoToPreviousPreviewItem={canGoToPreviousPreviewItem}
+        canGoToNextPreviewItem={canGoToNextPreviewItem}
+        onPreviousPreview={goToPreviousPreviewItem}
+        onNextPreview={goToNextPreviewItem}
+        hasPreviewStack={activeGroup !== null && activeItemCount > 1}
+      />
 
-      <div className="space-y-4 p-4">
+      <div className="min-h-0 space-y-4 overflow-y-auto p-4">
         {explanation.keyPrinciples.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {explanation.keyPrinciples.map((principle) => (
@@ -140,7 +183,6 @@ export function ExplanationPanel() {
         {moveAnnotation ? (
           <AnnotatedText
             annotation={moveAnnotation}
-            originalText={explanation.original}
             textStyle={textView}
             contextLabel={contextLabel}
           />
@@ -149,6 +191,86 @@ export function ExplanationPanel() {
             <p>{normalizeBookText(explanation.original)}</p>
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+function getPreviewLabel(hasActivePreview: boolean, activeItemCount: number, activeItemIndex: number) {
+  if (!hasActivePreview) {
+    return "None";
+  }
+
+  if (activeItemCount <= 1) {
+    return "Single";
+  }
+
+  return `${activeItemIndex + 1} of ${activeItemCount}`;
+}
+
+function PanelHeader({
+  title,
+  subtitle,
+  textView,
+  onTextViewChange,
+  toggleActiveClasses,
+  previewLabel,
+  canGoToPreviousPreviewItem,
+  canGoToNextPreviewItem,
+  onPreviousPreview,
+  onNextPreview,
+  hasPreviewStack,
+}: {
+  title: string;
+  subtitle: string;
+  textView: TextView;
+  onTextViewChange: (nextView: TextView) => void;
+  toggleActiveClasses: string;
+  previewLabel: string;
+  canGoToPreviousPreviewItem: boolean;
+  canGoToNextPreviewItem: boolean;
+  onPreviousPreview: () => void;
+  onNextPreview: () => void;
+  hasPreviewStack: boolean;
+}) {
+  return (
+    <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-600 dark:bg-gray-700">
+      <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
+        <div className="min-w-0">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
+            <p className="text-sm text-gray-500 dark:text-gray-300">{subtitle}</p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-end gap-2 md:min-w-[27rem]">
+          <ControlBlock label="Move">
+            <CompactBoardControls />
+          </ControlBlock>
+
+          <ControlBlock label="Preview" value={previewLabel} subdued={!hasPreviewStack}>
+            <InlineNavButton
+              ariaLabel="Previous preview"
+              onClick={onPreviousPreview}
+              disabled={!hasPreviewStack || !canGoToPreviousPreviewItem}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </InlineNavButton>
+            <InlineNavButton
+              ariaLabel="Next preview"
+              onClick={onNextPreview}
+              disabled={!hasPreviewStack || !canGoToNextPreviewItem}
+            >
+              <ChevronRight className="h-4 w-4" />
+            </InlineNavButton>
+          </ControlBlock>
+
+          <TextViewToggle
+            textView={textView}
+            onChange={onTextViewChange}
+            toggleActiveClasses={toggleActiveClasses}
+          />
+        </div>
       </div>
     </div>
   );
@@ -164,7 +286,7 @@ function TextViewToggle({
   toggleActiveClasses: string;
 }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white/80 px-2 py-1.5 dark:border-gray-600 dark:bg-gray-800/80">
       <span className="text-xs text-gray-500 dark:text-gray-400">View:</span>
       <div
         className="flex rounded-lg border border-gray-200 bg-gray-100 p-1 dark:border-gray-700 dark:bg-gray-800"
@@ -196,5 +318,59 @@ function TextViewToggle({
         </button>
       </div>
     </div>
+  );
+}
+
+function ControlBlock({
+  label,
+  value,
+  subdued = false,
+  children,
+}: {
+  label: string;
+  value?: string;
+  subdued?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`flex min-w-[8.75rem] items-center justify-between gap-2 rounded-lg border border-gray-200 bg-white/80 px-2.5 py-1.5 dark:border-gray-600 dark:bg-gray-800/80 ${
+        subdued ? "text-gray-400 dark:text-gray-500" : ""
+      }`}
+    >
+      <div className="min-w-0">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">
+          {label}
+        </p>
+        {value ? (
+          <p className="truncate text-xs font-semibold text-gray-700 dark:text-gray-200">{value}</p>
+        ) : null}
+      </div>
+      <div className="flex items-center gap-1">{children}</div>
+    </div>
+  );
+}
+
+function InlineNavButton({
+  children,
+  onClick,
+  disabled,
+  ariaLabel,
+}: {
+  children: React.ReactNode;
+  onClick: () => void;
+  disabled: boolean;
+  ariaLabel: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      className="cursor-pointer rounded-full border border-gray-200 bg-gray-100 p-1.5 text-gray-600 transition-colors hover:bg-gray-200 disabled:pointer-events-none disabled:opacity-40 dark:border-gray-700 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
+    >
+      {children}
+    </button>
   );
 }

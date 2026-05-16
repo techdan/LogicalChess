@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CompactBoardControls } from "@/components/chess/BoardControls";
 import { useGame } from "@/context/GameContext";
 import { usePreviewBoard } from "@/context/PreviewBoardContext";
@@ -12,9 +12,34 @@ import { normalizeBookText } from "@/lib/text";
 import { AnnotatedText } from "./AnnotatedText";
 
 const STORAGE_KEY = "logicalchess-text-view";
+const STORAGE_EVENT = "logicalchess-text-view-change";
 const VIEWPORT_BOTTOM_MARGIN = 24;
 
 type TextView = "modern" | "original";
+
+function readTextViewSnapshot(): TextView {
+  if (typeof window === "undefined") {
+    return "modern";
+  }
+
+  return localStorage.getItem(STORAGE_KEY) === "original" ? "original" : "modern";
+}
+
+function subscribeToTextView(callback: () => void) {
+  if (typeof window === "undefined") {
+    return () => undefined;
+  }
+
+  const handleChange = () => callback();
+
+  window.addEventListener("storage", handleChange);
+  window.addEventListener(STORAGE_EVENT, handleChange);
+
+  return () => {
+    window.removeEventListener("storage", handleChange);
+    window.removeEventListener(STORAGE_EVENT, handleChange);
+  };
+}
 
 export function ExplanationPanel() {
   const { state, currentHalfMove, annotations } = useGame();
@@ -31,14 +56,7 @@ export function ExplanationPanel() {
   const { colorTheme } = useTheme();
   const { currentMoveIndex } = state;
   const panelRef = useRef<HTMLDivElement | null>(null);
-  const [textView, setTextView] = useState<TextView>(() => {
-    if (typeof window === "undefined") {
-      return "modern";
-    }
-
-    const stored = localStorage.getItem(STORAGE_KEY) as TextView | null;
-    return stored === "original" ? "original" : "modern";
-  });
+  const textView = useSyncExternalStore(subscribeToTextView, readTextViewSnapshot, (): TextView => "modern");
   const [panelMaxHeight, setPanelMaxHeight] = useState<number | null>(null);
 
   useEffect(() => {
@@ -46,8 +64,8 @@ export function ExplanationPanel() {
   }, [clearPreviews, currentMoveIndex, textView]);
 
   const handleTextViewChange = (nextView: TextView) => {
-    setTextView(nextView);
     localStorage.setItem(STORAGE_KEY, nextView);
+    window.dispatchEvent(new Event(STORAGE_EVENT));
   };
 
   const chipClasses =

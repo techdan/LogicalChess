@@ -48,6 +48,7 @@ interface Row {
   san: string;
   segments: number;
   previews: number;
+  sourceLinkedPreviews: number;
   stacks: number;
   totalItems: number;
   categories: (PreviewCategory | undefined)[];
@@ -72,6 +73,12 @@ function labelOf(category: PreviewCategory | undefined): string {
 
 function previewCount(ann: HalfMoveAnnotation): number {
   return ann.segments.filter((s) => s.type === "preview").length;
+}
+
+function sourceLinkedPreviewCount(ann: HalfMoveAnnotation): number {
+  return ann.segments.filter(
+    (s) => s.type === "preview" && Array.isArray(s.sourceRefs) && s.sourceRefs.length > 0
+  ).length;
 }
 
 function stackCount(ann: HalfMoveAnnotation): number {
@@ -104,6 +111,10 @@ function notesFor(
   if (previews > HEAVY_PREVIEW_THRESHOLD) {
     notes.push(`${previews} previews (heavy)`);
   }
+  const linkedPreviews = sourceLinkedPreviewCount(ann);
+  if (linkedPreviews < previews) {
+    notes.push(`${previews - linkedPreviews} preview(s) not linked in Original`);
+  }
   if (played && bookParagraphs >= 2 && nonPlayedPreviews === 0) {
     notes.push(`${bookParagraphs} paragraphs but no non-played previews`);
   }
@@ -129,6 +140,7 @@ function buildRow(
     san,
     segments: ann.segments.length,
     previews: previewCount(ann),
+    sourceLinkedPreviews: sourceLinkedPreviewCount(ann),
     stacks: stackCount(ann),
     totalItems: itemCount(ann),
     categories: categoriesOf(ann),
@@ -153,8 +165,8 @@ function pad(s: string, n: number): string {
 }
 
 function printRows(rows: Row[]) {
-  const headers = ["Move", "SAN", "Segs", "Prev", "Stk", "Items", "Categories", "Notes"];
-  const widths = [6, 10, 5, 5, 4, 6, 56, 0];
+  const headers = ["Move", "SAN", "Segs", "Prev", "Src", "Stk", "Items", "Categories", "Notes"];
+  const widths = [6, 10, 5, 5, 5, 4, 6, 56, 0];
 
   const fmt = (cells: string[]) =>
     cells.map((c, i) => (widths[i] === 0 ? c : pad(c, widths[i]))).join("  ");
@@ -168,6 +180,7 @@ function printRows(rows: Row[]) {
         r.san,
         String(r.segments),
         String(r.previews),
+        String(r.sourceLinkedPreviews),
         String(r.stacks),
         String(r.totalItems),
         categorySummary(r.categories),
@@ -180,6 +193,7 @@ function printRows(rows: Row[]) {
 function printTotals(rows: Row[]) {
   const totalSegs = rows.reduce((n, r) => n + r.segments, 0);
   const totalPreviews = rows.reduce((n, r) => n + r.previews, 0);
+  const totalLinkedPreviews = rows.reduce((n, r) => n + r.sourceLinkedPreviews, 0);
   const totalItems = rows.reduce((n, r) => n + r.totalItems, 0);
   const totalStacks = rows.reduce((n, r) => n + r.stacks, 0);
   const totalNotes = rows.filter((r) => r.notes.length > 0).length;
@@ -195,7 +209,7 @@ function printTotals(rows: Row[]) {
   console.log("");
   console.log(
     `Totals: ${rows.length} half-moves, ${totalSegs} segments, ${totalPreviews} previews ` +
-      `(${totalStacks} stacks, ${totalItems} items), ${totalNotes} flagged`
+      `(${totalLinkedPreviews} source-linked, ${totalStacks} stacks, ${totalItems} items), ${totalNotes} flagged`
   );
   console.log("Category usage:");
   const sorted = [...catTotals.entries()].sort((a, b) => b[1] - a[1]);

@@ -154,16 +154,23 @@ This keeps each game isolated and avoids giant global files.
 
 ### Current Reality
 
-The current runtime loads the clean Game 1 and Game 2 paths:
+The current runtime loads the clean Game 1, Game 2, and Game 3 paths:
 
 - `app/src/data/games/game-01.json`
 - `app/src/data/games/game-01.annotation.json`
 - `app/src/data/games/game-02.json`
 - `app/src/data/games/game-02.annotation.json`
+- `app/src/data/games/game-03.json`
+- `app/src/data/games/game-03.annotation.json`
 
 The learner-facing UI has one modernized annotation track plus `Original` as a
-comparison view. The old Codex-vs-Claude model comparison files, `*.claude.json`
-annotation files, and legacy Game 2 data have been removed.
+comparison view. `Original` must render from the parsed book source in
+`game-NN.json` (`explanation.source.paragraphs`), not from modernized annotation
+segments. Annotation `sourceRefs` link those exact source ranges back to the
+generated preview payloads so the book text can remain clickable.
+
+The old Codex-vs-Claude model comparison files, `*.claude.json` annotation
+files, and legacy Game 2 data have been removed.
 
 The active annotation target is:
 
@@ -179,6 +186,8 @@ Use paragraph-first, sentence-aware segmentation:
 - Keep meaningful clauses together when they describe one idea.
 - Split when the reader needs a different board state to understand the next step.
 - Avoid over-fragmenting a paragraph into dozens of tiny clicks unless the passage is truly a move-by-move sequence.
+- Add `sourceRefs` for preview segments after annotation generation so the
+  exact original book text can reuse the same board previews.
 
 Good segmentation:
 
@@ -257,7 +266,14 @@ interface AnnotationSegment {
   text: string;
   newParagraph?: boolean;
   notationGloss?: string;
+  sourceRefs?: SourceRef[];
   preview?: PreviewPayload;
+}
+
+interface SourceRef {
+  paragraphIndex: number;
+  start: number;
+  end: number;
 }
 
 interface PreviewPayload {
@@ -278,6 +294,9 @@ interface PreviewItem {
 Notes:
 
 - `notationGloss` exists to support displays like `Nf3 (Knight to f3)`.
+- `sourceRefs` are character offsets into `explanation.source.paragraphs` after
+  `normalizeBookText` is applied. The `Original` view uses these ranges to wrap
+  exact book text with the matching preview payload.
 - `mode: "stack"` supports grouped preview cards for alternatives.
 - This is the current annotation shape. Deprecated `clickable` + single-board
   annotation files are not part of the active app.
@@ -383,10 +402,16 @@ npm run dev
 npm run lint
 npx tsx scripts/parse-game1.ts
 npx tsx scripts/parse-game2.ts
+npx tsx scripts/parse-game3.ts
+npx tsx scripts/sync-source-refs.ts 1
+npx tsx scripts/sync-source-refs.ts 2
+npx tsx scripts/sync-source-refs.ts 3
 npx tsx scripts/validate-annotation.ts 1
 npx tsx scripts/validate-annotation.ts 2
+npx tsx scripts/validate-annotation.ts 3
 npx tsx scripts/report-annotation.ts 1
 npx tsx scripts/report-annotation.ts 2
+npx tsx scripts/report-annotation.ts 3
 ```
 
 ## Documentation Policy

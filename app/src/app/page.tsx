@@ -10,14 +10,17 @@ import game01Data from "@/data/games/game-01.json";
 import game01Annotations from "@/data/games/game-01.annotation.json";
 import game02Data from "@/data/games/game-02.json";
 import game02Annotations from "@/data/games/game-02.annotation.json";
+import game03Data from "@/data/games/game-03.json";
+import game03Annotations from "@/data/games/game-03.annotation.json";
 import { Game, GameAnnotations } from "@/types/game";
 
-const games: Game[] = [game01Data as Game, game02Data as Game];
+const games: Game[] = [game01Data as Game, game02Data as Game, game03Data as Game];
 const gameSummaries = games.map((game) => ({ id: game.id, metadata: game.metadata }));
 
 const annotationsMap: Record<number, GameAnnotations> = {
   1: game01Annotations as GameAnnotations,
   2: game02Annotations as GameAnnotations,
+  3: game03Annotations as GameAnnotations,
 };
 
 function HomeContent() {

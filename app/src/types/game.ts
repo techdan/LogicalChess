@@ -105,11 +105,18 @@ export interface PreviewPayload {
   items: PreviewItem[];
 }
 
+export interface SourceRef {
+  paragraphIndex: number;
+  start: number;
+  end: number;
+}
+
 interface BaseAnnotationSegment {
   original: string;
   text: string;
   newParagraph?: boolean;
   notationGloss?: string;
+  sourceRefs?: SourceRef[];
 }
 
 export interface TextAnnotationSegment extends BaseAnnotationSegment {

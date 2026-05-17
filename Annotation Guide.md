@@ -58,9 +58,15 @@ interface HalfMoveAnnotation {
 }
 
 type AnnotationSegment =
-  | { type: "text";    original: string; text: string; newParagraph?: boolean; notationGloss?: string }
-  | { type: "preview"; original: string; text: string; newParagraph?: boolean; notationGloss?: string;
+  | { type: "text";    original: string; text: string; newParagraph?: boolean; notationGloss?: string; sourceRefs?: SourceRef[] }
+  | { type: "preview"; original: string; text: string; newParagraph?: boolean; notationGloss?: string; sourceRefs?: SourceRef[];
       preview: PreviewPayload };
+
+interface SourceRef {
+  paragraphIndex: number;              // index in explanation.source.paragraphs
+  start: number;                       // offset after normalizeBookText
+  end: number;                         // exclusive offset after normalizeBookText
+}
 
 interface PreviewPayload {
   mode: "single" | "stack";
@@ -82,6 +88,8 @@ interface PreviewItem {
 
 `PreviewItem.category` is required in `app/src/types/game.ts`. Any builder, adapter, or writer that creates preview items must emit it. The runtime UI can ignore the field at first; later it can switch on it (e.g., dashed arrow for pins, different background for counterfactuals).
 
+`sourceRefs` are required for preview segments in completed game files. They point into the parsed book paragraphs in `game-NN.json`, after `normalizeBookText` is applied. The `Original` view renders those source paragraphs directly and wraps the referenced ranges with the same preview payloads used by `Modern`. Do not make `Original` render from generated or modernized segment text.
+
 ---
 
 ## 3. Per-Half-Move Structural Rule
@@ -92,6 +100,7 @@ Every half-move's `segments` array begins with **the played move as preview #1**
 - `text`: the modernized intro sentence the book uses for this move, or a short stock phrase if the book opens with no sentence (rare).
 - `notationGloss`: derived from `getHalfMoveGloss(move)` in `app/src/lib/chessNotation.ts` — never reinvent it.
 - `preview`: `mode: "single"`, one item with `category: "played-move"`, `fen` = position after the move, `arrows` = `[{ from, to }]`, `highlights` = `[from, to]` plus check/checkmate-relevant squares.
+- `sourceRefs`: the exact explanatory source span that should be clickable in `Original`. If the book's move heading is not in `explanation.source.paragraphs`, point at the first explanatory sentence for that move.
 
 Why: gives every half-move a uniform "step through the game" reading mode regardless of how rich the rest of the annotation is. The reader can always click move #1 and see the board, even if the rest of the paragraph is purely verbal.
 
@@ -347,7 +356,8 @@ Every half-move must satisfy:
 2. **Every SAN token** in the original text appears in some segment's `original`, *and* if that token introduces a new position, in a `preview` segment with category `san-reference`, `alternative-move`, `variation-step`, or `tactical-motif`.
 3. **Every explicit square reference** (`[a-h][1-8]`) in the original text appears in some segment's `original`, *and* in a preview segment with category `square-reference`, `piece-action`, `geometric-line`, or `weakness-map` (whichever fits the claim).
 4. **Every named alternative, side line, plan, threat, or tactical motif** discussed in the book is present as a preview segment of the corresponding category. Coverage of book content is non-negotiable — the spec says so.
-5. **Paragraph structure** from `original` is preserved via `newParagraph`.
+5. **Every preview segment** has at least one `sourceRefs` entry once the game file is finished, so the same board preview is available in `Original`.
+6. **Paragraph structure** from `original` is preserved via `newParagraph`.
 
 For the opening section (`opening`), there is no played-move preview. Use previews only for board-specific claims in the introductory text.
 
@@ -373,6 +383,7 @@ Every generated annotation file must pass `app/scripts/validate-annotation.ts`. 
 8. **Square coverage:** every `[a-h][1-8]` in the combined `original` text appears in some segment's `original`.
 9. **Stack-rule sanity:** for every `mode: "stack"`, the items match the trigger (≥ 3 alternatives / ≥ 3 plies / ≥ 2 threats / pairwise comparison). Reject single-item stacks.
 10. **Counterfactual sanity:** every `counterfactual` FEN must round-trip through `new Chess(fen).fen()` and any move referenced in the segment's `text` must be legal in that FEN.
+11. **Source refs:** every preview segment has `sourceRefs`, and every range is valid for the corresponding normalized source paragraph.
 
 The validator outputs a JSON report. Build fails on any error; warnings (e.g., "high segment count for one paragraph") print but don't block.
 
@@ -383,14 +394,16 @@ The validator outputs a JSON report. Build fails on any error; warnings (e.g., "
 In addition to validation, `app/scripts/report-annotation.ts` prints a per-half-move table:
 
 ```
-Move    Segs   Previews   Categories
-1w      4      2          played-move, san-reference
-1b      3      1          played-move
-2w      8      6          played-move, comparative-diagram×2, alternative-move×6 (stack)
+Move    Segs   Previews   Src   Categories
+1w      4      2          2     played-move, san-reference
+1b      3      1          1     played-move
+2w      8      6          6     played-move, comparative-diagram×2, alternative-move×6 (stack)
 ...
 ```
 
-Eyeball checks: any half-move with 0 non-played-move previews and >1 paragraph of original text is suspicious. Any half-move with >10 previews is also suspicious — probably over-fragmented.
+Eyeball checks: any half-move with 0 non-played-move previews and >1 paragraph of original text is suspicious. Any half-move with >10 previews is also suspicious — probably over-fragmented. The `Src` column must match the preview count before a game is considered done.
+
+Run `app/scripts/sync-source-refs.ts <gameNumber>` after generating or editing annotations, then validate and report again.
 
 ---
 
@@ -447,6 +460,10 @@ RULES
 - Every SAN token in the original prose must end up inside a preview
   segment's "original" field. Every [a-h][1-8] square reference must
   also end up inside a preview segment.
+- Do not hand-author sourceRefs unless the sync script cannot find a reasonable
+  range. After saving the annotation file, run
+  `npx tsx scripts/sync-source-refs.ts <gameNumber>` so Original links point
+  into the exact parsed book paragraphs.
 - Boards:
     FEN follows the table in §7 of the Annotation Guide.
     Always include both from and to squares in highlights for any

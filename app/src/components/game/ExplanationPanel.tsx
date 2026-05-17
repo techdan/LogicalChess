@@ -138,6 +138,8 @@ export function ExplanationPanel() {
           {openingAnnotation ? (
             <AnnotatedText
               annotation={openingAnnotation}
+              originalText={opening.original}
+              originalParagraphs={opening.source?.paragraphs}
               textStyle={textView}
               contextLabel="Introduction"
             />
@@ -204,6 +206,8 @@ export function ExplanationPanel() {
         {moveAnnotation ? (
           <AnnotatedText
             annotation={moveAnnotation}
+            originalText={explanation.original}
+            originalParagraphs={explanation.source?.paragraphs}
             textStyle={textView}
             contextLabel={contextLabel}
           />

@@ -18,8 +18,10 @@ import type {
   HalfMove,
   HalfMoveAnnotation,
   PreviewItem,
+  SourceRef,
 } from "../src/types/game";
 import { getHalfMoveGloss } from "../src/lib/chessNotation";
+import { normalizeBookText } from "../src/lib/text";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -318,10 +320,94 @@ function coverageChecks(segments: AnnotationSegment[], half: string): Issue[] {
   return issues;
 }
 
+function validateSourceRefShape(
+  ref: SourceRef,
+  sourceParagraphs: string[],
+  half: string,
+  segment: number,
+  refIndex: number
+): Issue[] {
+  const issues: Issue[] = [];
+  const paragraph = sourceParagraphs[ref.paragraphIndex];
+
+  if (!Number.isInteger(ref.paragraphIndex) || ref.paragraphIndex < 0 || ref.paragraphIndex >= sourceParagraphs.length) {
+    issues.push({
+      level: "error",
+      half,
+      segment,
+      message: `sourceRefs[${refIndex}].paragraphIndex is out of range: ${ref.paragraphIndex}`,
+    });
+    return issues;
+  }
+
+  if (!Number.isInteger(ref.start) || !Number.isInteger(ref.end)) {
+    issues.push({
+      level: "error",
+      half,
+      segment,
+      message: `sourceRefs[${refIndex}] must use integer start/end offsets`,
+    });
+    return issues;
+  }
+
+  if (ref.start < 0 || ref.end <= ref.start || ref.end > paragraph.length) {
+    issues.push({
+      level: "error",
+      half,
+      segment,
+      message: `sourceRefs[${refIndex}] range ${ref.start}-${ref.end} is invalid for paragraph ${ref.paragraphIndex}`,
+    });
+  }
+
+  return issues;
+}
+
+function validateSourceRefs(
+  segments: AnnotationSegment[],
+  half: string,
+  sourceParagraphs: string[]
+): Issue[] {
+  const issues: Issue[] = [];
+
+  if (sourceParagraphs.length === 0) {
+    return issues;
+  }
+
+  for (let i = 0; i < segments.length; i++) {
+    const segment = segments[i];
+
+    if (segment.sourceRefs !== undefined && !Array.isArray(segment.sourceRefs)) {
+      issues.push({
+        level: "error",
+        half,
+        segment: i,
+        message: "sourceRefs must be an array when present",
+      });
+      continue;
+    }
+
+    if (segment.type === "preview" && (!segment.sourceRefs || segment.sourceRefs.length === 0)) {
+      issues.push({
+        level: "warn",
+        half,
+        segment: i,
+        message: "preview segment has no sourceRefs, so Original view cannot link this annotation",
+      });
+    }
+
+    segment.sourceRefs?.forEach((ref, refIndex) => {
+      issues.push(...validateSourceRefShape(ref, sourceParagraphs, half, i, refIndex));
+    });
+  }
+
+  return issues;
+}
+
 function validateHalfMoveAnnotation(
   ann: HalfMoveAnnotation,
   half: string,
-  playedMove: HalfMove | null
+  playedMove: HalfMove | null,
+  sourceParagraphs: string[] = []
 ): Issue[] {
   const issues: Issue[] = [];
   const segments = ann.segments;
@@ -439,6 +525,7 @@ function validateHalfMoveAnnotation(
   }
 
   issues.push(...coverageChecks(segments, half));
+  issues.push(...validateSourceRefs(segments, half, sourceParagraphs.map(normalizeBookText)));
 
   return issues;
 }
@@ -455,7 +542,14 @@ function validateAnnotation(game: Game, ann: GameAnnotations): Issue[] {
   }
 
   if (ann.opening) {
-    issues.push(...validateHalfMoveAnnotation(ann.opening, "opening", null));
+    issues.push(
+      ...validateHalfMoveAnnotation(
+        ann.opening,
+        "opening",
+        null,
+        game.opening?.source?.paragraphs ?? []
+      )
+    );
   }
 
   const seen = new Set<string>();
@@ -471,7 +565,14 @@ function validateAnnotation(game: Game, ann: GameAnnotations): Issue[] {
           message: `annotation present but game has no white move at ${moveAnn.moveNumber}`,
         });
       }
-      issues.push(...validateHalfMoveAnnotation(moveAnn.white, key, played));
+      issues.push(
+        ...validateHalfMoveAnnotation(
+          moveAnn.white,
+          key,
+          played,
+          played?.explanation.source?.paragraphs ?? []
+        )
+      );
     }
     if (moveAnn.black) {
       const key = `${moveAnn.moveNumber}b`;
@@ -484,7 +585,14 @@ function validateAnnotation(game: Game, ann: GameAnnotations): Issue[] {
           message: `annotation present but game has no black move at ${moveAnn.moveNumber}`,
         });
       }
-      issues.push(...validateHalfMoveAnnotation(moveAnn.black, key, played));
+      issues.push(
+        ...validateHalfMoveAnnotation(
+          moveAnn.black,
+          key,
+          played,
+          played?.explanation.source?.paragraphs ?? []
+        )
+      );
     }
   }
 

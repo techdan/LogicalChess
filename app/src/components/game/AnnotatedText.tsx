@@ -1,7 +1,7 @@
 "use client";
 
 import { ClickableNotation } from "./ClickableNotation";
-import { HalfMoveAnnotation, AnnotationSegment } from "@/types/game";
+import { HalfMoveAnnotation, AnnotationSegment, PreviewPayload } from "@/types/game";
 import { normalizeBookText } from "@/lib/text";
 
 export type TextStyle = "modern" | "original";
@@ -15,6 +15,7 @@ export interface AnnotationParagraph {
 interface AnnotatedTextProps {
   annotation: HalfMoveAnnotation;
   originalText?: string;
+  originalParagraphs?: string[];
   textStyle?: TextStyle;
   contextLabel: string;
 }
@@ -151,6 +152,103 @@ function getSegmentText(segment: AnnotationSegment, textStyle: TextStyle) {
   return normalizeBookText(segment.text || segment.original || "");
 }
 
+interface SourceLink {
+  segment: Extract<AnnotationSegment, { type: "preview" }>;
+  segmentIndex: number;
+  start: number;
+  end: number;
+}
+
+interface SourceLinkGroup {
+  links: SourceLink[];
+  start: number;
+  end: number;
+  preview: PreviewPayload;
+  caption: string;
+}
+
+function getSourceParagraphs(originalText?: string, originalParagraphs?: string[]) {
+  if (originalParagraphs && originalParagraphs.length > 0) {
+    return originalParagraphs.map(normalizeBookText);
+  }
+
+  if (!originalText) {
+    return [];
+  }
+
+  return originalText
+    .split(/\n\s*\n/)
+    .map(normalizeBookText)
+    .filter((paragraph) => paragraph.trim().length > 0);
+}
+
+function combinePreviewPayload(links: SourceLink[]): PreviewPayload {
+  const items = links.flatMap((link) => link.segment.preview.items);
+
+  if (links.length === 1) {
+    return links[0].segment.preview;
+  }
+
+  return {
+    mode: "stack",
+    items,
+  };
+}
+
+function buildSourceLinks(annotation: HalfMoveAnnotation): Map<number, SourceLinkGroup[]> {
+  const linksByParagraph = new Map<number, SourceLink[]>();
+
+  annotation.segments.forEach((segment, segmentIndex) => {
+    if (segment.type !== "preview" || !segment.sourceRefs) {
+      return;
+    }
+
+    segment.sourceRefs.forEach((sourceRef) => {
+      const links = linksByParagraph.get(sourceRef.paragraphIndex) ?? [];
+      links.push({
+        segment,
+        segmentIndex,
+        start: sourceRef.start,
+        end: sourceRef.end,
+      });
+      linksByParagraph.set(sourceRef.paragraphIndex, links);
+    });
+  });
+
+  const groupsByParagraph = new Map<number, SourceLinkGroup[]>();
+
+  linksByParagraph.forEach((links, paragraphIndex) => {
+    links.sort((a, b) => a.start - b.start || b.end - a.end);
+    const groups: SourceLinkGroup[] = [];
+
+    links.forEach((link) => {
+      const previousGroup = groups[groups.length - 1];
+
+      if (!previousGroup || link.start >= previousGroup.end) {
+        const preview = combinePreviewPayload([link]);
+        groups.push({
+          links: [link],
+          start: link.start,
+          end: link.end,
+          preview,
+          caption: preview.items[0]?.title ?? "",
+        });
+        return;
+      }
+
+      previousGroup.links.push(link);
+      previousGroup.start = Math.min(previousGroup.start, link.start);
+      previousGroup.end = Math.max(previousGroup.end, link.end);
+      previousGroup.preview = combinePreviewPayload(previousGroup.links);
+      previousGroup.caption = previousGroup.preview.items[0]?.title ?? "";
+    });
+
+    groupsByParagraph.set(paragraphIndex, groups);
+  });
+
+  return groupsByParagraph;
+}
+
 export function buildAnnotationParagraphs(annotation: HalfMoveAnnotation): AnnotationParagraph[] {
   const paragraphs: AnnotationSegment[][] = [];
   let currentParagraph: AnnotationSegment[] = [];
@@ -241,12 +339,92 @@ export function AnnotatedParagraph({
   );
 }
 
+function OriginalParagraph({
+  paragraph,
+  paragraphIndex,
+  links,
+  contextLabel,
+}: {
+  paragraph: string;
+  paragraphIndex: number;
+  links: SourceLinkGroup[];
+  contextLabel: string;
+}) {
+  const nodes: React.ReactNode[] = [];
+  let cursor = 0;
+
+  links.forEach((link) => {
+    if (link.start > cursor) {
+      nodes.push(
+        <span key={`text-${cursor}`}>
+          {parseItalics(paragraph.slice(cursor, link.start), `original-${paragraphIndex}-${cursor}`, false)}
+        </span>
+      );
+    }
+
+    const text = paragraph.slice(link.start, link.end);
+    const previewId = `${contextLabel}-source-${paragraphIndex}-${link.start}-${link.links
+      .map((item) => item.segmentIndex)
+      .join("-")}`
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, "-");
+
+    nodes.push(
+      <ClickableNotation
+        key={`link-${link.start}-${link.end}-${link.links.map((item) => item.segmentIndex).join("-")}`}
+        previewId={previewId}
+        preview={link.preview}
+        triggerText={text}
+        contextLabel={contextLabel}
+        caption={link.caption || text}
+      >
+        {parseItalics(text, `original-${paragraphIndex}-${link.start}-link`, false)}
+      </ClickableNotation>
+    );
+
+    cursor = link.end;
+  });
+
+  if (cursor < paragraph.length) {
+    nodes.push(
+      <span key={`text-${cursor}`}>
+        {parseItalics(paragraph.slice(cursor), `original-${paragraphIndex}-${cursor}`, false)}
+      </span>
+    );
+  }
+
+  return <p>{nodes}</p>;
+}
+
 export function AnnotatedText({
   annotation,
   originalText,
+  originalParagraphs,
   textStyle = "modern",
   contextLabel,
 }: AnnotatedTextProps) {
+  if (textStyle === "original") {
+    const paragraphs = getSourceParagraphs(originalText, originalParagraphs);
+
+    if (paragraphs.length > 0) {
+      const sourceLinks = buildSourceLinks(annotation);
+
+      return (
+        <div className="text-left leading-relaxed text-gray-600 dark:text-gray-300 space-y-4">
+          {paragraphs.map((paragraph, index) => (
+            <OriginalParagraph
+              key={index}
+              paragraph={paragraph}
+              paragraphIndex={index}
+              links={sourceLinks.get(index) ?? []}
+              contextLabel={contextLabel}
+            />
+          ))}
+        </div>
+      );
+    }
+  }
+
   if (annotation?.segments && annotation.segments.length > 0) {
     const paragraphs = buildAnnotationParagraphs(annotation);
 
@@ -265,10 +443,9 @@ export function AnnotatedText({
   }
 
   // Fallback to plain text if no annotations
-  return (
-    <div
-      className="prose prose-sm max-w-none text-gray-600 dark:text-gray-300"
-      dangerouslySetInnerHTML={{ __html: normalizeBookText(originalText || "") }}
-    />
-  );
+  return originalText ? (
+    <div className="text-left leading-relaxed text-gray-600 dark:text-gray-300">
+      <p>{parseItalics(normalizeBookText(originalText), "fallback-original", false)}</p>
+    </div>
+  ) : null;
 }

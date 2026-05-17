@@ -19,6 +19,7 @@ Legacy architecture and annotation docs have been moved to `docs/archive/`.
 
 - The learner-facing product should have one default annotation track, not a `Codex` vs `Claude` comparison.
 - `Original` text can remain as a comparison view.
+- `Original` must render from the parsed book source in `game-NN.json`, with `sourceRefs` reusing generated preview annotations for clickable spans.
 - Avoid inline board expansion that pushes the explanation text around.
 - Prefer the preview area for sentence-linked boards.
 - The preview area should eventually support multiple cards at once for dense passages and alternative-move lists.
@@ -27,12 +28,14 @@ Legacy architecture and annotation docs have been moved to `docs/archive/`.
 
 ## Current Transitional State
 
-The current app now loads the clean Game 1 and Game 2 paths:
+The current app now loads the clean Game 1, Game 2, and Game 3 paths:
 
 - `app/src/data/games/game-01.json`
 - `app/src/data/games/game-01.annotation.json`
 - `app/src/data/games/game-02.json`
 - `app/src/data/games/game-02.annotation.json`
+- `app/src/data/games/game-03.json`
+- `app/src/data/games/game-03.annotation.json`
 - a learner-facing text-style toggle for `Modern / Original`
 
 The old Codex-vs-Claude annotation split is deprecated. Do not recreate `*.codex.json`
@@ -51,6 +54,8 @@ LogicalChess/
     |-- scripts/
     |   |-- parse-game1.ts
     |   |-- parse-game2.ts
+    |   |-- parse-game3.ts
+    |   |-- sync-source-refs.ts
     |   |-- validate-annotation.ts
     |   `-- report-annotation.ts
     `-- src/
@@ -103,10 +108,16 @@ npm run dev
 npm run lint
 npx tsx scripts/parse-game1.ts
 npx tsx scripts/parse-game2.ts
+npx tsx scripts/parse-game3.ts
+npx tsx scripts/sync-source-refs.ts 1
+npx tsx scripts/sync-source-refs.ts 2
+npx tsx scripts/sync-source-refs.ts 3
 npx tsx scripts/validate-annotation.ts 1
 npx tsx scripts/validate-annotation.ts 2
+npx tsx scripts/validate-annotation.ts 3
 npx tsx scripts/report-annotation.ts 1
 npx tsx scripts/report-annotation.ts 2
+npx tsx scripts/report-annotation.ts 3
 ```
 
 ## Documentation Hygiene

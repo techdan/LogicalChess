@@ -8,7 +8,7 @@
           {
             "type": "preview",
             "original": "1.e4",
-            "text": "1.e4 is one of the best first moves: White takes central space and frees the queen and f1 bishop.",
+            "text": "This is one of the best first moves: White takes central space and frees the queen and f1 bishop.",
             "notationGloss": "Pawn to e4",
             "preview": {
               "mode": "single",
@@ -88,7 +88,7 @@
           {
             "type": "preview",
             "original": "1...e5",
-            "text": "1...e5 is probably the best reply: Black also claims central space.",
+            "text": "This is probably the best reply: Black also claims central space.",
             "notationGloss": "Pawn to e5",
             "preview": {
               "mode": "single",
@@ -175,7 +175,7 @@
           {
             "type": "preview",
             "original": "2.Nf3",
-            "text": "2.Nf3 develops the g1 knight with a threat against the e5 pawn.",
+            "text": "This develops the g1 knight with a threat against the e5 pawn.",
             "notationGloss": "Knight to f3",
             "preview": {
               "mode": "single",
@@ -363,7 +363,7 @@
           {
             "type": "preview",
             "original": "2...Nc6",
-            "text": "2...Nc6 is the logical move: the b8 knight develops and protects e5 in one move.",
+            "text": "This is the logical move: the b8 knight develops and protects e5 in one move.",
             "notationGloss": "Knight to c6",
             "preview": {
               "mode": "single",
@@ -446,7 +446,7 @@
           {
             "type": "preview",
             "original": "3.Bc4",
-            "text": "3.Bc4 develops the bishop to an active diagonal.",
+            "text": "This develops the bishop to an active diagonal.",
             "notationGloss": "Bishop to c4",
             "preview": {
               "mode": "single",
@@ -560,7 +560,7 @@
           {
             "type": "preview",
             "original": "3...Bc5",
-            "text": "3...Bc5 develops Black's bishop to a matching active diagonal.",
+            "text": "This develops Black's bishop to a matching active diagonal.",
             "notationGloss": "Bishop to c5",
             "preview": {
               "mode": "single",
@@ -668,7 +668,7 @@
           {
             "type": "preview",
             "original": "4.c3",
-            "text": "4.c3 supports the coming d4 pawn advance.",
+            "text": "This supports the coming d4 pawn advance.",
             "notationGloss": "Pawn to c3",
             "preview": {
               "mode": "single",
@@ -784,7 +784,7 @@
           {
             "type": "preview",
             "original": "4...Bb6",
-            "text": "4...Bb6 moves the bishop away before White can attack it with d4.",
+            "text": "This moves the bishop away before White can attack it with d4.",
             "notationGloss": "Bishop to b6",
             "preview": {
               "mode": "single",
@@ -873,7 +873,7 @@
           {
             "type": "preview",
             "original": "5.d4",
-            "text": "5.d4 goes ahead with the central break.",
+            "text": "This goes ahead with the central break.",
             "notationGloss": "Pawn to d4",
             "preview": {
               "mode": "single",
@@ -948,7 +948,7 @@
           {
             "type": "preview",
             "original": "5...Qe7",
-            "text": "5...Qe7 defends e5 while bringing the queen off the back rank.",
+            "text": "This defends e5 while bringing the queen off the back rank.",
             "notationGloss": "Queen to e7",
             "preview": {
               "mode": "single",
@@ -1042,7 +1042,7 @@
           {
             "type": "preview",
             "original": "6.O-O",
-            "text": "6.O-O castles: White tucks the king away and brings the rook toward the center.",
+            "text": "This castles: White tucks the king away and brings the rook toward the center.",
             "notationGloss": "Castle kingside",
             "preview": {
               "mode": "single",
@@ -1167,7 +1167,7 @@
           {
             "type": "preview",
             "original": "6...Nf6",
-            "text": "6...Nf6 develops with a threat against e4.",
+            "text": "This develops with a threat against e4.",
             "notationGloss": "Knight to f6",
             "preview": {
               "mode": "single",
@@ -1244,7 +1244,7 @@
           {
             "type": "preview",
             "original": "7.d5",
-            "text": "7.d5 attacks the c6 knight, but it creates deeper problems.",
+            "text": "This attacks the c6 knight, but it creates deeper problems.",
             "notationGloss": "Pawn to d5",
             "preview": {
               "mode": "single",
@@ -1375,7 +1375,7 @@
           {
             "type": "preview",
             "original": "7...Nb8",
-            "text": "7...Nb8 retreats safely instead of sending the knight to the edge.",
+            "text": "This retreats safely instead of sending the knight to the edge.",
             "notationGloss": "Knight to b8",
             "preview": {
               "mode": "single",
@@ -1488,7 +1488,7 @@
           {
             "type": "preview",
             "original": "8.Bd3",
-            "text": "8.Bd3 defends e4, but it moves the same bishop again.",
+            "text": "This defends e4, but it moves the same bishop again.",
             "notationGloss": "Bishop to d3",
             "preview": {
               "mode": "single",
@@ -1608,7 +1608,7 @@
           {
             "type": "preview",
             "original": "8...d6",
-            "text": "8...d6 strengthens the center and frees the c8 bishop.",
+            "text": "This strengthens the center and frees the c8 bishop.",
             "notationGloss": "Pawn to d6",
             "preview": {
               "mode": "single",
@@ -1692,7 +1692,7 @@
           {
             "type": "preview",
             "original": "9.h3",
-            "text": "9.h3 tries to stop ...Bg4, but it weakens White's king shelter.",
+            "text": "This tries to stop ...Bg4, but it weakens White's king shelter.",
             "notationGloss": "Pawn to h3",
             "preview": {
               "mode": "single",
@@ -1799,8 +1799,13 @@
             "sourceRefs": [
               {
                 "paragraphIndex": 1,
-                "start": 0,
-                "end": 219
+                "start": 60,
+                "end": 134
+              },
+              {
+                "paragraphIndex": 1,
+                "start": 164,
+                "end": 218
               }
             ]
           },
@@ -1823,7 +1828,7 @@
           {
             "type": "preview",
             "original": "9...h6",
-            "text": "9...h6 looks similar to White's pawn move, but Black uses it to attack.",
+            "text": "This looks similar to White's pawn move, but Black uses it to attack.",
             "notationGloss": "Pawn to h6",
             "preview": {
               "mode": "single",
@@ -1914,7 +1919,7 @@
           {
             "type": "preview",
             "original": "10.Qe2",
-            "text": "10.Qe2 develops the queen, but White may already be too slow.",
+            "text": "This develops the queen, but White may already be too slow.",
             "notationGloss": "Queen to e2",
             "preview": {
               "mode": "single",
@@ -1953,7 +1958,7 @@
           {
             "type": "preview",
             "original": "10...g5",
-            "text": "10...g5 starts the pawn storm.",
+            "text": "This starts the pawn storm.",
             "notationGloss": "Pawn to g5",
             "preview": {
               "mode": "single",
@@ -2037,7 +2042,7 @@
           {
             "type": "preview",
             "original": "11.Nh2",
-            "text": "11.Nh2 tries to stop ...g4.",
+            "text": "This tries to stop ...g4.",
             "notationGloss": "Knight to h2",
             "preview": {
               "mode": "single",
@@ -2129,7 +2134,7 @@
           {
             "type": "preview",
             "original": "11...g4",
-            "text": "11...g4 sacrifices the pawn if necessary to tear open White's king cover.",
+            "text": "This sacrifices the pawn if necessary to tear open White's king cover.",
             "notationGloss": "Pawn to g4",
             "preview": {
               "mode": "single",
@@ -2207,7 +2212,7 @@
           {
             "type": "preview",
             "original": "12.hxg4",
-            "text": "12.hxg4 is practically forced.",
+            "text": "This is practically forced.",
             "notationGloss": "Pawn takes on g4",
             "preview": {
               "mode": "single",
@@ -2322,7 +2327,7 @@
           {
             "type": "preview",
             "original": "12...Rg8",
-            "text": "12...Rg8 brings the rook onto the newly opened g-file.",
+            "text": "This brings the rook onto the newly opened g-file.",
             "notationGloss": "Rook to g8",
             "preview": {
               "mode": "single",
@@ -2455,7 +2460,7 @@
           {
             "type": "preview",
             "original": "13.Bxh6",
-            "text": "13.Bxh6 grabs a loose pawn, but it is risky because White is behind in development.",
+            "text": "This grabs a loose pawn, but it is risky because White is behind in development.",
             "notationGloss": "Bishop takes on h6",
             "preview": {
               "mode": "single",
@@ -2535,7 +2540,7 @@
           {
             "type": "preview",
             "original": "13...Nxg4",
-            "text": "13...Nxg4 wins time by attacking the bishop, among other threats.",
+            "text": "This wins time by attacking the bishop, among other threats.",
             "notationGloss": "Knight takes on g4",
             "preview": {
               "mode": "single",
@@ -2746,7 +2751,7 @@
           {
             "type": "preview",
             "original": "14.Be3",
-            "text": "14.Be3 retreats the bishop and tries to block one attacker.",
+            "text": "This retreats the bishop and tries to block one attacker.",
             "notationGloss": "Bishop to e3",
             "preview": {
               "mode": "single",
@@ -2785,7 +2790,7 @@
           {
             "type": "preview",
             "original": "14...Nxh2",
-            "text": "14...Nxh2 removes the knight and creates a new threat.",
+            "text": "This removes the knight and creates a new threat.",
             "notationGloss": "Knight takes on h2",
             "preview": {
               "mode": "single",
@@ -2862,7 +2867,7 @@
           {
             "type": "preview",
             "original": "15.Kxh2",
-            "text": "15.Kxh2 captures the knight.",
+            "text": "This captures the knight.",
             "notationGloss": "King takes on h2",
             "preview": {
               "mode": "single",
@@ -3227,7 +3232,7 @@
           {
             "type": "preview",
             "original": "15...Qh4+",
-            "text": "15...Qh4+ brings the queen into the attack with check.",
+            "text": "This brings the queen into the attack with check.",
             "notationGloss": "Queen to h4, check",
             "preview": {
               "mode": "single",
@@ -3311,7 +3316,7 @@
           {
             "type": "preview",
             "original": "16.Kg1",
-            "text": "16.Kg1 is White's only move.",
+            "text": "This is White's only move.",
             "notationGloss": "King to g1",
             "preview": {
               "mode": "single",
@@ -3350,7 +3355,7 @@
           {
             "type": "preview",
             "original": "16...Qh3",
-            "text": "16...Qh3 sets up an immediate mate threat.",
+            "text": "This sets up an immediate mate threat.",
             "notationGloss": "Queen to h3",
             "preview": {
               "mode": "single",

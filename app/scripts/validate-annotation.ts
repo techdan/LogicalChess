@@ -46,6 +46,12 @@ const SQUARE_REGEX = /\b[a-h][1-8]\b/g;
 // (those are handled by SQUARE_REGEX so we don't double-report).
 const SAN_REGEX =
   /\b(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?)\b/g;
+const PAWN_PUSH_REF_REGEX = /(?:\b\d+\s*(?:\.{1,3}|\u2026)?\s*|\.\.\.)[a-h][1-8][+#]?/g;
+const LONG_PREVIEW_SPAN_CHARS = 120;
+const PARAGRAPH_COVERAGE_RATIO = 0.7;
+const PARAGRAPH_COVERAGE_MIN_CHARS = 120;
+const PLAYED_MOVE_SCOPE_REGEX =
+  /\b(?:attack(?:s|ing)?|control(?:s|ling)?|command(?:s|ing)?|pressure|pin(?:s|ning)?|diagonal|weak|support(?:s|ing)?|defend(?:s|ing)?|block(?:s|ing)?|open(?:s|ing)?|free(?:s|ing)?|guard(?:s|ing)?|target(?:s|ing)?|point(?:s|ing)?\s+at|advance)\b/i;
 
 type IssueLevel = "error" | "warn";
 
@@ -112,6 +118,224 @@ function arrowsEqual(
   const bb = b ?? [];
   if (aa.length !== bb.length) return false;
   return aa.every((arrow, i) => arrow.from === bb[i].from && arrow.to === bb[i].to);
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function formatMoveNotation(moveNumber: string, side: "w" | "b", san: string): string {
+  return side === "w" ? `${moveNumber}.${san}` : `${moveNumber}...${san}`;
+}
+
+function startsWithPlayedMoveLabel(text: string, half: string, playedMove: HalfMove | null): boolean {
+  if (!playedMove) {
+    return false;
+  }
+
+  const match = half.match(/^(\d+)([wb])$/);
+  if (!match) {
+    return false;
+  }
+
+  const notation = formatMoveNotation(match[1], match[2] as "w" | "b", playedMove.san);
+  const spacedNotation = match[2] === "w"
+    ? `${match[1]} ${playedMove.san}`
+    : `${match[1]} ... ${playedMove.san}`;
+  const pattern = new RegExp(
+    `^\\s*(?:${escapeRegExp(notation)}|${escapeRegExp(spacedNotation)})(?:\\s|[.:;!?]|$)`
+  );
+
+  return pattern.test(text);
+}
+
+function collectReferenceRanges(text: string): Array<{ start: number; end: number }> {
+  const ranges: Array<{ start: number; end: number }> = [];
+
+  for (const regex of [SAN_REGEX, PAWN_PUSH_REF_REGEX, SQUARE_REGEX]) {
+    regex.lastIndex = 0;
+    for (const match of text.matchAll(regex)) {
+      const start = match.index ?? 0;
+      ranges.push({ start, end: start + match[0].length });
+    }
+  }
+
+  return mergeRanges(ranges);
+}
+
+function mergeRanges(ranges: Array<{ start: number; end: number }>): Array<{ start: number; end: number }> {
+  const sorted = ranges
+    .filter((range) => Number.isInteger(range.start) && Number.isInteger(range.end) && range.end > range.start)
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+  const merged: Array<{ start: number; end: number }> = [];
+
+  for (const range of sorted) {
+    const last = merged[merged.length - 1];
+    if (last && range.start <= last.end) {
+      last.end = Math.max(last.end, range.end);
+    } else {
+      merged.push({ ...range });
+    }
+  }
+
+  return merged;
+}
+
+function countChessReferences(text: string): number {
+  return collectReferenceRanges(text).length;
+}
+
+function sentenceCount(text: string): number {
+  return normalizeBookText(text)
+    .split(/[.!?]+(?:\s+|$)/)
+    .filter((sentence) => sentence.trim().length > 0).length;
+}
+
+function isPlayedMovePreview(segment: AnnotationSegment): boolean {
+  return segment.type === "preview" && segment.preview.items.some((item) => item.category === "played-move");
+}
+
+function validateClickTargetGranularity(
+  segment: AnnotationSegment,
+  half: string,
+  index: number,
+  sourceParagraphs: string[]
+): Issue[] {
+  if (segment.type !== "preview" || isPlayedMovePreview(segment)) {
+    return [];
+  }
+
+  const issues: Issue[] = [];
+  const clickableText = normalizeBookText(segment.original || segment.text).trim();
+  const referenceCount = countChessReferences(clickableText);
+
+  if (referenceCount === 0) {
+    return issues;
+  }
+
+  if (clickableText.length > LONG_PREVIEW_SPAN_CHARS && referenceCount <= 2) {
+    issues.push({
+      level: "warn",
+      half,
+      segment: index,
+      message: `preview span is ${clickableText.length} chars for ${referenceCount} chess reference(s); annotate the token, tight clause, or compact line instead`,
+    });
+  }
+
+  if (sentenceCount(clickableText) > 1 && referenceCount <= 2) {
+    issues.push({
+      level: "warn",
+      half,
+      segment: index,
+      message: `preview span covers multiple sentences for ${referenceCount} chess reference(s); annotate the smallest useful phrase instead`,
+    });
+  }
+
+  const rangesByParagraph = new Map<number, Array<{ start: number; end: number }>>();
+  for (const ref of segment.sourceRefs ?? []) {
+    if (!Number.isInteger(ref.paragraphIndex) || ref.paragraphIndex < 0 || ref.paragraphIndex >= sourceParagraphs.length) {
+      continue;
+    }
+    const paragraph = sourceParagraphs[ref.paragraphIndex];
+    if (!Number.isInteger(ref.start) || !Number.isInteger(ref.end) || ref.start < 0 || ref.end <= ref.start || ref.end > paragraph.length) {
+      continue;
+    }
+    const ranges = rangesByParagraph.get(ref.paragraphIndex) ?? [];
+    ranges.push({ start: ref.start, end: ref.end });
+    rangesByParagraph.set(ref.paragraphIndex, ranges);
+  }
+
+  for (const [paragraphIndex, ranges] of rangesByParagraph) {
+    const paragraph = sourceParagraphs[paragraphIndex];
+    const coveredChars = mergeRanges(ranges).reduce((sum, range) => sum + range.end - range.start, 0);
+    const coverage = coveredChars / paragraph.length;
+
+    if (
+      paragraph.length >= PARAGRAPH_COVERAGE_MIN_CHARS &&
+      coverage >= PARAGRAPH_COVERAGE_RATIO &&
+      referenceCount <= 2
+    ) {
+      issues.push({
+        level: "warn",
+        half,
+        segment: index,
+        message: `sourceRef covers ${Math.round(coverage * 100)}% of paragraph for ${referenceCount} chess reference(s); Original click target is probably too broad`,
+      });
+    }
+  }
+
+  return issues;
+}
+
+function validatePlayedMoveScope(
+  segment: AnnotationSegment,
+  half: string,
+  playedMove: HalfMove | null,
+  sourceParagraphs: string[]
+): Issue[] {
+  if (segment.type !== "preview" || !playedMove) {
+    return [];
+  }
+
+  const issues: Issue[] = [];
+  const text = normalizeBookText(segment.text).trim();
+  if (!text) {
+    return issues;
+  }
+
+  if (sentenceCount(text) > 1) {
+    issues.push({
+      level: "warn",
+      half,
+      segment: 0,
+      message:
+        "played-move text has multiple sentences; keep segment 1 to the move replay and split reasons into later previews",
+    });
+  }
+
+  const allowedSquares = new Set([playedMove.from, playedMove.to].filter(Boolean));
+  const extraSquares = [...new Set(text.match(SQUARE_REGEX) ?? [])].filter((sq) => !allowedSquares.has(sq));
+  if (extraSquares.length > 0) {
+    issues.push({
+      level: "warn",
+      half,
+      segment: 0,
+      message:
+        `played-move text names square(s) outside the move ${extraSquares.join(", ")}; use a separate concept preview for that board claim`,
+    });
+  }
+
+  if (PLAYED_MOVE_SCOPE_REGEX.test(text) && (extraSquares.length > 0 || sentenceCount(text) > 1)) {
+    issues.push({
+      level: "warn",
+      half,
+      segment: 0,
+      message:
+        "played-move text appears to include support/attack/pressure/line reasoning; segment 1 should only replay the move",
+    });
+  }
+
+  for (const ref of segment.sourceRefs ?? []) {
+    if (!Number.isInteger(ref.paragraphIndex) || ref.paragraphIndex < 0 || ref.paragraphIndex >= sourceParagraphs.length) {
+      continue;
+    }
+    const paragraph = sourceParagraphs[ref.paragraphIndex];
+    if (!Number.isInteger(ref.start) || !Number.isInteger(ref.end) || ref.start < 0 || ref.end <= ref.start || ref.end > paragraph.length) {
+      continue;
+    }
+    const snippet = paragraph.slice(ref.start, ref.end).trim();
+    if (snippet.length > LONG_PREVIEW_SPAN_CHARS && PLAYED_MOVE_SCOPE_REGEX.test(snippet)) {
+      issues.push({
+        level: "warn",
+        half,
+        segment: 0,
+        message:
+          "played-move sourceRef covers a broad explanatory claim; link only the move label or neutral replay phrase",
+      });
+    }
+  }
+
+  return issues;
 }
 
 function validatePreviewItem(
@@ -411,6 +635,7 @@ function validateHalfMoveAnnotation(
 ): Issue[] {
   const issues: Issue[] = [];
   const segments = ann.segments;
+  const normalizedSourceParagraphs = sourceParagraphs.map(normalizeBookText);
 
   if (!Array.isArray(segments) || segments.length === 0) {
     issues.push({ level: "error", half, message: "annotation has no segments" });
@@ -482,6 +707,18 @@ function validateHalfMoveAnnotation(
           });
         }
       }
+
+      if (startsWithPlayedMoveLabel(first.text, half, playedMove)) {
+        issues.push({
+          level: "error",
+          half,
+          segment: 0,
+          message:
+            "played-move segment text must not repeat the move label; the panel header already shows the move",
+        });
+      }
+
+      issues.push(...validatePlayedMoveScope(first, half, playedMove, normalizedSourceParagraphs));
     }
   }
 
@@ -518,6 +755,7 @@ function validateHalfMoveAnnotation(
         continue;
       }
       issues.push(...validateStackRule(seg, half, i));
+      issues.push(...validateClickTargetGranularity(seg, half, i, normalizedSourceParagraphs));
       for (let j = 0; j < seg.preview.items.length; j++) {
         issues.push(...validatePreviewItem(seg.preview.items[j], half, i, j));
       }
@@ -525,7 +763,7 @@ function validateHalfMoveAnnotation(
   }
 
   issues.push(...coverageChecks(segments, half));
-  issues.push(...validateSourceRefs(segments, half, sourceParagraphs.map(normalizeBookText)));
+  issues.push(...validateSourceRefs(segments, half, normalizedSourceParagraphs));
 
   return issues;
 }

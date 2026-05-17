@@ -149,7 +149,7 @@ function getSegmentText(segment: AnnotationSegment, textStyle: TextStyle) {
   if (textStyle === "original") {
     return normalizeBookText(segment.original || segment.text || "");
   }
-  return normalizeBookText(segment.text || segment.original || "");
+  return normalizeBookText(segment.text);
 }
 
 interface SourceLink {
@@ -252,8 +252,9 @@ function buildSourceLinks(annotation: HalfMoveAnnotation): Map<number, SourceLin
 export function buildAnnotationParagraphs(annotation: HalfMoveAnnotation): AnnotationParagraph[] {
   const paragraphs: AnnotationSegment[][] = [];
   let currentParagraph: AnnotationSegment[] = [];
+  const visibleSegments = annotation.segments.filter((segment) => normalizeBookText(segment.text).trim().length > 0);
 
-  annotation.segments.forEach((segment) => {
+  visibleSegments.forEach((segment) => {
     if (segment.newParagraph && currentParagraph.length > 0) {
       paragraphs.push(currentParagraph);
       currentParagraph = [segment];

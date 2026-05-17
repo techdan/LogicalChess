@@ -97,14 +97,16 @@ interface PreviewItem {
 Every half-move's `segments` array begins with **the played move as preview #1**.
 
 - `original`: the SAN as the book renders it (e.g., `2 Nf3`).
-- `text`: the modernized intro sentence the book uses for this move, or a short stock phrase if the book opens with no sentence (rare).
+- `text`: the modernized intro sentence the book uses for this move, with the move label removed. If there is no distinct explanatory sentence, use `""`; do not use a stock `1.d4.`-style placeholder.
 - `notationGloss`: derived from `getHalfMoveGloss(move)` in `app/src/lib/chessNotation.ts` — never reinvent it.
 - `preview`: `mode: "single"`, one item with `category: "played-move"`, `fen` = position after the move, `arrows` = `[{ from, to }]`, `highlights` = `[from, to]` plus check/checkmate-relevant squares.
 - `sourceRefs`: the exact explanatory source span that should be clickable in `Original`. If the book's move heading is not in `explanation.source.paragraphs`, point at the first explanatory sentence for that move.
 
 Why: gives every half-move a uniform "step through the game" reading mode regardless of how rich the rest of the annotation is. The reader can always click move #1 and see the board, even if the rest of the paragraph is purely verbal.
 
-For castling, capture, promotion, and check the gloss handles the wording; do not duplicate it in `text`.
+For castling, capture, promotion, and check the gloss handles the wording; do not duplicate it in `text`. The explanation panel header already shows the played move, so `text` must never begin by repeating the played SAN (`1.e4`, `1...e5`, etc.).
+
+The played-move preview is only a replay anchor. Do not attach the move's main teaching reason to it when that reason needs a different visual. Evaluation lead-ins such as "best move", "strongest developing move", or "logical move" usually stay as `text`; the concrete reason gets its own preview. If `4.c3` is explained as supporting `d4`, segment #1 shows `c2->c3`, and a later `plan` or `variation-step` preview shows the `d4` advance. If `3...Bc5` is explained by the bishop's diagonal toward `f2`, segment #1 shows `f8->c5`, and a later `piece-action`/`geometric-line` preview shows `c5->f2`.
 
 ---
 
@@ -334,7 +336,11 @@ Ask first: is this passage a sequence (different positions step by step) or a co
 
 ### Sentence-level rules
 
-- **Don't shatter sentences.** A sentence that mixes prose and a move reference becomes one preview segment with the move inline, unless splitting is required because two boards are needed.
+- **Use the smallest useful clickable span.** A single move or square reference becomes the clickable preview span by itself: `1 e4`, `1...Nf6`, `the e4-square`, `c3 and f3`.
+- **Keep compact dependent lines together.** If several moves form one line or one choice list, the clickable span is the compact line, not the whole paragraph: `10...Qc7 followed by 11...Bb7 and 12...Rd8`.
+- **Don't shatter prose-only context.** Lead-in and closing prose stays as `text` unless it is necessary to understand the exact board idea. For example, `It is equal in value to ` is text, `1 e4` is preview, and the explanatory comparison after it returns to text.
+- **Full sentences are allowed only when the whole sentence is the board idea.** A full sentence with one embedded SAN token is usually too broad. Use the token or a tight clause instead.
+- **Separate evaluation from evidence.** "This is best/strongest/logical" is not a board idea by itself. If the evidence is a target, line, support point, or future advance, make that evidence the clickable preview instead.
 - **Lead-ins stay non-clickable.** `"As we saw earlier, "` is `type: "text"`, even when followed by `"5 d4"`.
 - **Forward-referencing clauses** ("Here is what might go through his mind:") stay with the upcoming items, not the preceding paragraph.
 - **Closing clauses** ("and the pin wins the queen") stay with the final ply they refer to.
@@ -378,12 +384,15 @@ Every generated annotation file must pass `app/scripts/validate-annotation.ts`. 
 3. **Square validity:** every `highlights` entry and every `arrows.{from,to}` is in `a1..h8`.
 4. **Arrow non-phantom:** for every arrow, at least one endpoint is occupied in the item FEN. This allows after-move arrows whose origin square is empty while still catching arrows drawn entirely through empty future squares.
 5. **Played-move correctness:** for every half-move (except `Resigns`), preview #1 has `category: "played-move"`, FEN equals `move.fenAfter`, and arrow equals `{ from: move.from, to: move.to }`.
-6. **Gloss correctness:** every `notationGloss` on a played-move or SAN-reference segment equals `getHalfMoveGloss(...)` for that move.
-7. **SAN coverage:** every SAN token in the half-move's combined `original` text appears in some segment's `original`, and if it's a position-introducing token, in a preview segment of an SAN-bearing category.
-8. **Square coverage:** every `[a-h][1-8]` in the combined `original` text appears in some segment's `original`.
-9. **Stack-rule sanity:** for every `mode: "stack"`, the items match the trigger (≥ 3 alternatives / ≥ 3 plies / ≥ 2 threats / pairwise comparison). Reject single-item stacks.
-10. **Counterfactual sanity:** every `counterfactual` FEN must round-trip through `new Chess(fen).fen()` and any move referenced in the segment's `text` must be legal in that FEN.
-11. **Source refs:** every preview segment has `sourceRefs`, and every range is valid for the corresponding normalized source paragraph.
+6. **No played-move text duplication:** preview #1 `text` may be explanatory or empty, but it must not begin by repeating the played move label.
+7. **Played-move scope:** preview #1 should not carry extra board claims. The validator warns when its `text` has multiple sentences, names squares other than the move's from/to squares, or uses support/attack/pressure/diagonal language that belongs in a later concept preview.
+8. **Gloss correctness:** every `notationGloss` on a played-move or SAN-reference segment equals `getHalfMoveGloss(...)` for that move.
+9. **SAN coverage:** every SAN token in the half-move's combined `original` text appears in some segment's `original`, and if it's a position-introducing token, in a preview segment of an SAN-bearing category.
+10. **Square coverage:** every `[a-h][1-8]` in the combined `original` text appears in some segment's `original`.
+11. **Stack-rule sanity:** for every `mode: "stack"`, the items match the trigger (≥ 3 alternatives / ≥ 3 plies / ≥ 2 threats / pairwise comparison). Reject single-item stacks.
+12. **Counterfactual sanity:** every `counterfactual` FEN must round-trip through `new Chess(fen).fen()` and any move referenced in the segment's `text` must be legal in that FEN.
+13. **Source refs:** every preview segment has `sourceRefs`, and every range is valid for the corresponding normalized source paragraph.
+14. **Click-target granularity:** non-`played-move` preview spans should be the smallest useful SAN/square span or compact line. The validator warns when a single preview wraps multiple sentences, most of a paragraph, or a long text span with only one or two chess references.
 
 The validator outputs a JSON report. Build fails on any error; warnings (e.g., "high segment count for one paragraph") print but don't block.
 
@@ -441,6 +450,11 @@ RULES
 - Segment #1 of the output is ALWAYS a preview segment whose preview
   has mode "single" and a single PreviewItem with category "played-move".
   Use the provided fenAfter and { from, to } for that item.
+  Its "text" must not repeat the move label. Use an explanatory sentence
+  with the move label removed, or "" if the source has no distinct sentence.
+  Do not put the move's deeper reason in this segment when that reason
+  needs another board visual. Split support, attack, pressure, diagonal,
+  target-square, or future-advance claims into later preview segments.
 - For each later segment, decide its type:
     "text"     — prose with no clickable concept.
     "preview"  — prose that introduces a board claim.
@@ -557,7 +571,7 @@ These are the patterns to imitate. Field omissions are for brevity; the real JSO
 ```json
 [
   { "type": "preview", "original": "1 e4",
-    "text": "White plays 1.e4, planting a pawn in the center and opening paths for the queen and bishop.",
+    "text": "White plants a pawn in the center and opens paths for the queen and bishop.",
     "notationGloss": "Pawn to e4",
     "preview": { "mode": "single", "items": [
       { "category": "played-move", "title": "1.e4 (Pawn to e4)",

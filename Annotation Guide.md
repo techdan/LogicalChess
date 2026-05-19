@@ -385,7 +385,7 @@ Every generated annotation file must pass `app/scripts/validate-annotation.ts`. 
 4. **Arrow non-phantom:** for every arrow, at least one endpoint is occupied in the item FEN. This allows after-move arrows whose origin square is empty while still catching arrows drawn entirely through empty future squares.
 5. **Played-move correctness:** for every half-move (except `Resigns`), preview #1 has `category: "played-move"`, FEN equals `move.fenAfter`, and arrow equals `{ from: move.from, to: move.to }`.
 6. **No played-move text duplication:** preview #1 `text` may be explanatory or empty, but it must not begin by repeating the played move label.
-7. **Played-move scope:** preview #1 should not carry extra board claims. The validator warns when its `text` has multiple sentences, names squares other than the move's from/to squares, or uses support/attack/pressure/diagonal language that belongs in a later concept preview.
+7. **Played-move scope:** preview #1 must not carry extra board claims. The validator warns when its `text` has multiple sentences, names squares other than the move's from/to squares, or uses support/attack/pressure/diagonal language that belongs in a later concept preview. It errors on high-confidence mismatches such as "frees the queen and f1 bishop," "supports the d4 advance," or "points at f2" when those claims are attached to the played-move replay.
 8. **Gloss correctness:** every `notationGloss` on a played-move or SAN-reference segment equals `getHalfMoveGloss(...)` for that move.
 9. **SAN coverage:** every SAN token in the half-move's combined `original` text appears in some segment's `original`, and if it's a position-introducing token, in a preview segment of an SAN-bearing category.
 10. **Square coverage:** every `[a-h][1-8]` in the combined `original` text appears in some segment's `original`.
@@ -393,6 +393,9 @@ Every generated annotation file must pass `app/scripts/validate-annotation.ts`. 
 12. **Counterfactual sanity:** every `counterfactual` FEN must round-trip through `new Chess(fen).fen()` and any move referenced in the segment's `text` must be legal in that FEN.
 13. **Source refs:** every preview segment has `sourceRefs`, and every range is valid for the corresponding normalized source paragraph.
 14. **Click-target granularity:** non-`played-move` preview spans should be the smallest useful SAN/square span or compact line. The validator warns when a single preview wraps multiple sentences, most of a paragraph, or a long text span with only one or two chess references.
+15. **Source claim coverage:** high-confidence source phrases such as `with attack`, `frees two pieces`, `supports an advance`, `attacks the e5 pawn`, `seizes an important diagonal`, `pins the queen`, `pinned pawns`, and `the pin wins` should be covered by a non-`played-move` preview `sourceRef`. The validator warns when such a phrase has no non-played preview coverage. Bare-noun pin references with no follow-on object (`fear of a pin`, `submit to the pin`, `ward off a pin`) are treated as rhetorical and do not trigger the warning. The intended fix for a real warning is almost always one of:
+    - **Extend an existing preview's `sourceRef`** to span the claim phrase, not just the SAN/square token. If a `piece-action` preview already shows "Bc4 attacks f7", its `sourceRef` must also cover the words "seizes a valuable diagonal" so the preview lights up on the actual claim, not only on the bare `f7`.
+    - **Promote a trailing text segment to a preview.** Sentences like "and the pin wins the queen", "the knight attacks queen and rook", or "Black exploits the pinned pawns" are board claims, not narration. Each becomes a `tactical-motif` preview anchored to that sentence.
 
 The validator outputs a JSON report. Build fails on any error; warnings (e.g., "high segment count for one paragraph") print but don't block.
 
@@ -455,6 +458,20 @@ RULES
   Do not put the move's deeper reason in this segment when that reason
   needs another board visual. Split support, attack, pressure, diagonal,
   target-square, or future-advance claims into later preview segments.
+  Concretely, segment 1's "text" must:
+    - be **one sentence** (no semicolons or periods inside),
+    - mention only the move's from/to squares (never other squares),
+    - avoid the words "attack(s)", "defend(s)", "support(s)", "controls",
+      "pins", "diagonal" — those go in later piece-action / plan /
+      tactical-motif / geometric-line previews.
+  The validator (§11 step 7) catches violations; the prompt should not produce
+  them in the first place.
+- Every PreviewItem.id MUST follow `game-<NN>-<move><color>-<category>-<index>`
+  (e.g. `game-02-13b-variation-step-3`). Do NOT use stack item descriptions or
+  any prose as the id. Every PreviewItem.description MUST be a full sentence
+  describing what the board shows. Never emit single-character placeholders
+  ("g", "a", "m", "e", "-", "0") for description fields — those are repair
+  artifacts the validator now rejects.
 - For each later segment, decide its type:
     "text"     — prose with no clickable concept.
     "preview"  — prose that introduces a board claim.
@@ -474,6 +491,22 @@ RULES
 - Every SAN token in the original prose must end up inside a preview
   segment's "original" field. Every [a-h][1-8] square reference must
   also end up inside a preview segment.
+- Before returning, audit the original source for high-confidence board
+  claims: "with attack", "frees/liberates pieces", "supports an advance",
+  "attacks/defends/protects a pawn or square", "seizes/commands a diagonal",
+  "pins <piece>", "pinned <pieces>", and "the pin wins/decides". Each such
+  claim needs a non-played preview unless it is bare-noun rhetoric
+  ("fear of a pin", "submit to the pin"). Trailing-sentence conclusions
+  ("...and the pin wins the queen", "...attacks queen and rook", "Black
+  exploits the pinned pawns") are NOT narration — promote them to
+  tactical-motif previews.
+- Anchor coverage: a preview's `sourceRefs` must cover the **claim phrase**,
+  not just the SAN/square token. If you have a `piece-action` for "Bc4
+  attacks f7", the range must span "seizes a valuable diagonal" or "attacks
+  f7" — not only the bare "f7". A `variation-step` stack that ends with a
+  tactical-motif pin must include the closing words like "the pin wins the
+  queen" in its anchor. The validator (§11 step 15) treats missing claim
+  coverage as the manual review queue.
 - Do not hand-author sourceRefs unless the sync script cannot find a reasonable
   range. After saving the annotation file, run
   `npx tsx scripts/sync-source-refs.ts <gameNumber>` so Original links point
@@ -518,7 +551,7 @@ Return ONLY the JSON array. No prose, no markdown fence. Each item:
 }
 ```
 
-ID convention for `PreviewItem.id`: `game-<NN>-<move><color>-<category>-<index>`, e.g. `game-01-02w-alternative-move-3`. The validator does not parse the ID — it's for human grep — but consistency makes diffs readable.
+ID convention for `PreviewItem.id`: `game-<NN>-<move><color>-<category>-<index>`, e.g. `game-01-2w-alternative-move-3`. **Never** write descriptive text or concatenated stack-item descriptions as the `id` — past generations have done this and produced ids like `"White grabs the bishop.,Black opens the a-file..."` which the repair script `scripts/fix-stack-ids.ts` exists to undo. The validator does not parse the ID — it's for human grep — but consistency makes diffs readable.
 
 ---
 
@@ -544,11 +577,37 @@ For Game `N`:
    - Write strict `AnnotationSegment[]` output into `game-NN.annotation.json`
      directly. Do not create model-named intermediate files.
 
-3. **Validate**:
+3. **Repair + validate**:
    ```bash
+   npx tsx scripts/fix-stack-ids.ts <N>            # repairs malformed PreviewItem.id values
+   npx tsx scripts/fix-stack-descriptions.ts <N>   # rewrites truncated PreviewItem.description fields
    npx tsx scripts/validate-annotation.ts <N>      # exits non-zero on any error
    npx tsx scripts/report-annotation.ts <N>        # prints the coverage table
    ```
+
+   Run the two repair scripts **before** the validator: both bugs are recurring
+   generation artifacts (descriptions truncated to single characters from the
+   word "game"; ids written as concatenated sentence descriptions). The
+   validator now flags either as a warning, so a clean validator output is
+   evidence the repair scripts already ran successfully.
+
+   The acceptance bar is:
+   - 0 errors.
+   - 0 "source claim … is not covered by a non-played preview" warnings.
+     Each one is either an anchor that needs to extend onto the claim phrase
+     or a trailing-sentence conclusion that needs to be promoted to a
+     tactical-motif preview (see §11 step 15).
+   - 0 "id does not match …" or "description is missing or implausibly
+     short" warnings. These mean the repair scripts above were skipped.
+   - The remaining "played-move text…" style warnings (§11 step 7) should
+     drop toward zero as segment 1 gets restricted to the move replay.
+
+   Two scripts help when triaging:
+   - `scripts/inspect-paragraphs.ts <N> <half>` — prints the normalized source
+     paragraphs for a half-move with a column ruler so you can find offsets.
+   - `scripts/find-phrase.ts <N> <half> <paragraphIndex> <phrase>…` — reports
+     the `start`/`end` offsets of one or more phrases inside a paragraph. Use
+     these when extending a `sourceRef` rather than guessing offsets.
 
 4. **Eyeball Game 1** as the golden file. If a prompt change regenerates Game 1 with surprising diffs, decide: is the prompt now better, or worse? Update the golden file deliberately.
 

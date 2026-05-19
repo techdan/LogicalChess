@@ -52,6 +52,15 @@ const PARAGRAPH_COVERAGE_RATIO = 0.7;
 const PARAGRAPH_COVERAGE_MIN_CHARS = 120;
 const PLAYED_MOVE_SCOPE_REGEX =
   /\b(?:attack(?:s|ing)?|control(?:s|ling)?|command(?:s|ing)?|pressure|pin(?:s|ning)?|diagonal|weak|support(?:s|ing)?|defend(?:s|ing)?|block(?:s|ing)?|open(?:s|ing)?|free(?:s|ing)?|guard(?:s|ing)?|target(?:s|ing)?|point(?:s|ing)?\s+at|advance)\b/i;
+const HARD_PLAYED_MOVE_SCOPE_REGEX =
+  /\b(?:free(?:s|ing|d)?|release(?:s|d)?|open(?:s|ing)?\s+(?:lines?|paths?)|diagonal|support(?:s|ing)?.*\badvance|point(?:s|ing)?\s+at)\b/i;
+// Pin/pinned matches deliberately require a concrete target word. Bare
+// "a pin" / "the pin" without a follow-on object reads as rhetoric ("fear of a
+// pin", "submit to the pin", "ward off a pin") and was the dominant source of
+// false-positive coverage warnings; we only flag pin claims when the prose
+// actually names what is pinned or what the pin does.
+const SOURCE_CLAIM_REGEX =
+  /\bwith attack\b|\b(?:free(?:s|d|ing)?|liberate(?:s|d|ing)?|release(?:s|d|ing)?)\s+(?:two pieces|(?:the\s+)?(?:queen|bishop|rook|knight|[a-h][1-8][- ]?pawn|[a-h]-pawn))|\bsupport(?:s|ed|ing)?\s+(?:an?\s+)?(?:advance|pawn advance|[a-h][1-8])|\b(?:attacks?|threatens?|defends?|protects?)\s+(?:the\s+)?(?:[a-h][1-8]|[a-h][1-8][- ]?pawn|[a-h]-pawn|pawn|queen|bishop|knight|rook|king)|\b(?:commands?|seizes?|takes)\s+(?:an?\s+)?(?:important\s+|valuable\s+|active\s+|long\s+|open\s+)?diagonal\b|\b(?:pins?|pinning)\s+(?:the\s+|an?\s+|its?\s+|enemy\s+|two\s+)?(?:piece|pieces|queen|bishop|knight|rook|king|pawn|pawns|[a-h][1-8]|[a-h]-pawn)\b|\bpinned\s+(?:piece|pieces|pawn|pawns|knight|bishop|queen|rook|king|[a-h][1-8]|[a-h]-pawn)\b|\bthe\s+pin\s+(?:wins?|destroys|decides|captures|finishes|kills|seals)\b/gi;
 
 type IssueLevel = "error" | "warn";
 
@@ -256,7 +265,7 @@ function validateClickTargetGranularity(
       referenceCount <= 2
     ) {
       issues.push({
-        level: "warn",
+        level: "error",
         half,
         segment: index,
         message: `sourceRef covers ${Math.round(coverage * 100)}% of paragraph for ${referenceCount} chess reference(s); Original click target is probably too broad`,
@@ -315,6 +324,16 @@ function validatePlayedMoveScope(
     });
   }
 
+  if (HARD_PLAYED_MOVE_SCOPE_REGEX.test(text) && extraSquares.length > 0) {
+    issues.push({
+      level: "error",
+      half,
+      segment: 0,
+      message:
+        "played-move text combines a separate board claim with another square; split the claim into a later preview",
+    });
+  }
+
   for (const ref of segment.sourceRefs ?? []) {
     if (!Number.isInteger(ref.paragraphIndex) || ref.paragraphIndex < 0 || ref.paragraphIndex >= sourceParagraphs.length) {
       continue;
@@ -348,9 +367,28 @@ function validatePreviewItem(
 
   if (!item.id || typeof item.id !== "string") {
     issues.push({ level: "warn", half, segment, item: index, message: "missing or invalid id" });
+  } else if (!/^game-\d{2}-(?:opening|\d+[wb])-[a-z-]+-\d+$/.test(item.id)) {
+    issues.push({
+      level: "warn",
+      half,
+      segment,
+      item: index,
+      message:
+        `id "${item.id}" does not match game-NN-<move><color>-<category>-N (see Annotation Guide.md §13); run scripts/fix-stack-ids.ts to repair`,
+    });
   }
   if (!item.title) {
     issues.push({ level: "warn", half, segment, item: index, message: "missing title" });
+  }
+  if (typeof item.description !== "string" || item.description.trim().length < 12) {
+    issues.push({
+      level: "warn",
+      half,
+      segment,
+      item: index,
+      message:
+        `description is missing or implausibly short ("${item.description ?? ""}"); a single character is a known truncation bug — run scripts/fix-stack-descriptions.ts`,
+    });
   }
 
   if (!item.category || !VALID_CATEGORIES.has(item.category)) {
@@ -627,6 +665,61 @@ function validateSourceRefs(
   return issues;
 }
 
+function collectNonPlayedSourceRanges(
+  segments: AnnotationSegment[]
+): Map<number, Array<{ start: number; end: number }>> {
+  const ranges = new Map<number, Array<{ start: number; end: number }>>();
+
+  for (const segment of segments) {
+    if (segment.type !== "preview" || isPlayedMovePreview(segment)) {
+      continue;
+    }
+
+    for (const ref of segment.sourceRefs ?? []) {
+      const paragraphRanges = ranges.get(ref.paragraphIndex) ?? [];
+      paragraphRanges.push({ start: ref.start, end: ref.end });
+      ranges.set(ref.paragraphIndex, paragraphRanges);
+    }
+  }
+
+  return ranges;
+}
+
+function validateSourceClaimCoverage(
+  segments: AnnotationSegment[],
+  half: string,
+  sourceParagraphs: string[]
+): Issue[] {
+  const issues: Issue[] = [];
+  const rangesByParagraph = collectNonPlayedSourceRanges(segments);
+
+  for (let paragraphIndex = 0; paragraphIndex < sourceParagraphs.length; paragraphIndex++) {
+    const paragraph = sourceParagraphs[paragraphIndex];
+    const ranges = mergeRanges(rangesByParagraph.get(paragraphIndex) ?? []);
+
+    SOURCE_CLAIM_REGEX.lastIndex = 0;
+    for (const match of paragraph.matchAll(SOURCE_CLAIM_REGEX)) {
+      const start = match.index ?? 0;
+      const end = start + match[0].length;
+      const covered = ranges.some((range) => range.start < end && range.end > start);
+
+      if (!covered) {
+        const contextStart = Math.max(0, start - 35);
+        const contextEnd = Math.min(paragraph.length, end + 55);
+        issues.push({
+          level: "warn",
+          half,
+          message:
+            `source claim "${match[0]}" in paragraph ${paragraphIndex} is not covered by a non-played preview: ` +
+            `"${paragraph.slice(contextStart, contextEnd)}"`,
+        });
+      }
+    }
+  }
+
+  return issues;
+}
+
 function validateHalfMoveAnnotation(
   ann: HalfMoveAnnotation,
   half: string,
@@ -764,6 +857,7 @@ function validateHalfMoveAnnotation(
 
   issues.push(...coverageChecks(segments, half));
   issues.push(...validateSourceRefs(segments, half, normalizedSourceParagraphs));
+  issues.push(...validateSourceClaimCoverage(segments, half, normalizedSourceParagraphs));
 
   return issues;
 }

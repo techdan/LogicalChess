@@ -55,7 +55,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-1w-ref-1-1",
+                  "id": "game-03-1w-alternative-move-1",
                   "category": "alternative-move",
                   "title": "Alternative: e4",
                   "description": "This preview shows the alternative or rejected move mentioned in the note.",
@@ -141,7 +141,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-1b-ref-1-1",
+                  "id": "game-03-1b-alternative-move-1",
                   "category": "alternative-move",
                   "title": "Alternative: Nf6",
                   "description": "This preview shows the alternative or rejected move mentioned in the note.",
@@ -182,7 +182,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-1b-ref-1-2",
+                  "id": "game-03-1b-alternative-move-1",
                   "category": "alternative-move",
                   "title": "Alternative: d4",
                   "description": "This preview shows the alternative or rejected move mentioned in the note.",
@@ -223,7 +223,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-1b-ref-1-3",
+                  "id": "game-03-1b-alternative-move-1",
                   "category": "alternative-move",
                   "title": "Alternative: e4",
                   "description": "This preview shows the alternative or rejected move mentioned in the note.",
@@ -312,7 +312,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-2w-ref-1-1",
+                  "id": "game-03-2w-square-reference-1",
                   "category": "square-reference",
                   "title": "Squares: c3, f3, c6, f6",
                   "description": "These highlighted squares are the board locations named in the explanation: c3, f3, c6, f6.",
@@ -442,7 +442,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-3w-ref-1-1",
+                  "id": "game-03-3w-square-reference-1",
                   "category": "square-reference",
                   "title": "Squares: e4",
                   "description": "These highlighted squares are the board locations named in the explanation: e4.",
@@ -482,7 +482,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-3w-ref-2-1",
+                  "id": "game-03-3w-plan-1",
                   "category": "plan",
                   "title": "Plan around e4",
                   "description": "These highlighted squares are the board locations named in the explanation: e4.",
@@ -516,7 +516,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-3w-ref-2-2",
+                  "id": "game-03-3w-plan-1",
                   "category": "plan",
                   "title": "Plan around d3, b1, d2",
                   "description": "These highlighted squares are the board locations named in the explanation: d3, b1, d2.",
@@ -552,7 +552,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-3w-ref-2-3",
+                  "id": "game-03-3w-variation-step-1",
                   "category": "variation-step",
                   "title": "Variation: O-O Re1",
                   "description": "This preview anchors the side line Chernev discusses in the paragraph.",
@@ -587,7 +587,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-3w-ref-2-4",
+                  "id": "game-03-3w-plan-1",
                   "category": "plan",
                   "title": "Plan around e4",
                   "description": "These highlighted squares are the board locations named in the explanation: e4.",
@@ -672,7 +672,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-3b-ref-1-1",
+                  "id": "game-03-3b-variation-step-1",
                   "category": "variation-step",
                   "title": "Variation: Bf5 c5",
                   "description": "This preview anchors the side line Chernev discusses in the paragraph.",
@@ -714,7 +714,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-3b-ref-1-2",
+                  "id": "game-03-3b-plan-1",
                   "category": "plan",
                   "title": "Plan around d3",
                   "description": "These highlighted squares are the board locations named in the explanation: d3.",
@@ -796,7 +796,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-4w-ref-1-1",
+                  "id": "game-03-4w-square-reference-1",
                   "category": "square-reference",
                   "title": "Squares: c8",
                   "description": "These highlighted squares are the board locations named in the explanation: c8.",
@@ -935,7 +935,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-5w-ref-2-1",
+                  "id": "game-03-5w-variation-step-1",
                   "category": "variation-step",
                   "title": "Variation: Bc2 ...c4",
                   "description": "This preview anchors the side line Chernev discusses in the paragraph.",
@@ -970,7 +970,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-5w-ref-2-2",
+                  "id": "game-03-5w-square-reference-1",
                   "category": "square-reference",
                   "title": "Squares: d4",
                   "description": "These highlighted squares are the board locations named in the explanation: d4.",
@@ -1004,7 +1004,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-5w-ref-2-3",
+                  "id": "game-03-5w-square-reference-1",
                   "category": "square-reference",
                   "title": "Squares: c1",
                   "description": "These highlighted squares are the board locations named in the explanation: c1.",
@@ -1131,7 +1131,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-6w-ref-1-1",
+                  "id": "game-03-6w-square-reference-1",
                   "category": "square-reference",
                   "title": "Squares: e4",
                   "description": "These highlighted squares are the board locations named in the explanation: e4.",
@@ -1357,7 +1357,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-8w-ref-1-1",
+                  "id": "game-03-8w-plan-1",
                   "category": "plan",
                   "title": "Plan around e4",
                   "description": "These highlighted squares are the board locations named in the explanation: e4.",
@@ -1436,7 +1436,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-8b-ref-1-1",
+                  "id": "game-03-8b-square-reference-1",
                   "category": "square-reference",
                   "title": "Squares: b7",
                   "description": "These highlighted squares are the board locations named in the explanation: b7.",
@@ -1563,7 +1563,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-9b-ref-1-1",
+                  "id": "game-03-9b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Squares: e5",
                   "description": "These highlighted squares are the board locations named in the explanation: e5.",
@@ -1651,7 +1651,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-10w-ref-2-1",
+                  "id": "game-03-10w-variation-step-1",
                   "category": "variation-step",
                   "title": "Variation: Qe2 Re1 Bf4 Bg5 ...",
                   "description": "This preview anchors the side line Chernev discusses in the paragraph.",
@@ -1746,7 +1746,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-10b-ref-2-1",
+                  "id": "game-03-10b-variation-step-1",
                   "category": "variation-step",
                   "title": "Variation: Qc7 Bb7 Rd8",
                   "description": "This preview anchors the side line Chernev discusses in the paragraph.",
@@ -1836,7 +1836,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-11w-ref-1-1",
+                  "id": "game-03-11w-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Nxf6+ Bxf6 Qe4",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -1970,7 +1970,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-12w-ref-1-1",
+                  "id": "game-03-12w-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Nxf6+ Bxf6 Bxh7+ Kh8 ...",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2083,7 +2083,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-12b-ref-2-1",
+                  "id": "game-03-12b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Nxe4 Qxe4",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2124,7 +2124,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-12b-ref-2-2",
+                  "id": "game-03-12b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: g6",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2213,7 +2213,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-13w-ref-1-1",
+                  "id": "game-03-13w-square-reference-1",
                   "category": "square-reference",
                   "title": "Squares: f6",
                   "description": "These highlighted squares are the board locations named in the explanation: f6.",
@@ -2292,7 +2292,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-13b-ref-1-1",
+                  "id": "game-03-13b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: gxf6",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2333,7 +2333,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-13b-ref-1-2",
+                  "id": "game-03-13b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Nxe6 fxe6 Qg4+ Kh8 ...",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2381,7 +2381,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-13b-ref-1-3",
+                  "id": "game-03-13b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Nh3 Bxh6 Kg7 Bxh6+ ...",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2522,7 +2522,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-14b-ref-1-1",
+                  "id": "game-03-14b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Re8",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2563,7 +2563,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-14b-ref-1-2",
+                  "id": "game-03-14b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Qh7+ Kf8 Ne4",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2611,7 +2611,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-14b-ref-3-1",
+                  "id": "game-03-14b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Squares: f3",
                   "description": "These highlighted squares are the board locations named in the explanation: f3.",
@@ -2663,7 +2663,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-14b-ref-6-1",
+                  "id": "game-03-14b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Nxf7 Kxf7 Rxf7 Qxg6+",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2711,7 +2711,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-14b-ref-7-1",
+                  "id": "game-03-14b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Nxf7 Rxf7",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2752,7 +2752,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-14b-ref-7-2",
+                  "id": "game-03-14b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Qxg6+ Rg7 Qxh6 Nxd4",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2796,7 +2796,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-14b-ref-7-3",
+                  "id": "game-03-14b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Ne2+ Kh1 Bxg2#",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2832,7 +2832,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-14b-ref-7-4",
+                  "id": "game-03-14b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Rxg2+",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -2912,10 +2912,44 @@
             ]
           },
           {
-            "type": "text",
+            "type": "preview",
             "original": "The knight captures a pawn and attacks queen and rook.",
-            "text": "The knight captures a pawn and attacks queen and rook.",
-            "newParagraph": true
+            "text": "The knight captures a pawn and forks queen and rook from e6.",
+            "newParagraph": true,
+            "preview": {
+              "mode": "single",
+              "items": [
+                {
+                  "id": "game-03-15w-tactical-motif-1",
+                  "category": "tactical-motif",
+                  "title": "Ne6 forks queen and rook",
+                  "description": "From e6 the knight hits both the d8 queen and the f8 rook. Black must accept the sacrifice or lose the exchange.",
+                  "fen": "r2q1rk1/pb3p2/2n1Nbpp/1p6/2pPQ3/2P5/PPB2PPP/R1B2RK1 b - - 0 15",
+                  "highlights": [
+                    "e6",
+                    "d8",
+                    "f8"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "e6",
+                      "to": "d8"
+                    },
+                    {
+                      "from": "e6",
+                      "to": "f8"
+                    }
+                  ]
+                }
+              ]
+            },
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 0,
+                "end": 54
+              }
+            ]
           }
         ]
       },
@@ -3064,7 +3098,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-16b-ref-1-1",
+                  "id": "game-03-16b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Kh8",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -3153,7 +3187,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-17w-ref-1-1",
+                  "id": "game-03-17w-variation-step-1",
                   "category": "variation-step",
                   "title": "Variation: Bxh6 Qxe6+",
                   "description": "This preview anchors the side line Chernev discusses in the paragraph.",
@@ -3288,7 +3322,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-18w-ref-1-1",
+                  "id": "game-03-18w-alternative-move-1",
                   "category": "alternative-move",
                   "title": "Alternative: Bxh6",
                   "description": "This preview shows the alternative or rejected move mentioned in the note.",
@@ -3329,7 +3363,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-18w-ref-1-2",
+                  "id": "game-03-18w-variation-step-1",
                   "category": "variation-step",
                   "title": "Variation: Qf6 Rh8",
                   "description": "This preview anchors the side line Chernev discusses in the paragraph.",
@@ -3409,7 +3443,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-18b-ref-1-1",
+                  "id": "game-03-18b-variation-step-1",
                   "category": "variation-step",
                   "title": "Variation: Ke7 Qxg7+",
                   "description": "This preview anchors the side line Chernev discusses in the paragraph.",
@@ -3499,7 +3533,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-19w-ref-1-1",
+                  "id": "game-03-19w-variation-step-1",
                   "category": "variation-step",
                   "title": "Variation: Qg6+ Ke7 Qxg7+",
                   "description": "This preview anchors the side line Chernev discusses in the paragraph.",
@@ -3673,7 +3707,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-20b-ref-1-1",
+                  "id": "game-03-20b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Qxg7+ Kf5 Qe5#",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -3722,7 +3756,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-20b-ref-2-1",
+                  "id": "game-03-20b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Bxh6 Qxh6+ Kf5 Rae1",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -3813,7 +3847,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-21w-ref-1-1",
+                  "id": "game-03-21w-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Bg5#",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",
@@ -3899,7 +3933,7 @@
               "mode": "single",
               "items": [
                 {
-                  "id": "game-03-21b-ref-1-1",
+                  "id": "game-03-21b-tactical-motif-1",
                   "category": "tactical-motif",
                   "title": "Tactical idea: Bxg7+ Rxg7 dxe5+ e5",
                   "description": "This preview anchors the forcing move or tactical threat in the paragraph.",

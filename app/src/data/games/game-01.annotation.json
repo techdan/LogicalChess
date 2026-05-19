@@ -74,7 +74,7 @@
           {
             "type": "preview",
             "original": "1.e4. This is an excellent opening move. White anchors a pawn in the center and opens lines for his queen and bishop.",
-            "text": "This is an excellent opening move. White plants a pawn in the center and opens paths for the queen and bishop.",
+            "text": "This is an excellent opening move.",
             "notationGloss": "Pawn to e4",
             "preview": {
               "mode": "single",
@@ -331,7 +331,7 @@
           {
             "type": "preview",
             "original": "1...e5. Very good! Black insists on a fair share of the center, fixes a pawn there, and liberates two pieces.",
-            "text": "This is the right answer. Black claims a share of the center and frees the queen and f8 bishop.",
+            "text": "Black answers in the center.",
             "notationGloss": "Pawn to e5",
             "preview": {
               "mode": "single",
@@ -362,6 +362,92 @@
                 "end": 55
               }
             ]
+          },
+          {
+            "type": "preview",
+            "original": "Black insists on a fair share of the center",
+            "text": "The e5 pawn contests White's central space.",
+            "preview": {
+              "mode": "single",
+              "items": [
+                {
+                  "id": "game-01-1b-piece-action-2",
+                  "category": "piece-action",
+                  "title": "Black contests the center",
+                  "description": "The e5 pawn answers White's e4 pawn and controls d4 and f4.",
+                  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+                  "highlights": [
+                    "e5",
+                    "d4",
+                    "f4",
+                    "e4"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "e5",
+                      "to": "d4"
+                    },
+                    {
+                      "from": "e5",
+                      "to": "f4"
+                    }
+                  ]
+                }
+              ]
+            },
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 18,
+                "end": 62
+              }
+            ]
+          },
+          {
+            "type": "preview",
+            "original": "liberates two pieces",
+            "text": "Moving the e-pawn opens paths for Black's queen and f8 bishop.",
+            "preview": {
+              "mode": "single",
+              "items": [
+                {
+                  "id": "game-01-1b-geometric-line-3",
+                  "category": "geometric-line",
+                  "title": "Black frees the queen and bishop",
+                  "description": "With the e-pawn on e5, the queen and f8 bishop now have diagonals out from the back rank.",
+                  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+                  "highlights": [
+                    "d8",
+                    "e7",
+                    "f6",
+                    "g5",
+                    "h4",
+                    "f8",
+                    "d6",
+                    "c5",
+                    "b4",
+                    "a3"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "d8",
+                      "to": "h4"
+                    },
+                    {
+                      "from": "f8",
+                      "to": "a3"
+                    }
+                  ]
+                }
+              ]
+            },
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 89,
+                "end": 109
+              }
+            ]
           }
         ]
       }
@@ -373,7 +459,7 @@
           {
             "type": "preview",
             "original": "2.Nf3. Absolutely the best move on the board!",
-            "text": "This is White's best move. The knight develops toward the center and immediately attacks e5.",
+            "text": "Absolutely the best move on the board.",
             "notationGloss": "Knight to f3",
             "preview": {
               "mode": "single",
@@ -484,6 +570,16 @@
                 "paragraphIndex": 5,
                 "start": 232,
                 "end": 328
+              },
+              {
+                "paragraphIndex": 6,
+                "start": 252,
+                "end": 275
+              },
+              {
+                "paragraphIndex": 6,
+                "start": 305,
+                "end": 323
               }
             ]
           },
@@ -622,6 +718,11 @@
             "sourceRefs": [
               {
                 "paragraphIndex": 8,
+                "start": 26,
+                "end": 42
+              },
+              {
+                "paragraphIndex": 8,
                 "start": 98,
                 "end": 156
               }
@@ -634,7 +735,7 @@
           {
             "type": "preview",
             "original": "2...Nc6. Black picks the best move, brings out a piece, and saves the e-pawn without any loss of time.",
-            "text": "This is the clean solution. Black develops a piece and saves the e5 pawn without losing time.",
+            "text": "Black picks the best move.",
             "notationGloss": "Knight to c6",
             "preview": {
               "mode": "single",
@@ -709,8 +810,8 @@
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 0,
-                "end": 135
+                "start": 67,
+                "end": 96
               }
             ]
           },
@@ -743,6 +844,11 @@
               ]
             },
             "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 11,
+                "end": 37
+              },
               {
                 "paragraphIndex": 1,
                 "start": 72,
@@ -1339,7 +1445,7 @@
           {
             "type": "preview",
             "original": "5...d6. Black strengthens the center, supports the e-pawn and bishop, and gives the c8 bishop an outlet.",
-            "text": "This strengthens the center, supports e5, and gives the c8 bishop a path into the game.",
+            "text": "Black plays a quiet pawn move.",
             "notationGloss": "Pawn to d6",
             "preview": {
               "mode": "single",
@@ -1503,7 +1609,7 @@
               {
                 "paragraphIndex": 0,
                 "start": 172,
-                "end": 238
+                "end": 256
               }
             ]
           }
@@ -1514,7 +1620,7 @@
           {
             "type": "preview",
             "original": "6...Bb6. Black need not capture; the bishop simply retreats.",
-            "text": "This declines the trap. The bishop retreats but still bears down on White's center.",
+            "text": "Black declines the trap and retreats the bishop.",
             "notationGloss": "Bishop to b6",
             "preview": {
               "mode": "single",
@@ -2027,7 +2133,7 @@
           {
             "type": "preview",
             "original": "7...a6. Black prepares a retreat for the bishop and answers White's 7.a4 idea.",
-            "text": "This gives the bishop a retreat square and answers White's 7.a4 threat.",
+            "text": "Black makes room for the bishop.",
             "notationGloss": "Pawn to a6",
             "preview": {
               "mode": "single",
@@ -2113,7 +2219,7 @@
           {
             "type": "preview",
             "original": "8...Ba7. Black does not bite.",
-            "text": "This calmly retreats. Black does not bite on the pawn.",
+            "text": "Black does not bite on the pawn.",
             "notationGloss": "Bishop to a7",
             "preview": {
               "mode": "single",
@@ -2155,7 +2261,7 @@
           {
             "type": "preview",
             "original": "9.h3. A coffee-house move made from fear of a pin.",
-            "text": "This is a nervous pawn move. It stops a possible pin but permanently loosens the king's shelter.",
+            "text": "A coffee-house move made from fear of a pin.",
             "notationGloss": "Pawn to h3",
             "preview": {
               "mode": "single",
@@ -2184,6 +2290,50 @@
                 "paragraphIndex": 5,
                 "start": 72,
                 "end": 74
+              }
+            ]
+          },
+          {
+            "type": "preview",
+            "original": "in dire dread of having a piece pinned",
+            "text": "This is the pin White was afraid of: ...Bg4 would pin the f3 knight against the d1 queen.",
+            "preview": {
+              "mode": "single",
+              "items": [
+                {
+                  "id": "game-01-9w-counterfactual-1",
+                  "category": "counterfactual",
+                  "title": "If Bg4 - the pin White feared",
+                  "description": "Without 9.h3, Black could pin White's f3 knight to the queen on d1 with ...Bg4. The book's advice is to allow this pin rather than weaken the kingside permanently.",
+                  "fen": "r1b1k1nr/bpp1qppp/p1np4/P3p3/2BPP1b1/2P2N2/1P3PPP/RNBQ1RK1 w kq - 2 9",
+                  "highlights": [
+                    "g4",
+                    "f3",
+                    "d1"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "g4",
+                      "to": "f3"
+                    },
+                    {
+                      "from": "f3",
+                      "to": "d1"
+                    }
+                  ]
+                }
+              ]
+            },
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 63,
+                "end": 101
+              },
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 33
               }
             ]
           },
@@ -2274,7 +2424,7 @@
           {
             "type": "preview",
             "original": "9...Nf6. The knight swings into the fight with an attack on the e-pawn.",
-            "text": "This develops with a threat: the knight attacks White's e4 pawn.",
+            "text": "Black develops the kingside knight.",
             "notationGloss": "Knight to f6",
             "preview": {
               "mode": "single",
@@ -2402,7 +2552,7 @@
           {
             "type": "preview",
             "original": "10...Nxe5. Much stronger than taking with the pawn.",
-            "text": "This is stronger than recapturing with a pawn. The knight becomes a powerful centralized piece.",
+            "text": "Much stronger than recapturing with the pawn.",
             "notationGloss": "Knight takes on e5",
             "preview": {
               "mode": "single",
@@ -2507,13 +2657,13 @@
                 }
               ]
             },
-      "sourceRefs": [
-        {
-          "paragraphIndex": 2,
-          "start": 74,
-          "end": 175
-        }
-      ]
+            "sourceRefs": [
+              {
+                "paragraphIndex": 2,
+                "start": 74,
+                "end": 175
+              }
+            ]
           }
         ]
       }
@@ -2525,7 +2675,7 @@
           {
             "type": "preview",
             "original": "11.Nxe5. White removes a powerful knight, but his own f3 knight also leaves the board.",
-            "text": "This looks natural, but White trades away the f3 knight, his best kingside defender.",
+            "text": "This looks plausible.",
             "notationGloss": "Knight takes on e5",
             "preview": {
               "mode": "single",
@@ -2552,17 +2702,17 @@
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 109,
-                "end": 563
+                "start": 0,
+                "end": 20
               }
             ]
           },
-    {
-      "type": "preview",
-      "original": "f3-knight; f6 for Black",
-      "text": "The empty f3 square matters. A knight on f3 is one of the best defenders of a castled king.",
-      "newParagraph": true,
-      "preview": {
+          {
+            "type": "preview",
+            "original": "f3-knight; f6 for Black",
+            "text": "The empty f3 square matters. A knight on f3 is one of the best defenders of a castled king.",
+            "newParagraph": true,
+            "preview": {
               "mode": "single",
               "items": [
                 {
@@ -2581,19 +2731,19 @@
                 }
               ]
             },
-      "sourceRefs": [
-        {
-          "paragraphIndex": 0,
-          "start": 111,
-          "end": 120
-        },
-        {
-          "paragraphIndex": 0,
-          "start": 565,
-          "end": 577
-        }
-      ]
-    }
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 111,
+                "end": 120
+              },
+              {
+                "paragraphIndex": 0,
+                "start": 565,
+                "end": 577
+              }
+            ]
+          }
         ]
       },
       "black": {
@@ -2725,7 +2875,7 @@
           {
             "type": "preview",
             "original": "12.Nd2. White hopes Black will snatch the e-pawn.",
-            "text": "This tries to set a trap: if Black grabs e4, Re1 can pin the queen.",
+            "text": "White hopes Black will snatch the e-pawn.",
             "notationGloss": "Knight to d2",
             "preview": {
               "mode": "single",
@@ -2847,7 +2997,7 @@
               {
                 "paragraphIndex": 0,
                 "start": 57,
-                "end": 107
+                "end": 143
               }
             ]
           },
@@ -2947,7 +3097,7 @@
           {
             "type": "preview",
             "original": "12...Bxh3. The h-pawn that moved to h3 becomes the target.",
-            "text": "This is the target. Black removes the h-pawn that weakened White's king.",
+            "text": "Black grabs the h-pawn.",
             "notationGloss": "Bishop takes on h3",
             "preview": {
               "mode": "single",
@@ -2995,7 +3145,7 @@
           {
             "type": "preview",
             "original": "13.gxh3. White must capture the bishop or be a pawn down with nothing to show for it.",
-            "text": "This is forced. White must take the bishop, but the capture opens more lines near the king.",
+            "text": "Forced; otherwise White is just a pawn down.",
             "notationGloss": "Pawn takes on h3",
             "preview": {
               "mode": "single",
@@ -3233,7 +3383,7 @@
           {
             "type": "preview",
             "original": "15.Kg1. White's only move. In return for the sacrificed bishop, Black has two pawns and the attack.",
-            "text": "This is White's only move. Black has given up a bishop, but he has two pawns and the attack.",
+            "text": "White's only move.",
             "notationGloss": "King to g1",
             "preview": {
               "mode": "single",
@@ -3272,7 +3422,7 @@
           {
             "type": "preview",
             "original": "15...Ng4. Black threatens mate on the move.",
-            "text": "This brings in another attacker and threatens mate on h2.",
+            "text": "Black threatens mate on the move.",
             "notationGloss": "Knight to g4",
             "preview": {
               "mode": "single",
@@ -3403,7 +3553,7 @@
           {
             "type": "preview",
             "original": "16.Nf3. White guards h2 and stops mate by the queen.",
-            "text": "This guards h2 and stops the queen's immediate mate.",
+            "text": "White stops the immediate mate.",
             "notationGloss": "Knight to f3",
             "preview": {
               "mode": "single",
@@ -3473,7 +3623,7 @@
               {
                 "paragraphIndex": 1,
                 "start": 226,
-                "end": 330
+                "end": 394
               }
             ]
           }
@@ -3484,7 +3634,7 @@
           {
             "type": "preview",
             "original": "16...Qg3+. Black exploits the pinned f-pawn and attacks it with the queen.",
-            "text": "This uses the pin again and adds the queen as a third attacker on f2.",
+            "text": "Black brings the queen into the attack with check.",
             "notationGloss": "Queen to g3, check",
             "preview": {
               "mode": "single",
@@ -3576,7 +3726,7 @@
           {
             "type": "preview",
             "original": "17.Kh1. The king must move to the corner and desert the pawn.",
-            "text": "This moves the king to the corner, but it abandons the f2 pawn.",
+            "text": "The king runs to the corner.",
             "notationGloss": "King to h1",
             "preview": {
               "mode": "single",
@@ -3664,7 +3814,7 @@
           {
             "type": "preview",
             "original": "17...Bxf2. Black covers the king's flight-square, g1.",
-            "text": "This covers g1, so the king cannot return there after the next check.",
+            "text": "Black grabs the pawn.",
             "notationGloss": "Bishop takes on f2",
             "preview": {
               "mode": "single",

@@ -467,8 +467,8 @@
           },
           {
             "type": "preview",
-            "original": "The f1 bishop can reach all the way to a6 in one move, while the knight needs several jumps to get to b5.",
-            "text": "Bishops are long-range pieces. The f1 bishop can reach a6 in one move, while a knight needs several hops to reach an active square like b5.",
+            "original": "The f1 bishop can reach all the way to a6 in one move.",
+            "text": "The f1 bishop can reach a6 in one move.",
             "newParagraph": true,
             "preview": {
               "mode": "single",
@@ -477,27 +477,18 @@
                   "id": "game-01-2w-geometric-line-2",
                   "category": "geometric-line",
                   "title": "The bishop's long diagonal",
-                  "description": "This is why bishops can often wait: their range lets them enter the fight quickly once the right diagonal is chosen.",
+                  "description": "Bishops are long-range pieces: f1 reaches a6 in a single move.",
                   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-                  "highlights": [
-                    "f1",
-                    "a6",
-                    "b5"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f1",
-                      "to": "a6"
-                    }
-                  ]
+                  "highlights": ["f1", "a6"],
+                  "arrows": [{ "from": "f1", "to": "a6" }]
                 }
               ]
             },
             "sourceRefs": [
               {
                 "paragraphIndex": 5,
-                "start": 232,
-                "end": 328
+                "start": 216,
+                "end": 271
               },
               {
                 "paragraphIndex": 6,
@@ -508,6 +499,32 @@
                 "paragraphIndex": 6,
                 "start": 305,
                 "end": 323
+              }
+            ]
+          },
+          {
+            "type": "preview",
+            "original": "The knight needs several jumps to get to b5.",
+            "text": "A knight needs several hops to reach an active square like b5.",
+            "preview": {
+              "mode": "single",
+              "items": [
+                {
+                  "id": "game-01-2w-square-reference-3",
+                  "category": "square-reference",
+                  "title": "A knight is slow to reach b5",
+                  "description": "From b1 the knight cannot reach b5 in one move; it needs a hop, skip, and jump.",
+                  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+                  "highlights": ["b1", "b5"],
+                  "arrows": []
+                }
+              ]
+            },
+            "sourceRefs": [
+              {
+                "paragraphIndex": 5,
+                "start": 272,
+                "end": 362
               }
             ]
           },
@@ -525,8 +542,8 @@
           },
           {
             "type": "preview",
-            "original": "Black compares 2...f6, 2...Qf6, 2...Qe7, 2...Bd6, 2...d6, and 2...Nc6.",
-            "text": "Here are Black's main ways to defend e5. Five are awkward in some way; 2...Nc6 develops and defends at the same time.",
+            "original": "Black compares 2...f6, 2...Qf6, 2...Qe7, 2...Bd6, and 2...d6.",
+            "text": "Here are five ways Black might defend e5. Each one has a real cost.",
             "newParagraph": true,
             "preview": {
               "mode": "stack",
@@ -537,17 +554,8 @@
                   "title": "2...f6 (Pawn to f6)",
                   "description": "The f-pawn takes the knight's natural square and blocks the queen's diagonal.",
                   "fen": "rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
-                  "highlights": [
-                    "f7",
-                    "f6",
-                    "g8"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f7",
-                      "to": "f6"
-                    }
-                  ]
+                  "highlights": ["f7", "f6", "g8"],
+                  "arrows": [{ "from": "f7", "to": "f6" }]
                 },
                 {
                   "id": "game-01-2w-alternative-move-4",
@@ -555,17 +563,8 @@
                   "title": "2...Qf6 (Queen to f6)",
                   "description": "The queen defends the pawn, but she occupies the square where the knight belongs.",
                   "fen": "rnb1kbnr/pppp1ppp/5q2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-                  "highlights": [
-                    "d8",
-                    "f6",
-                    "g8"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "d8",
-                      "to": "f6"
-                    }
-                  ]
+                  "highlights": ["d8", "f6", "g8"],
+                  "arrows": [{ "from": "d8", "to": "f6" }]
                 },
                 {
                   "id": "game-01-2w-alternative-move-5",
@@ -573,17 +572,8 @@
                   "title": "2...Qe7 (Queen to e7)",
                   "description": "The queen defends e5, but she shuts in the f8 bishop.",
                   "fen": "rnb1kbnr/ppppqppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-                  "highlights": [
-                    "d8",
-                    "e7",
-                    "f8"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "d8",
-                      "to": "e7"
-                    }
-                  ]
+                  "highlights": ["d8", "e7", "f8"],
+                  "arrows": [{ "from": "d8", "to": "e7" }]
                 },
                 {
                   "id": "game-01-2w-alternative-move-6",
@@ -591,18 +581,8 @@
                   "title": "2...Bd6 (Bishop to d6)",
                   "description": "This develops a bishop, but it blocks the d-pawn and can bury the c8 bishop.",
                   "fen": "rnbqk1nr/pppp1ppp/3b4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-                  "highlights": [
-                    "f8",
-                    "d6",
-                    "d7",
-                    "c8"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f8",
-                      "to": "d6"
-                    }
-                  ]
+                  "highlights": ["f8", "d6", "d7", "c8"],
+                  "arrows": [{ "from": "f8", "to": "d6" }]
                 },
                 {
                   "id": "game-01-2w-alternative-move-7",
@@ -610,36 +590,8 @@
                   "title": "2...d6 (Pawn to d6)",
                   "description": "This is playable and opens the c8 bishop, but it still costs a pawn move and limits the f8 bishop.",
                   "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
-                  "highlights": [
-                    "d7",
-                    "d6",
-                    "c8",
-                    "f8"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "d7",
-                      "to": "d6"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-01-2w-alternative-move-8",
-                  "category": "alternative-move",
-                  "title": "2...Nc6 (Knight to c6)",
-                  "description": "This is best: Black develops a knight and protects e5 in one move.",
-                  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-                  "highlights": [
-                    "b8",
-                    "c6",
-                    "e5"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "b8",
-                      "to": "c6"
-                    }
-                  ]
+                  "highlights": ["d7", "d6", "c8", "f8"],
+                  "arrows": [{ "from": "d7", "to": "d6" }]
                 }
               ]
             },
@@ -653,6 +605,35 @@
                 "paragraphIndex": 8,
                 "start": 98,
                 "end": 156
+              }
+            ]
+          },
+          {
+            "type": "preview",
+            "original": "2...Nc6 develops and defends at the same time.",
+            "text": "2...Nc6 develops the knight and defends the e5 pawn in one move.",
+            "preview": {
+              "mode": "single",
+              "items": [
+                {
+                  "id": "game-01-2w-san-reference-8",
+                  "category": "san-reference",
+                  "title": "2...Nc6 develops AND defends",
+                  "description": "The knight moves to its best square and the e5 pawn gains a defender at the same time.",
+                  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+                  "highlights": ["b8", "c6", "e5"],
+                  "arrows": [
+                    { "from": "b8", "to": "c6" },
+                    { "from": "c6", "to": "e5" }
+                  ]
+                }
+              ]
+            },
+            "sourceRefs": [
+              {
+                "paragraphIndex": 16,
+                "start": 50,
+                "end": 137
               }
             ]
           }

@@ -330,6 +330,18 @@ Preserve chess content: every move, every alternative, every positional claim th
 
 Sentence length target: ~20 words. Never run a single sentence longer than ~35 words — split it.
 
+### One idea per sentence
+
+When the source joins two distinct board ideas with `while`, `whereas`, `but`, a semicolon, or a comma+contrast, modernize them as **separate sentences**. Each board idea wants its own preview with its own visualization, and segmentation is much easier when one sentence = one idea = one preview segment.
+
+| Avoid | Prefer |
+|---|---|
+| "The f1 bishop can reach a6 in one move, while a knight needs several hops to reach b5." | "The f1 bishop can reach a6 in one move." + "A knight needs several hops to reach b5." |
+| "Five are awkward in some way; 2...Nc6 develops and defends at the same time." | "Each of these five has a real cost." + "2...Nc6 develops and defends in one move." |
+| "Black attacks the g-pawn three times, while only two pieces defend it." | "Black attacks the g-pawn three times." + "Only two White pieces defend it." (if each side wants its own visual) — or one sentence if a single preview shows both. |
+
+The test: if you'd want the reader to be able to click each clause and see a *different* board, those clauses belong in different sentences. Modernizing into separate sentences is what makes the §9 "one preview per idea" rule mechanical instead of a judgement call.
+
 ---
 
 ## 9. Segmentation
@@ -346,6 +358,7 @@ Ask first: is this passage a sequence (different positions step by step) or a co
 
 ### Sentence-level rules
 
+- **One preview per teaching idea.** If a clause contrasts two board ideas (`bishop is fast, knight is slow`; `five alternatives are awkward, but Nc6 is best`), each idea needs its own preview with its own visual. Modernize the sentence into two sentences (§8) so the segmentation reads naturally as one preview per sentence. Inside a single stack, the same logic applies — if one stack item wears two hats (e.g., develops AND defends), give it its own single-mode preview instead of grouping it with sibling alternatives.
 - **Use the smallest useful clickable span.** A single move or square reference becomes the clickable preview span by itself: `1 e4`, `1...Nf6`, `the e4-square`, `c3 and f3`.
 - **Keep compact dependent lines together.** If several moves form one line or one choice list, the clickable span is the compact line, not the whole paragraph: `10...Qc7 followed by 11...Bb7 and 12...Rd8`.
 - **Don't shatter prose-only context.** Lead-in and closing prose stays as `text` unless it is necessary to understand the exact board idea. For example, `It is equal in value to ` is text, `1 e4` is preview, and the explanatory comparison after it returns to text.
@@ -482,6 +495,18 @@ RULES
 - For each later segment, decide its type:
     "text"     — prose with no clickable concept.
     "preview"  — prose that introduces a board claim.
+- One preview per teaching idea. When the source joins two board ideas
+  with "while", "whereas", "but", a semicolon, or "X; Y", split the
+  modernized text into separate sentences and emit one preview per
+  sentence. Examples:
+    "bishop reaches a6 in one move, while knight needs several hops to b5"
+      -> two previews: a geometric-line for the bishop and a
+      square-reference for the knight.
+    "five are awkward; 2...Nc6 develops and defends at the same time"
+      -> a stack of five alternative-move items, then a separate
+      single-mode preview for 2...Nc6.
+  The clickable span for each preview should be the single modernized
+  sentence — not the joined original sentence.
 - For every "preview" segment, choose ONE of these categories per item:
   san-reference | square-reference | piece-action |
   geometric-line | plan | alternative-move | variation-step |

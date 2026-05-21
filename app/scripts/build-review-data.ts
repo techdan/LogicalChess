@@ -49,6 +49,14 @@ interface BoardSnapshot {
 
 interface ProposedFix extends BoardSnapshot {
   rationale: string;
+  // When true, applyProposed promotes the segment at bug.segmentIndex from
+  // `type: "text"` to `type: "preview"` and attaches the proposed item.
+  // Used by the san-square-coverage proposer: when prose names a bare
+  // square that no preview anchors, the fix is to promote the text
+  // segment carrying that square into a square-reference preview.
+  promoteFromText?: boolean;
+  // Id to assign to the newly created PreviewItem on a promotion.
+  proposedItemId?: string;
 }
 
 interface ReviewBug {
@@ -156,11 +164,19 @@ const CLASS_META: Record<string, Omit<ReviewClass, "bugs">> = {
   },
   "san-square-coverage": {
     id: "san-square-coverage",
-    label: "SAN/square not in any preview's original (skim only)",
+    label: "Bare square or SAN not anchored to a preview",
     description:
-      "SAN or square mentioned in the prose isn't in any preview segment's `original`. Many of these are now expected after the played-move retirement (the SAN sits in a text segment), but some flag real gaps.",
+      "A square or SAN appears in the prose but no preview segment's `original` contains it. Per §4(2), bare squares should fall back to a `square-reference` preview that highlights them.",
     fixRecipe:
-      "If the SAN is the played move, this is expected. If it's a side line or alternative, add or extend a preview to cover it.",
+      "Promote the text segment containing the named square into a square-reference preview highlighting that square.",
+  },
+  "compound-preview-text": {
+    id: "compound-preview-text",
+    label: "Preview joins two board ideas",
+    description:
+      "A preview segment's modernized text joins two distinct board ideas with `while`, `whereas`, `; `, `, but `, etc. Per §8/§9 each idea should be its own preview.",
+    fixRecipe:
+      "Split the modernization into two sentences and emit two separate preview segments, each with its own visualization. Manual edit — no auto-fix.",
   },
   "other": {
     id: "other",
@@ -191,6 +207,7 @@ function classify(message: string): string {
   if (/variation-step .* arrow/.test(message) || /variation-step .* FEN does not match/.test(message))
     return "variation-chain";
   if (/appears in text but not in any preview/.test(message)) return "san-square-coverage";
+  if (/preview text joins two board ideas/.test(message)) return "compound-preview-text";
   return "other";
 }
 
@@ -244,6 +261,9 @@ function proposeFix(
   }
   if (bugClass === "attacker-count") {
     return proposeAttackerCountFix(message, item, prose);
+  }
+  if (bugClass === "san-square-coverage") {
+    return null; // handled by proposeBareSquareFix at the half-move level
   }
   if (bugClass === "piece-action-stale-from") {
     return proposeDropStaleArrow(message, item);
@@ -460,6 +480,55 @@ function shortHash(input: string): string {
   return Math.abs(h).toString(36).slice(0, 6);
 }
 
+// Bare-square coverage proposer. Runs at the half-move level (no specific
+// item). When the validator reports "square X appears in text but not in any
+// preview", find the text segment that mentions X in its `original` or
+// `text`, and propose promoting it to a square-reference preview that
+// highlights X. Returns the segment index alongside the fix so the apply
+// script knows which segment to convert.
+function proposeBareSquareFix(
+  message: string,
+  annotation: HalfMoveAnnotation,
+  playedMove: HalfMove | null,
+  gameId: number,
+  half: string
+): { segmentIndex: number; fix: ProposedFix } | null {
+  if (!playedMove?.fenAfter) return null;
+  const match = message.match(/square "([a-h][1-8])" appears/);
+  if (!match) return null;
+  const square = match[1];
+  const segments = annotation.segments;
+  // Find the first text segment whose original or text mentions the square
+  // as a stand-alone token. Prefer text segments over previews so we don't
+  // overwrite an existing visualization.
+  const squareRegex = new RegExp(`\\b${square}\\b`);
+  let segIdx = -1;
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i];
+    if (seg.type !== "text") continue;
+    if (squareRegex.test(seg.original) || squareRegex.test(seg.text)) {
+      segIdx = i;
+      break;
+    }
+  }
+  if (segIdx === -1) return null;
+
+  return {
+    segmentIndex: segIdx,
+    fix: {
+      fen: playedMove.fenAfter,
+      highlights: [square],
+      arrows: [],
+      title: `${square} (named in prose)`,
+      description: `The prose names ${square} as a key square in this position.`,
+      category: "square-reference",
+      rationale: `promote text segment to a square-reference preview highlighting ${square}`,
+      promoteFromText: true,
+      proposedItemId: `game-${String(gameId).padStart(2, "0")}-${half}-square-reference-${segIdx + 1}`,
+    },
+  };
+}
+
 function buildBugForIssue(
   game: Game,
   ann: GameAnnotations,
@@ -483,16 +552,34 @@ function buildBugForIssue(
   const bugClass = classify(issue.message);
   const prose: string[] = playedMove?.explanation?.source?.paragraphs ?? [];
   const current = extractSnapshot(item);
-  const proposed = item
+  let proposed = item
     ? proposeFix(bugClass, issue.message, item, playedMove, prose, game)
     : null;
 
+  // Bare-square coverage runs at the half-move level (no item index) and
+  // returns a segment-promotion proposal that the apply script handles
+  // specially.
+  let resolvedSegmentIndex: number | null = issue.segment ?? null;
+  if (!proposed && bugClass === "san-square-coverage" && annotation) {
+    const bareSquare = proposeBareSquareFix(
+      issue.message,
+      annotation,
+      playedMove,
+      game.id,
+      issue.half
+    );
+    if (bareSquare) {
+      proposed = bareSquare.fix;
+      resolvedSegmentIndex = bareSquare.segmentIndex;
+    }
+  }
+
   return {
-    id: `g${game.id}-${issue.half}-${issue.segment ?? "x"}-${issue.item ?? "x"}-${shortHash(issue.message)}`,
+    id: `g${game.id}-${issue.half}-${resolvedSegmentIndex ?? "x"}-${issue.item ?? "x"}-${shortHash(issue.message)}`,
     gameId: game.id,
     half: issue.half,
     san: playedMove?.san ?? null,
-    segmentIndex: issue.segment ?? null,
+    segmentIndex: resolvedSegmentIndex,
     itemIndex: issue.item ?? null,
     bugClass,
     severity: issue.level,

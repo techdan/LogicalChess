@@ -397,6 +397,47 @@ function previewVisualizesSquare(item: PreviewItem, square: string): boolean {
   return false;
 }
 
+// Per §8/§9: one teaching idea per sentence, one preview per teaching idea.
+// Detect compound-modernized text in a preview that joins two distinct board
+// claims with a contrast connector. The fix is to split the modernization
+// into two sentences and emit two separate previews. Warn-only because the
+// fix requires prose rewriting plus a new preview, which is beyond
+// auto-proposal scope.
+const CONTRAST_CONNECTOR_REGEX =
+  /(?:;\s+|,\s+(?:but|while|whereas|although|yet|though)\s+)/i;
+
+function hasChessReference(text: string): boolean {
+  return /\b[a-h][1-8]\b/.test(text) || /\b(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8])\b/.test(text);
+}
+
+function validateCompoundPreviewText(
+  segment: AnnotationSegment,
+  half: string,
+  segmentIndex: number
+): Issue[] {
+  const issues: Issue[] = [];
+  if (segment.type !== "preview") return issues;
+  const text = (segment.text ?? "").trim();
+  if (!text) return issues;
+
+  const match = text.match(CONTRAST_CONNECTOR_REGEX);
+  if (!match || match.index === undefined) return issues;
+
+  const left = text.slice(0, match.index);
+  const right = text.slice(match.index + match[0].length);
+  if (!hasChessReference(left) || !hasChessReference(right)) return issues;
+
+  issues.push({
+    level: "warn",
+    half,
+    segment: segmentIndex,
+    message:
+      `preview text joins two board ideas with "${match[0].trim()}"; ` +
+      `per §8/§9, modernize as two sentences and emit two separate previews`,
+  });
+  return issues;
+}
+
 function validateInPreviewClaimCoverage(
   segment: AnnotationSegment,
   half: string,
@@ -1135,6 +1176,7 @@ function validateHalfMoveAnnotation(
       issues.push(...validateAttackerCount(seg, half, i));
       issues.push(...validateVariationChain(seg, half, i, playedMove));
       issues.push(...validateInPreviewClaimCoverage(seg, half, i, playedMove));
+      issues.push(...validateCompoundPreviewText(seg, half, i));
       for (let j = 0; j < seg.preview.items.length; j++) {
         issues.push(...validatePreviewItem(seg.preview.items[j], half, i, j));
       }

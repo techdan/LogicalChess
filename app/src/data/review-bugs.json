@@ -1,5 +1,117 @@
 {
-  "generatedAt": "2026-05-21T06:34:04.941Z",
-  "totalBugs": 0,
-  "classes": []
+  "generatedAt": "2026-05-21T06:43:44.683Z",
+  "totalBugs": 3,
+  "classes": [
+    {
+      "id": "compound-preview-text",
+      "label": "Preview joins two board ideas",
+      "description": "A preview segment's modernized text joins two distinct board ideas with `while`, `whereas`, `; `, `, but `, etc. Per §8/§9 each idea should be its own preview.",
+      "fixRecipe": "Split the modernization into two sentences and emit two separate preview segments, each with its own visualization. Manual edit — no auto-fix.",
+      "bugs": [
+        {
+          "id": "g2-2w-2-x-2dpf8k",
+          "gameId": 2,
+          "half": "2w",
+          "san": "Nf3",
+          "segmentIndex": 2,
+          "itemIndex": null,
+          "bugClass": "compound-preview-text",
+          "severity": "warn",
+          "validatorMessage": "preview text joins two board ideas with \", but\"; per §8/§9, modernize as two sentences and emit two separate previews",
+          "prose": [
+            "This is superior to such developing moves as 2 N c3 or 2 B c4, which are less energetic. The g1-knight comes into play *with attack,* which cuts down the choice of reply.",
+            "Black must defend his pawn with 2...N c6 or 2...d6 or he may decide to counterattack by 2...N f6.",
+            "Whatever his answer, he cannot dawdle. *He must do something to meet White’s threat.*"
+          ],
+          "current": {
+            "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+            "highlights": [
+              "b1",
+              "c3",
+              "e5"
+            ],
+            "arrows": [
+              {
+                "from": "b1",
+                "to": "c3"
+              }
+            ],
+            "title": "2.Nc3 (Knight to c3)",
+            "description": "A developing move, but it does not attack the e5 pawn.",
+            "category": "alternative-move"
+          },
+          "proposed": null,
+          "needsHumanCall": true
+        },
+        {
+          "id": "g2-2w-3-x-2dpf8k",
+          "gameId": 2,
+          "half": "2w",
+          "san": "Nf3",
+          "segmentIndex": 3,
+          "itemIndex": null,
+          "bugClass": "compound-preview-text",
+          "severity": "warn",
+          "validatorMessage": "preview text joins two board ideas with \", but\"; per §8/§9, modernize as two sentences and emit two separate previews",
+          "prose": [
+            "This is superior to such developing moves as 2 N c3 or 2 B c4, which are less energetic. The g1-knight comes into play *with attack,* which cuts down the choice of reply.",
+            "Black must defend his pawn with 2...N c6 or 2...d6 or he may decide to counterattack by 2...N f6.",
+            "Whatever his answer, he cannot dawdle. *He must do something to meet White’s threat.*"
+          ],
+          "current": {
+            "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+            "highlights": [
+              "f1",
+              "c4"
+            ],
+            "arrows": [
+              {
+                "from": "f1",
+                "to": "c4"
+              }
+            ],
+            "title": "2.Bc4 (Bishop to c4)",
+            "description": "Also developing, but less forcing than Nf3 because Black can choose more freely.",
+            "category": "alternative-move"
+          },
+          "proposed": null,
+          "needsHumanCall": true
+        },
+        {
+          "id": "g2-17w-1-x-2dpf8k",
+          "gameId": 2,
+          "half": "17w",
+          "san": "Resigns",
+          "segmentIndex": 1,
+          "itemIndex": null,
+          "bugClass": "compound-preview-text",
+          "severity": "warn",
+          "validatorMessage": "preview text joins two board ideas with \", but\"; per §8/§9, modernize as two sentences and emit two separate previews",
+          "prose": [
+            "There is no defence that will postpone the mate for long:",
+            "If 17 g3, then Black continues 17...R h8 18 f3 B xe3+ 19 Q xe3 (or 19 R f2 Q h1#) 19...Q xg3#.",
+            "Or if 17 f3, guarding the g-pawn with his queen, then 17...B xe3 + 18 R f2 Q xg2# is mate. Strange that White, who feared the pin so much, should perish by the pin!"
+          ],
+          "current": {
+            "fen": "rnb1k1r1/ppp2p2/1b1p4/3Pp3/4P3/2PBB1Pq/PP2QP2/RN3RK1 b q - 0 17",
+            "highlights": [
+              "g2",
+              "g3"
+            ],
+            "arrows": [
+              {
+                "from": "g2",
+                "to": "g3"
+              }
+            ],
+            "title": "17.g3",
+            "description": "White's pawn moves to g3.",
+            "category": "variation-step"
+          },
+          "proposed": null,
+          "needsHumanCall": true
+        }
+      ]
+    }
+  ]
 }

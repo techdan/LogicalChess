@@ -343,7 +343,10 @@ function BugCard({
 
 type FilterMode = "open" | "auto" | "decided" | "skim" | "all";
 
-const SKIM_CLASS_IDS = new Set(["san-square-coverage"]);
+// Classes that always belong in the "skim" bucket even when a proposed fix
+// is available. Currently empty — `san-square-coverage` used to live here
+// but now has a real auto-proposer (text-segment promotion).
+const SKIM_CLASS_IDS = new Set<string>();
 
 function bucketFor(
   bug: ReviewBug,

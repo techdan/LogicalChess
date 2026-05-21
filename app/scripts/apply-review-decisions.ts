@@ -35,6 +35,8 @@ interface BoardSnapshot {
 
 interface ProposedFix extends BoardSnapshot {
   rationale: string;
+  promoteFromText?: boolean;
+  proposedItemId?: string;
 }
 
 interface ReviewBug {
@@ -112,7 +114,39 @@ function applyProposed(annotation: GameAnnotations, bug: ReviewBug): boolean {
   if (!halfMoveAnn) return false;
 
   const segment = halfMoveAnn.segments[bug.segmentIndex];
-  if (!segment || segment.type !== "preview") return false;
+  if (!segment) return false;
+
+  // Promotion: convert a text segment into a preview by attaching the
+  // proposed item. Used by the bare-square coverage proposer.
+  if (bug.proposed.promoteFromText) {
+    if (segment.type !== "text") return false;
+    const promoted = {
+      type: "preview" as const,
+      original: segment.original,
+      text: segment.text,
+      ...(segment.newParagraph ? { newParagraph: segment.newParagraph } : {}),
+      ...(segment.notationGloss ? { notationGloss: segment.notationGloss } : {}),
+      ...(segment.sourceRefs ? { sourceRefs: segment.sourceRefs } : {}),
+      preview: {
+        mode: "single" as const,
+        items: [
+          {
+            id: bug.proposed.proposedItemId ?? `auto-${Date.now()}`,
+            category: bug.proposed.category,
+            title: bug.proposed.title,
+            description: bug.proposed.description,
+            fen: bug.proposed.fen,
+            highlights: bug.proposed.highlights,
+            arrows: bug.proposed.arrows,
+          },
+        ],
+      },
+    } as typeof segment & { type: "preview" };
+    halfMoveAnn.segments[bug.segmentIndex] = promoted as unknown as typeof segment;
+    return true;
+  }
+
+  if (segment.type !== "preview") return false;
   // Segment-level issues (no item index from the validator) target item 0,
   // matching how build-review-data.ts resolves the snapshot.
   const itemIndex = bug.itemIndex ?? 0;

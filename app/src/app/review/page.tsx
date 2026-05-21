@@ -27,6 +27,9 @@ interface ReviewBug {
   severity: "error" | "warn";
   validatorMessage: string;
   prose: string[];
+  segmentText: string | null;
+  segmentOriginal: string | null;
+  segmentType: "text" | "preview" | null;
   current: BoardSnapshot | null;
   proposed: ProposedFix | null;
   needsHumanCall: boolean;
@@ -246,6 +249,27 @@ function BugCard({
       <p className="font-mono text-xs leading-relaxed text-slate-700">
         {bug.validatorMessage}
       </p>
+
+      {bug.segmentText || bug.segmentOriginal ? (
+        <div className="space-y-1 rounded border border-slate-200 bg-slate-50 p-2 text-xs">
+          <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+            Current annotation (segment {bug.segmentIndex ?? "?"}
+            {bug.segmentType ? `, ${bug.segmentType}` : ""})
+          </div>
+          {bug.segmentText ? (
+            <div>
+              <span className="font-semibold text-slate-700">Modern:</span>{" "}
+              <span className="text-slate-900">{bug.segmentText}</span>
+            </div>
+          ) : null}
+          {bug.segmentOriginal ? (
+            <div>
+              <span className="font-semibold text-slate-700">Original:</span>{" "}
+              <span className="text-slate-600">{bug.segmentOriginal}</span>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       {bug.prose.length > 0 ? (
         <details className="text-xs">

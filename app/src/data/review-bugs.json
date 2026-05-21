@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-05-21T06:43:44.683Z",
+  "generatedAt": "2026-05-21T06:48:50.474Z",
   "totalBugs": 3,
   "classes": [
     {
@@ -23,6 +23,9 @@
             "Black must defend his pawn with 2...N c6 or 2...d6 or he may decide to counterattack by 2...N f6.",
             "Whatever his answer, he cannot dawdle. *He must do something to meet White’s threat.*"
           ],
+          "segmentText": "2.Nc3 develops a knight, but it does not attack Black's e5 pawn.",
+          "segmentOriginal": "This is stronger than 2.Nc3, which develops but does not pressure e5.",
+          "segmentType": "preview",
           "current": {
             "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
             "highlights": [
@@ -58,6 +61,9 @@
             "Black must defend his pawn with 2...N c6 or 2...d6 or he may decide to counterattack by 2...N f6.",
             "Whatever his answer, he cannot dawdle. *He must do something to meet White’s threat.*"
           ],
+          "segmentText": "2.Bc4 develops a bishop, but Black has more freedom than after Nf3.",
+          "segmentOriginal": "It is also stronger than 2.Bc4, which is less forcing.",
+          "segmentType": "preview",
           "current": {
             "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
             "highlights": [
@@ -92,6 +98,9 @@
             "If 17 g3, then Black continues 17...R h8 18 f3 B xe3+ 19 Q xe3 (or 19 R f2 Q h1#) 19...Q xg3#.",
             "Or if 17 f3, guarding the g-pawn with his queen, then 17...B xe3 + 18 R f2 Q xg2# is mate. Strange that White, who feared the pin so much, should perish by the pin!"
           ],
+          "segmentText": "One defensive try is 17.g3, but Black brings the rook to h8 and mates on g3.",
+          "segmentOriginal": "If 17.g3, then 17...Rh8 18.f3 Bxe3+ 19.Qxe3 Qxg3#.",
+          "segmentType": "preview",
           "current": {
             "fen": "rnb1k1r1/ppp2p2/1b1p4/3Pp3/4P3/2PBB1Pq/PP2QP2/RN3RK1 b q - 0 17",
             "highlights": [

@@ -70,6 +70,13 @@ interface ReviewBug {
   severity: "error" | "warn";
   validatorMessage: string;
   prose: string[];
+  // The segment's modernized text + source-original text as it appears in
+  // the explanation panel today. Critical context for any review decision —
+  // especially compound-preview-text bugs where the prose itself is what
+  // needs splitting.
+  segmentText: string | null;
+  segmentOriginal: string | null;
+  segmentType: "text" | "preview" | null;
   current: BoardSnapshot | null;
   proposed: ProposedFix | null;
   needsHumanCall: boolean;
@@ -574,6 +581,12 @@ function buildBugForIssue(
     }
   }
 
+  // Look up the (possibly resolved) segment for display context.
+  const displaySegment =
+    resolvedSegmentIndex !== null && annotation
+      ? annotation.segments[resolvedSegmentIndex] ?? null
+      : null;
+
   return {
     id: `g${game.id}-${issue.half}-${resolvedSegmentIndex ?? "x"}-${issue.item ?? "x"}-${shortHash(issue.message)}`,
     gameId: game.id,
@@ -585,6 +598,9 @@ function buildBugForIssue(
     severity: issue.level,
     validatorMessage: issue.message,
     prose,
+    segmentText: displaySegment?.text ?? null,
+    segmentOriginal: displaySegment?.original ?? null,
+    segmentType: displaySegment?.type ?? null,
     current,
     proposed,
     needsHumanCall: proposed === null && bugClass !== "san-square-coverage",

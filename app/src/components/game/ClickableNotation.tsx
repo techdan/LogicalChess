@@ -1,5 +1,6 @@
 "use client";
 
+import { Layers } from "lucide-react";
 import { usePreviewBoard } from "@/context/PreviewBoardContext";
 import { useTheme } from "@/context/ThemeContext";
 import { PreviewPayload } from "@/types/game";
@@ -50,6 +51,8 @@ export function ClickableNotation({
       : null);
 
   const isActive = isPreviewGroupOpen(resolvedPreviewId);
+  const itemCount = resolvedPreview?.items.length ?? 0;
+  const isStack = itemCount > 1;
 
   const themeClasses =
     colorTheme === "orange"
@@ -77,9 +80,17 @@ export function ClickableNotation({
     <button
       type="button"
       onClick={handleClick}
+      title={isStack ? `${itemCount} boards in this sequence` : undefined}
+      aria-label={isStack ? `${triggerText ?? caption} (sequence of ${itemCount} boards)` : undefined}
       className={`inline cursor-pointer text-left underline decoration-dotted underline-offset-4 transition-all rounded px-0.5 -mx-0.5 ${themeClasses}`}
     >
       {children}
+      {isStack && (
+        <Layers
+          aria-hidden="true"
+          className="ml-1 inline-block h-3 w-3 align-[-1px] opacity-75"
+        />
+      )}
     </button>
   );
 }

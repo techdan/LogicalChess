@@ -94,52 +94,59 @@ interface PreviewItem {
 
 ## 3. Per-Half-Move Structural Rule
 
-Every half-move's `segments` array begins with **the played move as preview #1**.
+Each half-move's `segments` array begins with whichever segment matches the
+first beat of the prose — a plain `text` segment for the intro sentence, or a
+`preview` segment when the very first sentence already makes a board claim.
 
-- `original`: the SAN as the book renders it (e.g., `2 Nf3`).
-- `text`: the modernized intro sentence the book uses for this move, with the move label removed. If there is no distinct explanatory sentence, use `""`; do not use a stock `1.d4.`-style placeholder.
-- `notationGloss`: derived from `getHalfMoveGloss(move)` in `app/src/lib/chessNotation.ts` — never reinvent it.
-- `preview`: `mode: "single"`, one item with `category: "played-move"`, `fen` = position after the move, `arrows` = `[{ from, to }]`, `highlights` = `[from, to]` plus check/checkmate-relevant squares.
-- `sourceRefs`: the exact explanatory source span that should be clickable in `Original`. If the book's move heading is not in `explanation.source.paragraphs`, point at the first explanatory sentence for that move.
+**There is no longer a mandatory played-move preview.** The main board already
+renders the position after the played move with the from/to squares
+highlighted, so a duplicate replay preview added nothing the reader could not
+already see. The `played-move` category is retired and the validator errors on
+any item that still uses it.
 
-Why: gives every half-move a uniform "step through the game" reading mode regardless of how rich the rest of the annotation is. The reader can always click move #1 and see the board, even if the rest of the paragraph is purely verbal.
+What this means in practice:
 
-For castling, capture, promotion, and check the gloss handles the wording; do not duplicate it in `text`. The explanation panel header already shows the played move, so `text` must never begin by repeating the played SAN (`1.e4`, `1...e5`, etc.).
+- A move whose prose is "This develops the bishop and clears the way to
+  castle" becomes a `text` segment (no preview). The reader sees the move on
+  the main board.
+- A move whose prose opens with a board claim — "Bc4 attacks f7 along the
+  diagonal" — becomes a `preview` segment of category `piece-action`,
+  anchored on the claim phrase.
+- The explanation panel header already shows the played move; `text` must
+  never begin by repeating the played SAN (`1.e4`, `1...e5`, etc.).
 
-The played-move preview is only a replay anchor. Do not attach the move's main teaching reason to it when that reason needs a different visual. Evaluation lead-ins such as "best move", "strongest developing move", or "logical move" usually stay as `text`; the concrete reason gets its own preview. If `4.c3` is explained as supporting `d4`, segment #1 shows `c2->c3`, and a later `plan` or `variation-step` preview shows the `d4` advance. If `3...Bc5` is explained by the bishop's diagonal toward `f2`, segment #1 shows `f8->c5`, and a later `piece-action`/`geometric-line` preview shows `c5->f2`.
+For castling, capture, promotion, and check, the panel header's gloss handles
+the wording. Do not duplicate it in `text`.
+
+Evaluation lead-ins such as "best move", "strongest developing move", or
+"logical move" stay as plain `text`. The concrete board reason — the support,
+the attack, the diagonal, the planned advance — becomes its own preview
+segment of the matching category.
 
 ---
 
-## 4. The 12-Category Taxonomy
+## 4. The 11-Category Taxonomy
 
 Every `PreviewItem` carries one of these `category` values. The category determines the visual idiom and lets the validator check that the right thing is being shown.
 
 ```ts
 type PreviewCategory =
-  | "played-move"          // 1
-  | "san-reference"        // 2
-  | "square-reference"     // 3
-  | "piece-action"         // 4
-  | "geometric-line"       // 5
-  | "plan"                 // 6
-  | "alternative-move"     // 7  (typical stack member)
-  | "variation-step"       // 8  (typical stack member)
-  | "tactical-motif"       // 9
-  | "weakness-map"         // 10
-  | "counterfactual"       // 11
-  | "comparative-diagram"; // 12
+  | "san-reference"        // 1
+  | "square-reference"     // 2
+  | "piece-action"         // 3
+  | "geometric-line"       // 4
+  | "plan"                 // 5
+  | "alternative-move"     // 6  (typical stack member)
+  | "variation-step"       // 7  (typical stack member)
+  | "tactical-motif"       // 8
+  | "weakness-map"         // 9
+  | "counterfactual"       // 10
+  | "comparative-diagram"; // 11
 ```
 
-The 12 categories below. Each one has: a one-line definition, the trigger phrase shape, the FEN to use, the visual idiom, and a real Game 1 example.
+The 11 categories below. Each one has: a one-line definition, the trigger phrase shape, the FEN to use, the visual idiom, and a real Game 1 example. (The retired `played-move` category lived here before Phase 2; see §3.)
 
-### (1) `played-move` — the move the book is currently explaining
-
-- **Trigger:** every half-move, automatically (see §3).
-- **FEN:** position after the move.
-- **Idiom:** `arrows: [{ from, to }]`, both squares highlighted; add `+` and `#` square highlights as appropriate.
-- **Example (1.e4):** title `"1.e4 (Pawn to e4)"`, arrows `e2→e4`, highlights `[e2, e4]`.
-
-### (2) `san-reference` — a SAN token in the prose that is not the played move
+### (1) `san-reference` — a SAN token in the prose that is not the played move
 
 A move number + SAN written in the explanation: `2 d4`, `2...f6`, `Nxe5`, `Qxe4+`.
 
@@ -148,33 +155,37 @@ A move number + SAN written in the explanation: `2 d4`, `2...f6`, `Nxe5`, `Qxe4+
 - **Stack membership:** if there are ≥ 3 consecutive SAN tokens forming a single line ("13 Nxe4 Qxe4 14 Re1"), this becomes a `variation-step` stack instead (see §10).
 - **Example (Game 1, move 1 white):** `"His next move, if he is allowed, will be 2 d4."` → category `san-reference`, FEN after the explicitly named 2.d4 idea, with no invented Black move.
 
-### (3) `square-reference` — a bare square or set of squares with no SAN
+### (2) `square-reference` — a bare square or set of squares with no SAN
 
-`c5, d5, e5 and f5`, `the g3-square`, `attack on f7`, `guard h2`.
+`c5, d5, e5 and f5`, `the g3-square`, `attack on f7`, `guard h2`, `the c8-bishop`, `7 a4 move`.
 
 - **FEN:** current game FEN (the position after the move being explained).
 - **Idiom:** highlight the named squares. No arrows unless a directional claim is being made (then promote to `piece-action`).
+- **Default-on rule.** When the prose names a square (`h2`, `c8`, `a4`) and that square is not already covered by another preview, add a `square-reference` preview that simply highlights the named square (plus any companion square the prose pairs it with). This applies even when the square reference is part of a passive SAN-shaped reference ("White's 7 a4 move") that doesn't otherwise become a `san-reference` preview — the goal is that no named square is left without a clickable visualization.
 - **Example (Game 1, move 1 white):** `"Two center pawns control four key squares: c5, d5, e5, and f5."` → highlights `[c5, d5, e5, f5, d4, e4]`.
+- **Example (Game 1, move 16 white):** `"To guard h2"` → highlight `[h2, f3]` (the guarded square plus the defender).
 
-### (4) `piece-action` — a piece on a square doing something to a target
+### (3) `piece-action` — a piece on a square doing something to a target
 
 "Bishop on c4 attacks f7," "the c3 pawn takes the knight's natural developing square," "the f3 knight controls e5 and d4."
 
 - **FEN:** current game FEN.
 - **Idiom:** highlight the actor's square; one arrow per (actor → target). Multiple attackers → multiple arrows converging on target.
+- **Never include the played move's own arrow.** The arrow `e2→e4` inside a piece-action preview about what `1.e4` frees is redundant — the main board already shows the move. Show only the consequences (`d1→h5`, `f1→c4`). The validator (check 1) errors when an arrow's `from` square is empty, which is the usual symptom.
+- **For "N attackers on X" prose, all N must be drawn.** If the prose says "Black attacks the g-pawn three times," the preview must have three arrows converging on the target. Use the actual attackers from the position (`chess.attackers(target, color)`), not the named pieces — the prose often names pieces implicitly and the model can pick the wrong ones.
 - **Distinct from `tactical-motif`:** a piece-action is just "X presses Y." If the claim is "this is a pin / fork / skewer" by name, use `tactical-motif`.
 - **Example (Game 1, move 4 white):** `"the c4 bishop attacks f7 along the diagonal"` → highlight `c4`, arrow `c4→f7`.
 
-### (5) `geometric-line` — diagonal, file, or rank as a geometric fact
+### (4) `geometric-line` — diagonal, file, or rank as a geometric fact
 
 "The f1-bishop can reach a6 in one move," "the long diagonal," "the open g-file."
 
-- **FEN:** current game FEN (or `played-move` FEN for the half-move).
+- **FEN:** current game FEN (= position after the move being explained).
 - **Idiom:** one arrow tracing the line from the piece to the far end of the relevant ray; highlight intermediate squares only if the text names them.
 - **Distinct from `piece-action`:** geometric-line teaches *range*. Piece-action teaches *target*.
 - **Example (Game 1, move 2 white):** `"the f1-bishop can reach all the way to a6"` → arrow `f1→a6`.
 
-### (6) `plan` — a stated future intention with a named target square
+### (5) `plan` — a stated future intention with a named target square
 
 "Bring the queen to b3," "swing the rook to the h-file," "push d4 to build a strong center."
 
@@ -183,7 +194,7 @@ A move number + SAN written in the explanation: `2 d4`, `2...f6`, `Nxe5`, `Qxe4+
 - **Hypothetical legality:** if the plan is not legal immediately (e.g., the path is blocked or it's not the side's turn), still show the arrow on the current FEN. If the plan is two plies away, do **not** invent the opponent's move; the arrow alone is enough.
 - **Example (Game 1, move 1 white):** `"If Black lets him, White will play 2.d4 next."` is borderline — when the plan is itself stated as an SAN move, prefer `san-reference`. Reserve `plan` for prose plans without a SAN.
 
-### (7) `alternative-move` — one of several candidate moves the book lists
+### (6) `alternative-move` — one of several candidate moves the book lists
 
 Used inside a `stack` segment when the book enumerates options: `2...f6; 2...Qf6; 2...Qe7; 2...Bd6; 2...d6; and 2...Nc6`.
 
@@ -191,7 +202,7 @@ Used inside a `stack` segment when the book enumerates options: `2...f6; 2...Qf6
 - **Idiom:** title `"<SAN> (gloss)"`; one arrow `from→to`; highlight destination square.
 - **Stack rule (see §10):** any list of ≥ 3 candidate moves → `mode: "stack"`. A single mentioned alternative ("instead 2 d3 would be passive") → `mode: "single"` with category still `alternative-move`.
 
-### (8) `variation-step` — one ply inside a multi-ply variation the book walks through
+### (7) `variation-step` — one ply inside a multi-ply variation the book walks through
 
 For lines like `13 Nxe4 Qxe4 14 Re1, and the pin wins the queen` — each ply is one stack item.
 
@@ -199,7 +210,7 @@ For lines like `13 Nxe4 Qxe4 14 Re1, and the pin wins the queen` — each ply is
 - **Idiom:** title `"<SAN> (gloss)"`; arrow `from→to`; highlight last-move squares plus any tactical anchor (king square if check; pinned piece for the final pin).
 - **Stack rule:** any variation of ≥ 3 plies → `mode: "stack"`. A ≤ 2-ply tactic ("Nxe4 Re1!") may stay as two `san-reference` items in a stack — judgment call, prefer stack for readability if the plies depend on each other.
 
-### (9) `tactical-motif` — a named tactic
+### (8) `tactical-motif` — a named tactic
 
 Pin, fork, skewer, discovered attack, removal-of-the-guard, overloaded defender, double attack, X-ray, deflection, decoy, zugzwang. The book names these often; the visual idiom should match the motif.
 
@@ -212,7 +223,7 @@ Pin, fork, skewer, discovered attack, removal-of-the-guard, overloaded defender,
 - **Title convention:** lead with the motif name, e.g. `"Re1 pins the queen on e4 to the king on e8"`.
 - **Example (Game 1, move 12 white variation):** the final `Re1` ply of the 12...Nxe4 line is a `tactical-motif` (`category: "tactical-motif"`), not a plain `variation-step`.
 
-### (10) `weakness-map` — squares that lack a defender or form a weak complex
+### (9) `weakness-map` — squares that lack a defender or form a weak complex
 
 "f3 should have a knight defending the king — but it's empty," "the dark squares around the king," "h2 has no guard."
 
@@ -221,7 +232,7 @@ Pin, fork, skewer, discovered attack, removal-of-the-guard, overloaded defender,
 - **Distinct from `piece-action`:** weakness-map is about *absence* — a square that *should* be controlled but isn't. Piece-action is about presence.
 - **Example (Game 1, move 17 black setup):** `"The f3 square is empty - the king's best defender is gone"` → highlight `f3`; optional arrow from `g4` knight showing what's left.
 
-### (11) `counterfactual` — a position the text explicitly describes that isn't reached in the game
+### (10) `counterfactual` — a position the text explicitly describes that isn't reached in the game
 
 "Black's pawn structure after a hypothetical 5...d5 would be weak," "if the bishop were on e2 instead, it could not reach a6."
 
@@ -230,7 +241,7 @@ Pin, fork, skewer, discovered attack, removal-of-the-guard, overloaded defender,
 - **Hard rule:** **never** insert unmentioned moves to make the position reachable. If you can't construct the FEN from the text, drop the segment to plain `text`.
 - **Idiom:** title leads with `"If..."` or `"Hypothetical: ..."` so the reader knows this is not the real game position; otherwise normal arrows/highlights.
 
-### (12) `comparative-diagram` — minimal-board teaching position
+### (11) `comparative-diagram` — minimal-board teaching position
 
 Used only for genuinely abstract claims: "a centered knight attacks 8 squares; an edge knight attacks 4." The book uses these sparingly and so should we.
 
@@ -274,7 +285,6 @@ Castles, promotions, captures, check, and checkmate all flow through `getHalfMov
 
 | Situation | FEN |
 |---|---|
-| `played-move` (every half-move's preview #1) | After the played move. |
 | `san-reference` (other move mentioned in prose) | After the referenced move, replayed from the relevant base position; for future same-side plans, adjust side-to-move rather than inventing a waiting move. |
 | `square-reference`, `piece-action`, `geometric-line`, `weakness-map` | Current game FEN (= after the move being explained). |
 | `plan` | Current game FEN; arrow shows intention; do not advance the position. |
@@ -358,18 +368,18 @@ Ask first: is this passage a sequence (different positions step by step) or a co
 
 Every half-move must satisfy:
 
-1. **Played move preview** (preview #1, category `played-move`).
-2. **Every SAN token** in the original text appears in some segment's `original`, *and* if that token introduces a new position, in a `preview` segment with category `san-reference`, `alternative-move`, `variation-step`, or `tactical-motif`.
-3. **Every explicit square reference** (`[a-h][1-8]`) in the original text appears in some segment's `original`, *and* in a preview segment with category `square-reference`, `piece-action`, `geometric-line`, or `weakness-map` (whichever fits the claim).
-4. **Every named alternative, side line, plan, threat, or tactical motif** discussed in the book is present as a preview segment of the corresponding category. Coverage of book content is non-negotiable — the spec says so.
-5. **Every preview segment** has at least one `sourceRefs` entry once the game file is finished, so the same board preview is available in `Original`.
-6. **Paragraph structure** from `original` is preserved via `newParagraph`.
+1. **Every SAN token** in the original text appears in some segment's `original`, *and* if that token introduces a new position, in a `preview` segment with category `san-reference`, `alternative-move`, `variation-step`, or `tactical-motif`.
+2. **Every explicit square reference** (`[a-h][1-8]`) in the original text appears in some segment's `original`, *and* in a preview segment with category `square-reference`, `piece-action`, `geometric-line`, or `weakness-map` (whichever fits the claim).
+3. **Every named alternative, side line, plan, threat, or tactical motif** discussed in the book is present as a preview segment of the corresponding category. Coverage of book content is non-negotiable — the spec says so.
+4. **Every preview segment** has at least one `sourceRefs` entry once the game file is finished, so the same board preview is available in `Original`.
+5. **Paragraph structure** from `original` is preserved via `newParagraph`.
 
-For the opening section (`opening`), there is no played-move preview. Use previews only for board-specific claims in the introductory text.
+A half-move may have **zero** previews — that is the correct outcome when the prose is purely explanatory and makes no board claim that needs a separate visual. The main board's after-move position is the visual.
 
-For the resignation half-move (SAN `Resigns`), the same coverage rules apply except:
+For the opening section (`opening`), the same rule holds: previews only when the introductory text makes a board-specific claim.
 
-- No `played-move` preview (no move was played).
+For the resignation half-move (SAN `Resigns`):
+
 - The half-move's first preview shows the **main threat** that forced resignation, starting from the FEN after the *last actually played* half-move.
 - If the threat is a line such as `18...Qh3+ 19 Nh2 Qxh2#`, use a stack of `variation-step` items ending in `tactical-motif`; do not draw arrows from future squares that are empty in the current FEN.
 
@@ -379,21 +389,23 @@ For the resignation half-move (SAN `Resigns`), the same coverage rules apply exc
 
 Every generated annotation file must pass `app/scripts/validate-annotation.ts`. It checks:
 
-1. **Schema:** every segment matches `AnnotationSegment`; every preview item matches `PreviewItem`; `category` is one of the 12 values.
+1. **Schema:** every segment matches `AnnotationSegment`; every preview item matches `PreviewItem`; `category` is one of the 11 values (the retired `played-move` value errors).
 2. **FEN legality:** every `fen` loads in `chess.js` without throwing.
 3. **Square validity:** every `highlights` entry and every `arrows.{from,to}` is in `a1..h8`.
 4. **Arrow non-phantom:** for every arrow, at least one endpoint is occupied in the item FEN. This allows after-move arrows whose origin square is empty while still catching arrows drawn entirely through empty future squares.
-5. **Played-move correctness:** for every half-move (except `Resigns`), preview #1 has `category: "played-move"`, FEN equals `move.fenAfter`, and arrow equals `{ from: move.from, to: move.to }`.
-6. **No played-move text duplication:** preview #1 `text` may be explanatory or empty, but it must not begin by repeating the played move label.
-7. **Played-move scope:** preview #1 must not carry extra board claims. The validator warns when its `text` has multiple sentences, names squares other than the move's from/to squares, or uses support/attack/pressure/diagonal language that belongs in a later concept preview. It errors on high-confidence mismatches such as "frees the queen and f1 bishop," "supports the d4 advance," or "points at f2" when those claims are attached to the played-move replay.
-8. **Gloss correctness:** every `notationGloss` on a played-move or SAN-reference segment equals `getHalfMoveGloss(...)` for that move.
-9. **SAN coverage:** every SAN token in the half-move's combined `original` text appears in some segment's `original`, and if it's a position-introducing token, in a preview segment of an SAN-bearing category.
-10. **Square coverage:** every `[a-h][1-8]` in the combined `original` text appears in some segment's `original`.
-11. **Stack-rule sanity:** for every `mode: "stack"`, the items match the trigger (≥ 3 alternatives / ≥ 3 plies / ≥ 2 threats / pairwise comparison). Reject single-item stacks.
-12. **Counterfactual sanity:** every `counterfactual` FEN must round-trip through `new Chess(fen).fen()` and any move referenced in the segment's `text` must be legal in that FEN.
-13. **Source refs:** every preview segment has `sourceRefs`, and every range is valid for the corresponding normalized source paragraph.
-14. **Click-target granularity:** non-`played-move` preview spans should be the smallest useful SAN/square span or compact line. The validator warns when a single preview wraps multiple sentences, most of a paragraph, or a long text span with only one or two chess references.
-15. **Source claim coverage:** high-confidence source phrases such as `with attack`, `frees two pieces`, `supports an advance`, `attacks the e5 pawn`, `seizes an important diagonal`, `pins the queen`, `pinned pawns`, and `the pin wins` should be covered by a non-`played-move` preview `sourceRef`. The validator warns when such a phrase has no non-played preview coverage. Bare-noun pin references with no follow-on object (`fear of a pin`, `submit to the pin`, `ward off a pin`) are treated as rhetorical and do not trigger the warning. The intended fix for a real warning is almost always one of:
+5. **Arrow geometric legality (Phase 1).** For categories whose arrows assert "this piece attacks/controls this square" — `piece-action`, `geometric-line`, `tactical-motif`, `weakness-map`, `counterfactual` — the piece on `from` must legally attack `to` in the item FEN. Knight L-shape, slider rays with blockers honored, pawn diagonals, king adjacency. Errors on mismatch.
+6. **Attacker-count consistency (Phase 1).** When the prose says "attacks N times" or "N attackers/defenders/pieces", the preview's arrows converging on a single target square must equal N. Warns otherwise.
+7. **Counterfactual blocked-line (Phase 1).** Counterfactuals use the same arrow-legality check as #5; a blocked diagonal/file/rank means either the FEN is still the real position (should be the hypothetical) or the arrow is wrong.
+8. **Variation-step chain integrity (Phase 1).** For a `mode: "stack"` of `variation-step` items, replaying each item's arrow on the previous item's FEN must reproduce the item's FEN.
+9. **In-preview claim coverage (Phase 1).** Square-anchored piece references in the segment text or item title/description (`b6 bishop`, `knight on f6`) must appear in `highlights` or `arrows` of at least one item in the preview.
+10. **Gloss correctness:** every `notationGloss` on an SAN-reference segment equals `getHalfMoveGloss(...)` for that move.
+11. **SAN coverage:** every SAN token in the half-move's combined `original` text appears in some segment's `original`, and if it's a position-introducing token, in a preview segment of an SAN-bearing category.
+12. **Square coverage:** every `[a-h][1-8]` in the combined `original` text appears in some segment's `original`.
+13. **Stack-rule sanity:** for every `mode: "stack"`, the items match the trigger (≥ 3 alternatives / ≥ 3 plies / ≥ 2 threats / pairwise comparison). Reject single-item stacks.
+14. **Counterfactual FEN sanity:** every `counterfactual` FEN must round-trip through `new Chess(fen).fen()` and any move referenced in the segment's `text` must be legal in that FEN.
+15. **Source refs:** every preview segment has `sourceRefs`, and every range is valid for the corresponding normalized source paragraph.
+16. **Click-target granularity:** preview spans should be the smallest useful SAN/square span or compact line. The validator warns when a single preview wraps multiple sentences, most of a paragraph, or a long text span with only one or two chess references.
+17. **Source claim coverage:** high-confidence source phrases such as `with attack`, `frees two pieces`, `supports an advance`, `attacks the e5 pawn`, `seizes an important diagonal`, `pins the queen`, `pinned pawns`, and `the pin wins` should be covered by a preview `sourceRef`. The validator warns when such a phrase has no preview coverage. Bare-noun pin references with no follow-on object (`fear of a pin`, `submit to the pin`, `ward off a pin`) are treated as rhetorical and do not trigger the warning. The intended fix for a real warning is almost always one of:
     - **Extend an existing preview's `sourceRef`** to span the claim phrase, not just the SAN/square token. If a `piece-action` preview already shows "Bc4 attacks f7", its `sourceRef` must also cover the words "seizes a valuable diagonal" so the preview lights up on the actual claim, not only on the bare `f7`.
     - **Promote a trailing text segment to a preview.** Sentences like "and the pin wins the queen", "the knight attacks queen and rook", or "Black exploits the pinned pawns" are board claims, not narration. Each becomes a `tactical-motif` preview anchored to that sentence.
 
@@ -407,13 +419,13 @@ In addition to validation, `app/scripts/report-annotation.ts` prints a per-half-
 
 ```
 Move    Segs   Previews   Src   Categories
-1w      4      2          2     played-move, san-reference
-1b      3      1          1     played-move
-2w      8      6          6     played-move, comparative-diagram×2, alternative-move×6 (stack)
+1w      2      1          1     san-reference
+1b      1      0          0
+2w      7      6          6     comparative-diagram×2, alternative-move×6 (stack)
 ...
 ```
 
-Eyeball checks: any half-move with 0 non-played-move previews and >1 paragraph of original text is suspicious. Any half-move with >10 previews is also suspicious — probably over-fragmented. The `Src` column must match the preview count before a game is considered done.
+Eyeball checks: any half-move with 0 previews and >1 paragraph of original text is suspicious — the prose probably has a board claim that wasn't anchored. Any half-move with >10 previews is also suspicious — probably over-fragmented. The `Src` column must match the preview count before a game is considered done.
 
 Run `app/scripts/sync-source-refs.ts <gameNumber>` after generating or editing annotations, then validate and report again.
 
@@ -450,22 +462,17 @@ with newParagraph: true on the first segment of that paragraph (after
 the first paragraph).
 
 RULES
-- Segment #1 of the output is ALWAYS a preview segment whose preview
-  has mode "single" and a single PreviewItem with category "played-move".
-  Use the provided fenAfter and { from, to } for that item.
-  Its "text" must not repeat the move label. Use an explanatory sentence
-  with the move label removed, or "" if the source has no distinct sentence.
-  Do not put the move's deeper reason in this segment when that reason
-  needs another board visual. Split support, attack, pressure, diagonal,
-  target-square, or future-advance claims into later preview segments.
-  Concretely, segment 1's "text" must:
-    - be **one sentence** (no semicolons or periods inside),
-    - mention only the move's from/to squares (never other squares),
-    - avoid the words "attack(s)", "defend(s)", "support(s)", "controls",
-      "pins", "diagonal" — those go in later piece-action / plan /
-      tactical-motif / geometric-line previews.
-  The validator (§11 step 7) catches violations; the prompt should not produce
-  them in the first place.
+- The played move itself does NOT need its own preview. The main board
+  already renders the position after the played move with the from/to
+  squares highlighted. Make a preview only when the prose makes a
+  separate board claim (attack, plan, alternative, variation, weakness,
+  etc.). A half-move with zero previews is valid when the prose is
+  purely explanatory.
+- Segment 1 is whichever segment matches the first beat of the prose.
+  Use a plain "text" segment for the intro sentence; use a "preview"
+  segment only when that first sentence is itself a board claim.
+- Segment 1's "text" must not begin by repeating the played move label
+  (`1.e4`, `1...e5`, etc.); the panel header already shows the move.
 - Every PreviewItem.id MUST follow `game-<NN>-<move><color>-<category>-<index>`
   (e.g. `game-02-13b-variation-step-3`). Do NOT use stack item descriptions or
   any prose as the id. Every PreviewItem.description MUST be a full sentence
@@ -476,7 +483,7 @@ RULES
     "text"     — prose with no clickable concept.
     "preview"  — prose that introduces a board claim.
 - For every "preview" segment, choose ONE of these categories per item:
-  played-move | san-reference | square-reference | piece-action |
+  san-reference | square-reference | piece-action |
   geometric-line | plan | alternative-move | variation-step |
   tactical-motif | weakness-map | counterfactual | comparative-diagram.
 - Use mode "stack" only when:
@@ -500,6 +507,25 @@ RULES
   ("...and the pin wins the queen", "...attacks queen and rook", "Black
   exploits the pinned pawns") are NOT narration — promote them to
   tactical-motif previews.
+- Bare-square coverage:
+    - Every `[a-h][1-8]` square named in the prose that is NOT already covered
+      by another preview must be wrapped in a small `square-reference`
+      preview that highlights it. The preview's `text` and `original` should
+      be the tight clause that names the square (one short sentence, not a
+      paragraph). This applies even when the square reads like a pawn SAN
+      ("White's 7 a4 move") — if you don't make it a `san-reference`,
+      a `square-reference` is the fallback.
+- Piece-action arrow discipline:
+    - In a `piece-action` preview, NEVER include an arrow whose `from`
+      square is the played move's `from` (the move-arrow itself is
+      redundant — the main board shows the move). Show only the
+      consequences: pieces freed, lines opened, targets newly attacked.
+    - When the prose says "attacks the X-pawn three times" (or any
+      "N attackers" / "N defenders" claim), draw exactly N arrows
+      converging on that pawn's square, and pick the arrow sources from
+      `chess.attackers(target, color)` against the post-move FEN. Do not
+      guess the attacker pieces from the prose — the book often leaves
+      the implicit attackers unnamed.
 - Anchor coverage: a preview's `sourceRefs` must cover the **claim phrase**,
   not just the SAN/square token. If you have a `piece-action` for "Bc4
   attacks f7", the range must span "seizes a valuable diagonal" or "attacks
@@ -539,12 +565,12 @@ Return ONLY the JSON array. No prose, no markdown fence. Each item:
     "items": [
       {
         "id": "<gameId>-<moveNumber><color>-<category>-<idx>",
-        "category": "played-move",
+        "category": "piece-action",
         "title": "...",
         "description": "...",
         "fen": "...",
-        "highlights": ["e4","e2"],
-        "arrows": [{ "from": "e2", "to": "e4" }]
+        "highlights": ["c4","f7"],
+        "arrows": [{ "from": "c4", "to": "f7" }]
       }
     ]
   }
@@ -579,28 +605,43 @@ For Game `N`:
 
 3. **Repair + validate**:
    ```bash
-   npx tsx scripts/fix-stack-ids.ts <N>            # repairs malformed PreviewItem.id values
-   npx tsx scripts/fix-stack-descriptions.ts <N>   # rewrites truncated PreviewItem.description fields
-   npx tsx scripts/validate-annotation.ts <N>      # exits non-zero on any error
-   npx tsx scripts/report-annotation.ts <N>        # prints the coverage table
+   npx tsx scripts/fix-stack-ids.ts <N>                 # repairs malformed PreviewItem.id values
+   npx tsx scripts/fix-stack-descriptions.ts <N>        # rewrites truncated PreviewItem.description fields
+   npx tsx scripts/strip-played-move-previews.ts <N>    # drops retired played-move segments
+   npx tsx scripts/validate-annotation.ts <N>           # exits non-zero on any error
+   npx tsx scripts/report-annotation.ts <N>             # prints the coverage table
    ```
 
-   Run the two repair scripts **before** the validator: both bugs are recurring
-   generation artifacts (descriptions truncated to single characters from the
-   word "game"; ids written as concatenated sentence descriptions). The
-   validator now flags either as a warning, so a clean validator output is
-   evidence the repair scripts already ran successfully.
+   Run the three repair scripts **before** the validator: each cleans up a
+   recurring generation artifact (truncated descriptions; ids written as
+   concatenated sentence descriptions; legacy `played-move` segment-1
+   previews). The validator now flags every artifact, so a clean validator
+   output is evidence the repair scripts already ran successfully.
 
-   The acceptance bar is:
-   - 0 errors.
-   - 0 "source claim … is not covered by a non-played preview" warnings.
-     Each one is either an anchor that needs to extend onto the claim phrase
-     or a trailing-sentence conclusion that needs to be promoted to a
-     tactical-motif preview (see §11 step 15).
-   - 0 "id does not match …" or "description is missing or implausibly
-     short" warnings. These mean the repair scripts above were skipped.
-   - The remaining "played-move text…" style warnings (§11 step 7) should
-     drop toward zero as segment 1 gets restricted to the move replay.
+4. **Review surfaced bugs interactively**:
+   ```bash
+   npx tsx scripts/build-review-data.ts                 # writes app/src/data/review-bugs.json
+   # Then open http://localhost:3000/review in a browser.
+   ```
+   The `/review` page groups every validator error and high-signal warning by
+   bug class, shows the offending preview as a board with arrows and
+   highlights, and lets you mark each one as `apply` (use the auto-proposed
+   fix), `skip` (false positive), `hold` (revisit later), or `manual`
+   (describe the fix in the notes field).
+
+   When done, click **Export decisions** in the page header. That downloads a
+   JSON file. Apply it with:
+   ```bash
+   npx tsx scripts/apply-review-decisions.ts <path-to-decisions.json>
+   ```
+   The script writes auto-proposed fixes into the annotation files and prints
+   a manual queue listing the bugs that still need a human-written fix.
+
+   The acceptance bar:
+   - 0 errors after the final pass through `validate-annotation.ts`.
+   - The /review page shows 0 `pending` decisions for the bugs that remain.
+   - `manual` queue entries have been resolved by direct edits to the
+     annotation JSON, with their corresponding sourceRefs preserved.
 
    Two scripts help when triaging:
    - `scripts/inspect-paragraphs.ts <N> <half>` — prints the normalized source
@@ -609,7 +650,25 @@ For Game `N`:
      the `start`/`end` offsets of one or more phrases inside a paragraph. Use
      these when extending a `sourceRef` rather than guessing offsets.
 
-4. **Eyeball Game 1** as the golden file. If a prompt change regenerates Game 1 with surprising diffs, decide: is the prompt now better, or worse? Update the golden file deliberately.
+5. **Eyeball Game 1** as the golden file. If a prompt change regenerates Game 1 with surprising diffs, decide: is the prompt now better, or worse? Update the golden file deliberately.
+
+### The generate → validate → review → fix loop
+
+This is the canonical workflow for any new game (and for cleaning up an
+existing game when the prompt or guide changes):
+
+1. **Generate** — produce `game-NN.annotation.json` per §13.
+2. **Repair** — run the three repair scripts (step 3 above).
+3. **Validate** — run `validate-annotation.ts`. Some errors will surface.
+4. **Review** — build the review data, open `/review`, mark decisions.
+5. **Fix** — run `apply-review-decisions.ts`. Then hand-fix the manual queue.
+6. **Re-validate** — back to step 3 until clean.
+
+The review tool is the safety net for the rare case where the prompt's
+self-validation rules slip. The validator is the strong filter; review is the
+resolution UI. Don't try to make generation handle every edge case
+interactively — keep generation deterministic and let the validate→review
+loop catch what it catches.
 
 ### Re-running Game 1 against this guide
 
@@ -625,24 +684,22 @@ For Game `N`:
 
 These are the patterns to imitate. Field omissions are for brevity; the real JSON has every field per §2.
 
-### 1.e4 (played-move + a san-reference plan)
+### 1.e4 (text intro + a san-reference plan)
+
+The played move itself does not get a preview — the main board renders it.
+Only the prose claim about the planned `2.d4` becomes a preview.
 
 ```json
 [
-  { "type": "preview", "original": "1 e4",
+  { "type": "text", "original": "1 e4",
     "text": "White plants a pawn in the center and opens paths for the queen and bishop.",
-    "notationGloss": "Pawn to e4",
-    "preview": { "mode": "single", "items": [
-      { "category": "played-move", "title": "1.e4 (Pawn to e4)",
-        "fen": "<after 1.e4>", "highlights": ["e2","e4"],
-        "arrows": [{ "from": "e2", "to": "e4" }] }
-    ]}},
+    "notationGloss": "Pawn to e4" },
   { "type": "preview",
     "original": "His next move, if he is allowed, will be 2 d4.",
     "text": "If Black lets him, White will follow with 2.d4 to double up in the center.",
     "notationGloss": "Pawn to d4",
     "preview": { "mode": "single", "items": [
-      { "category": "san-reference", "title": "2.d4 — White's plan to double the center",
+      { "category": "san-reference", "title": "2.d4 - White's plan to double the center",
         "fen": "<after 1.e4 ... 2.d4>", "highlights": ["d2","d4","e4"],
         "arrows": [{ "from": "d2", "to": "d4" }] }
     ]}}

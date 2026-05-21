@@ -478,7 +478,7 @@ function syncHalf(record: HalfRecord, stats: SyncStats) {
       },
     ];
 
-    if (segment.preview.items[0]?.category !== "played-move") {
+    if ((segment.preview.items[0]?.category as string) !== "played-move") {
       markUsed(range, used);
     }
 

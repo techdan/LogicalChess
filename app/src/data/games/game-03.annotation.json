@@ -6,41 +6,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "1.d4",
-            "text": "",
-            "notationGloss": "Pawn to d4",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-1w-played-move-1",
-                  "category": "played-move",
-                  "title": "1.d4 (Pawn to d4)",
-                  "description": "The board after 1.d4.",
-                  "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
-                  "highlights": [
-                    "d2",
-                    "d4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "d2",
-                      "to": "d4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 65
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Modern players consider this to be one of the best opening moves. It is equal in value to ",
             "text": "Modern players consider this to be one of the best opening moves. It is equal in value to ",
@@ -91,41 +56,6 @@
       },
       "black": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "1...d5",
-            "text": "",
-            "notationGloss": "Pawn to d5",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-1b-played-move-1",
-                  "category": "played-move",
-                  "title": "1...d5 (Pawn to d5)",
-                  "description": "The board after 1...d5.",
-                  "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
-                  "highlights": [
-                    "d7",
-                    "d5"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "d7",
-                      "to": "d5"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 18,
-                "end": 65
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "This move and ",
@@ -263,41 +193,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "2.Nf3",
-            "text": "",
-            "notationGloss": "Knight to f3",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-2w-played-move-1",
-                  "category": "played-move",
-                  "title": "2.Nf3 (Knight to f3)",
-                  "description": "The board after 2.Nf3.",
-                  "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq - 1 2",
-                  "highlights": [
-                    "g1",
-                    "f3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g1",
-                      "to": "f3"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 201,
-                "end": 279
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "So great an authority as Emanuel Lasker, World Champion for 27 years, says of this move, “In my practice I have usually found it strongest to post the knights at B3, where they have a magnificent sway.” Here ‘B3’ refers to the squares ",
             "text": "So great an authority as Emanuel Lasker, World Champion for 27 years, says of this move, “In my practice I have usually found it strongest to post the knights at B3, where they have a magnificent sway.” Here ‘B3’ refers to the squares ",
@@ -345,41 +240,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "2...Nf6",
-            "text": "",
-            "notationGloss": "Knight to f6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-2b-played-move-1",
-                  "category": "played-move",
-                  "title": "2...Nf6 (Knight to f6)",
-                  "description": "The board after 2...Nf6.",
-                  "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3",
-                  "highlights": [
-                    "g8",
-                    "f6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g8",
-                      "to": "f6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 85
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Black follows suit in trumps, developing his king’s knight to its most useful square.",
             "text": "Black follows suit in trumps, developing his king’s knight to its most useful square.",
@@ -392,41 +252,6 @@
       "moveNumber": 3,
       "white": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "3.e3",
-            "text": "",
-            "notationGloss": "Pawn to e3",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-3w-played-move-1",
-                  "category": "played-move",
-                  "title": "3.e3 (Pawn to e3)",
-                  "description": "The board after 3.e3.",
-                  "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/4PN2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
-                  "highlights": [
-                    "e2",
-                    "e3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e2",
-                      "to": "e3"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 84
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "Generally, it is dubious strategy to release one bishop while shutting in the other. In this game, White is adopting a system that calls for a storing up of dynamic energy behind the lines, which is released at the right time by an explosion at the key ",
@@ -623,41 +448,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "3...e6",
-            "text": "",
-            "notationGloss": "Pawn to e6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-3b-played-move-1",
-                  "category": "played-move",
-                  "title": "3...e6 (Pawn to e6)",
-                  "description": "The board after 3...e6.",
-                  "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P4/4PN2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
-                  "highlights": [
-                    "e7",
-                    "e6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e7",
-                      "to": "e6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 121
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "This is a routine developing move which serves to maintain the symmetry but has the defect of not crossing White’s plans. Clearly, it was better strategy either to attack White’s pawn-centre by ",
             "text": "This is a routine developing move which serves to maintain the symmetry but has the defect of not crossing White’s plans. Clearly, it was better strategy either to attack White’s pawn-center by ",
@@ -747,41 +537,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "4.Bd3",
-            "text": "",
-            "notationGloss": "Bishop to d3",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-4w-played-move-1",
-                  "category": "played-move",
-                  "title": "4.Bd3 (Bishop to d3)",
-                  "description": "The board after 4.Bd3.",
-                  "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P4/3BPN2/PPP2PPP/RNBQK2R b KQkq - 1 4",
-                  "highlights": [
-                    "f1",
-                    "d3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f1",
-                      "to": "d3"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 23,
-                "end": 175
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Notice the difference! White’s bishop commands a beautiful (and undisputed) diagonal, while Black’s ",
             "text": "Notice the difference! White’s bishop commands a beautiful (and undisputed) diagonal, while Black’s ",
@@ -826,41 +581,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "4...c5",
-            "text": "",
-            "notationGloss": "Pawn to c5",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-4b-played-move-1",
-                  "category": "played-move",
-                  "title": "4...c5 (Pawn to c5)",
-                  "description": "The board after 4...c5.",
-                  "fen": "rnbqkb1r/pp3ppp/4pn2/2pp4/3P4/3BPN2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-                  "highlights": [
-                    "c7",
-                    "c5"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "c7",
-                      "to": "c5"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 0,
-                "end": 88
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Very good! Black strikes at the pawn formation in the centre and gives his queen access to the queenside.",
             "text": "Very good! Black strikes at the pawn formation in the center and gives his queen access to the queenside.",
@@ -879,41 +599,6 @@
       "moveNumber": 5,
       "white": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "5.c3",
-            "text": "",
-            "notationGloss": "Pawn to c3",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-5w-played-move-1",
-                  "category": "played-move",
-                  "title": "5.c3 (Pawn to c3)",
-                  "description": "The board after 5.c3.",
-                  "fen": "rnbqkb1r/pp3ppp/4pn2/2pp4/3P4/2PBPN2/PP3PPP/RNBQK2R b KQkq - 0 5",
-                  "highlights": [
-                    "c2",
-                    "c3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "c2",
-                      "to": "c3"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 43
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "“Move only one or two pawns in the opening!” say all the authorities, but no principle must be followed uncompromisingly.",
@@ -1034,41 +719,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "5...Nc6",
-            "text": "",
-            "notationGloss": "Knight to c6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-5b-played-move-1",
-                  "category": "played-move",
-                  "title": "5...Nc6 (Knight to c6)",
-                  "description": "The board after 5...Nc6.",
-                  "fen": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P4/2PBPN2/PP3PPP/RNBQK2R w KQkq - 1 6",
-                  "highlights": [
-                    "b8",
-                    "c6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "b8",
-                      "to": "c6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 19,
-                "end": 103
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Another good move. The knight comes into play toward the centre, increasing the pressure on the d-pawn.",
             "text": "Another good move. The knight comes into play toward the center, increasing the pressure on the d-pawn.",
@@ -1081,41 +731,6 @@
       "moveNumber": 6,
       "white": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "6.Nbd2",
-            "text": "",
-            "notationGloss": "Knight to d2",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-6w-played-move-1",
-                  "category": "played-move",
-                  "title": "6.Nbd2 (Knight to d2)",
-                  "description": "The board after 6.Nbd2.",
-                  "fen": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQK2R b KQkq - 2 6",
-                  "highlights": [
-                    "b1",
-                    "d2"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "b1",
-                      "to": "d2"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 23,
-                "end": 148
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "An odd-looking sortie. Not only does this knight block the paths of the queen and a bishop, but also the piece itself seems to be doing little good. Yet, an expert would make this move without a moment’s hesitation! For one thing, the knight adds its weight to the pressure on the strategically important ",
@@ -1161,41 +776,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "6...Be7",
-            "text": "",
-            "notationGloss": "Bishop to e7",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-6b-played-move-1",
-                  "category": "played-move",
-                  "title": "6...Be7 (Bishop to e7)",
-                  "description": "The board after 6...Be7.",
-                  "fen": "r1bqk2r/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQK2R w KQkq - 3 7",
-                  "highlights": [
-                    "f8",
-                    "e7"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f8",
-                      "to": "e7"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 161
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Black brings another piece into play (remember that the bishop is doing a job once it leaves the back rank) and prepares to get his king into safety by castling.",
             "text": "Black brings another piece into play (remember that the bishop is doing a job once it leaves the back rank) and prepares to get his king into safety by castling.",
@@ -1209,41 +789,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "7.O-O",
-            "text": "",
-            "notationGloss": "Castle kingside",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-7w-played-move-1",
-                  "category": "played-move",
-                  "title": "7.O-O (Castle kingside)",
-                  "description": "The board after 7.O-O.",
-                  "fen": "r1bqk2r/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQ1RK1 b kq - 4 7",
-                  "highlights": [
-                    "e1",
-                    "g1"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e1",
-                      "to": "g1"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 76
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "The king flees to a less exposed sector, while the rook comes out of hiding.",
             "text": "The king flees to a less exposed sector, while the rook comes out of hiding.",
@@ -1253,41 +798,6 @@
       },
       "black": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "7...c4",
-            "text": "",
-            "notationGloss": "Pawn to c4",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-7b-played-move-1",
-                  "category": "played-move",
-                  "title": "7...c4 (Pawn to c4)",
-                  "description": "The board after 7...c4.",
-                  "fen": "r1bqk2r/pp2bppp/2n1pn2/3p4/2pP4/2PBPN2/PP1N1PPP/R1BQ1RK1 w kq - 0 8",
-                  "highlights": [
-                    "c5",
-                    "c4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "c5",
-                      "to": "c4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 58
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "This is the sort of move instinctively made by a beginner. Its purpose is to chase off an annoying piece from its favourable post. The move is weak because it releases the pressure on White’s centre. Tension must be maintained if Black is to have something to say about affairs in this vital area.",
@@ -1307,41 +817,6 @@
       "moveNumber": 8,
       "white": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "8.Bc2",
-            "text": "",
-            "notationGloss": "Bishop to c2",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-8w-played-move-1",
-                  "category": "played-move",
-                  "title": "8.Bc2 (Bishop to c2)",
-                  "description": "The board after 8.Bc2.",
-                  "fen": "r1bqk2r/pp2bppp/2n1pn2/3p4/2pP4/2P1PN2/PPBN1PPP/R1BQ1RK1 b kq - 1 8",
-                  "highlights": [
-                    "d3",
-                    "c2"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "d3",
-                      "to": "c2"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 109
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "Naturally the bishop retreats, but stays on the diagonal leading to the ",
@@ -1386,41 +861,6 @@
       },
       "black": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "8...b5",
-            "text": "",
-            "notationGloss": "Pawn to b5",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-8b-played-move-1",
-                  "category": "played-move",
-                  "title": "8...b5 (Pawn to b5)",
-                  "description": "The board after 8...b5.",
-                  "fen": "r1bqk2r/p3bppp/2n1pn2/1p1p4/2pP4/2P1PN2/PPBN1PPP/R1BQ1RK1 w kq - 0 9",
-                  "highlights": [
-                    "b7",
-                    "b5"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "b7",
-                      "to": "b5"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 145
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "Primarily to make room at ",
@@ -1469,41 +909,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "9.e4",
-            "text": "",
-            "notationGloss": "Pawn to e4",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-9w-played-move-1",
-                  "category": "played-move",
-                  "title": "9.e4 (Pawn to e4)",
-                  "description": "The board after 9.e4.",
-                  "fen": "r1bqk2r/p3bppp/2n1pn2/1p1p4/2pPP3/2P2N2/PPBN1PPP/R1BQ1RK1 b kq - 0 9",
-                  "highlights": [
-                    "e3",
-                    "e4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e3",
-                      "to": "e4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 29
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "The key move in this opening! It will open up lines for an attack by White’s pent-up pieces.",
             "text": "The key move in this opening! It will open up lines for an attack by White’s pent-up pieces.",
@@ -1513,41 +918,6 @@
       },
       "black": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "9...dxe4",
-            "text": "",
-            "notationGloss": "Pawn takes on e4",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-9b-played-move-1",
-                  "category": "played-move",
-                  "title": "9...dxe4 (Pawn takes on e4)",
-                  "description": "The board after 9...dxe4.",
-                  "fen": "r1bqk2r/p3bppp/2n1pn2/1p6/2pPp3/2P2N2/PPBN1PPP/R1BQ1RK1 w kq - 0 10",
-                  "highlights": [
-                    "d5",
-                    "e4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "d5",
-                      "to": "e4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 178
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "Not an attractive choice for Black, but he cannot have the threat of the ",
@@ -1595,41 +965,6 @@
       "moveNumber": 10,
       "white": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "10.Nxe4",
-            "text": "",
-            "notationGloss": "Knight takes on e4",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-10w-played-move-1",
-                  "category": "played-move",
-                  "title": "10.Nxe4 (Knight takes on e4)",
-                  "description": "The board after 10.Nxe4.",
-                  "fen": "r1bqk2r/p3bppp/2n1pn2/1p6/2pPN3/2P2N2/PPB2PPP/R1BQ1RK1 b kq - 0 10",
-                  "highlights": [
-                    "d2",
-                    "e4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "d2",
-                      "to": "e4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 0,
-                "end": 75
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "With this recapture, White’s pieces that were crouched in the background spring into play.",
@@ -1690,41 +1025,6 @@
       },
       "black": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "10...O-O",
-            "text": "",
-            "notationGloss": "Castle kingside",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-10b-played-move-1",
-                  "category": "played-move",
-                  "title": "10...O-O (Castle kingside)",
-                  "description": "The board after 10...O-O.",
-                  "fen": "r1bq1rk1/p3bppp/2n1pn2/1p6/2pPN3/2P2N2/PPB2PPP/R1BQ1RK1 w - - 1 11",
-                  "highlights": [
-                    "e8",
-                    "g8"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e8",
-                      "to": "g8"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 129,
-                "end": 211
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "It might have been wiser to postpone castling (contrary to usual principles) as White is poised for an attack in that direction. This is another case where the value of a precept is conditioned by circumstances.",
@@ -1787,41 +1087,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "11.Qe2",
-            "text": "",
-            "notationGloss": "Queen to e2",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-11w-played-move-1",
-                  "category": "played-move",
-                  "title": "11.Qe2 (Queen to e2)",
-                  "description": "The board after 11.Qe2.",
-                  "fen": "r1bq1rk1/p3bppp/2n1pn2/1p6/2pPN3/2P2N2/PPB1QPPP/R1B2RK1 b - - 2 11",
-                  "highlights": [
-                    "d1",
-                    "e2"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "d1",
-                      "to": "e2"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 52,
-                "end": 166
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "This developing move also threatens to win a piece. The idea is ",
             "text": "This developing move also threatens to win a piece. The idea is ",
@@ -1873,41 +1138,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "11...Bb7",
-            "text": "",
-            "notationGloss": "Bishop to b7",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-11b-played-move-1",
-                  "category": "played-move",
-                  "title": "11...Bb7 (Bishop to b7)",
-                  "description": "The board after 11...Bb7.",
-                  "fen": "r2q1rk1/pb2bppp/2n1pn2/1p6/2pPN3/2P2N2/PPB1QPPP/R1B2RK1 w - - 3 12",
-                  "highlights": [
-                    "c8",
-                    "b7"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "c8",
-                      "to": "b7"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 55
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Black guards his knight while developing another piece.",
             "text": "Black guards his knight while developing another piece.",
@@ -1920,41 +1150,6 @@
       "moveNumber": 12,
       "white": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "12.Nfg5",
-            "text": "",
-            "notationGloss": "Knight to g5",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-12w-played-move-1",
-                  "category": "played-move",
-                  "title": "12.Nfg5 (Knight to g5)",
-                  "description": "The board after 12.Nfg5.",
-                  "fen": "r2q1rk1/pb2bppp/2n1pn2/1p4N1/2pPN3/2P5/PPB1QPPP/R1B2RK1 b - - 4 12",
-                  "highlights": [
-                    "f3",
-                    "g5"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f3",
-                      "to": "g5"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 169,
-                "end": 266
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "Threatening the deadly ",
@@ -2027,41 +1222,6 @@
       },
       "black": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "12...h6",
-            "text": "",
-            "notationGloss": "Pawn to h6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-12b-played-move-1",
-                  "category": "played-move",
-                  "title": "12...h6 (Pawn to h6)",
-                  "description": "The board after 12...h6.",
-                  "fen": "r2q1rk1/pb2bpp1/2n1pn1p/1p4N1/2pPN3/2P5/PPB1QPPP/R1B2RK1 w - - 0 13",
-                  "highlights": [
-                    "h7",
-                    "h6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "h7",
-                      "to": "h6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 82,
-                "end": 117
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "“Touch the pawns before your king with only infinite delicacy,” says Santasiere. But, alas, it’s too late – Black must disturb the pawn position.",
@@ -2164,41 +1324,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "13.Nxf6+",
-            "text": "",
-            "notationGloss": "Knight takes on f6, check",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-13w-played-move-1",
-                  "category": "played-move",
-                  "title": "13.Nxf6+ (Knight takes on f6, check)",
-                  "description": "The board after 13.Nxf6+.",
-                  "fen": "r2q1rk1/pb2bpp1/2n1pN1p/1p4N1/2pP4/2P5/PPB1QPPP/R1B2RK1 b - - 0 13",
-                  "highlights": [
-                    "e4",
-                    "f6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e4",
-                      "to": "f6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 66
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Destroying the ",
             "text": "Destroying the ",
@@ -2242,41 +1367,6 @@
       },
       "black": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "13...Bxf6",
-            "text": "",
-            "notationGloss": "Bishop takes on f6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-13b-played-move-1",
-                  "category": "played-move",
-                  "title": "13...Bxf6 (Bishop takes on f6)",
-                  "description": "The board after 13...Bxf6.",
-                  "fen": "r2q1rk1/pb3pp1/2n1pb1p/1p4N1/2pP4/2P5/PPB1QPPP/R1B2RK1 w - - 0 14",
-                  "highlights": [
-                    "e7",
-                    "f6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e7",
-                      "to": "f6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 21
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "The alternative ",
@@ -2428,41 +1518,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "14.Qe4",
-            "text": "",
-            "notationGloss": "Queen to e4",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-14w-played-move-1",
-                  "category": "played-move",
-                  "title": "14.Qe4 (Queen to e4)",
-                  "description": "The board after 14.Qe4.",
-                  "fen": "r2q1rk1/pb3pp1/2n1pb1p/1p4N1/2pPQ3/2P5/PPB2PPP/R1B2RK1 b - - 1 14",
-                  "highlights": [
-                    "e2",
-                    "e4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e2",
-                      "to": "e4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 25
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Threatening instant mate.",
             "text": "Threatening instant mate.",
@@ -2472,41 +1527,6 @@
       },
       "black": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "14...g6",
-            "text": "",
-            "notationGloss": "Pawn to g6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-14b-played-move-1",
-                  "category": "played-move",
-                  "title": "14...g6 (Pawn to g6)",
-                  "description": "The board after 14...g6.",
-                  "fen": "r2q1rk1/pb3p2/2n1pbpp/1p4N1/2pPQ3/2P5/PPB2PPP/R1B2RK1 w - - 0 15",
-                  "highlights": [
-                    "g7",
-                    "g6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g7",
-                      "to": "g6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 6,
-                "start": 224,
-                "end": 258
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "Making room for the king’s escape by ",
@@ -2878,41 +1898,6 @@
         "segments": [
           {
             "type": "preview",
-            "original": "15.Nxe6",
-            "text": "",
-            "notationGloss": "Knight takes on e6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-15w-played-move-1",
-                  "category": "played-move",
-                  "title": "15.Nxe6 (Knight takes on e6)",
-                  "description": "The board after 15.Nxe6.",
-                  "fen": "r2q1rk1/pb3p2/2n1Nbpp/1p6/2pPQ3/2P5/PPB2PPP/R1B2RK1 b - - 0 15",
-                  "highlights": [
-                    "g5",
-                    "e6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g5",
-                      "to": "e6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 54
-              }
-            ]
-          },
-          {
-            "type": "preview",
             "original": "The knight captures a pawn and attacks queen and rook.",
             "text": "The knight captures a pawn and forks queen and rook from e6.",
             "newParagraph": true,
@@ -2956,41 +1941,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "15...fxe6",
-            "text": "",
-            "notationGloss": "Pawn takes on e6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-15b-played-move-1",
-                  "category": "played-move",
-                  "title": "15...fxe6 (Pawn takes on e6)",
-                  "description": "The board after 15...fxe6.",
-                  "fen": "r2q1rk1/pb6/2n1pbpp/1p6/2pPQ3/2P5/PPB2PPP/R1B2RK1 w - - 0 16",
-                  "highlights": [
-                    "f7",
-                    "e6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f7",
-                      "to": "e6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 69
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Black must accept the sacrifice or lose rook and pawn for the knight.",
             "text": "Black must accept the sacrifice or lose rook and pawn for the knight.",
@@ -3004,41 +1954,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "16.Qxg6+",
-            "text": "",
-            "notationGloss": "Queen takes on g6, check",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-16w-played-move-1",
-                  "category": "played-move",
-                  "title": "16.Qxg6+ (Queen takes on g6, check)",
-                  "description": "The board after 16.Qxg6+.",
-                  "fen": "r2q1rk1/pb6/2n1pbQp/1p6/2pP4/2P5/PPB2PPP/R1B2RK1 b - - 0 16",
-                  "highlights": [
-                    "e4",
-                    "g6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e4",
-                      "to": "g6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 85
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Stronger than taking the e-pawn, after which Black has four ways to get out of check. Each of these replies might lose, but it is more practical to attack the enemy with blows that leave him little choice of reply.",
             "text": "Stronger than taking the e-pawn, after which Black has four ways to get out of check. Each of these replies might lose, but it is more practical to attack the enemy with blows that leave him little choice of reply.",
@@ -3048,41 +1963,6 @@
       },
       "black": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "16...Bg7",
-            "text": "",
-            "notationGloss": "Bishop to g7",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-16b-played-move-1",
-                  "category": "played-move",
-                  "title": "16...Bg7 (Bishop to g7)",
-                  "description": "The board after 16...Bg7.",
-                  "fen": "r2q1rk1/pb4b1/2n1p1Qp/1p6/2pP4/2P5/PPB2PPP/R1B2RK1 w - - 1 17",
-                  "highlights": [
-                    "f6",
-                    "g7"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f6",
-                      "to": "g7"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 26
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "The only move, since ",
@@ -3138,41 +2018,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "17.Qh7+",
-            "text": "",
-            "notationGloss": "Queen to h7, check",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-17w-played-move-1",
-                  "category": "played-move",
-                  "title": "17.Qh7+ (Queen to h7, check)",
-                  "description": "The board after 17.Qh7+.",
-                  "fen": "r2q1rk1/pb4bQ/2n1p2p/1p6/2pP4/2P5/PPB2PPP/R1B2RK1 b - - 2 17",
-                  "highlights": [
-                    "g6",
-                    "h7"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g6",
-                      "to": "h7"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 150
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "White has other attractive continuations in ",
             "text": "White has other attractive continuations in ",
@@ -3225,41 +2070,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "17...Kf7",
-            "text": "",
-            "notationGloss": "King to f7",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-17b-played-move-1",
-                  "category": "played-move",
-                  "title": "17...Kf7 (King to f7)",
-                  "description": "The board after 17...Kf7.",
-                  "fen": "r2q1r2/pb3kbQ/2n1p2p/1p6/2pP4/2P5/PPB2PPP/R1B2RK1 w - - 3 18",
-                  "highlights": [
-                    "g8",
-                    "f7"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g8",
-                      "to": "f7"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 14
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "The only move.",
             "text": "The only move.",
@@ -3272,41 +2082,6 @@
       "moveNumber": 18,
       "white": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "18.Bg6+",
-            "text": "",
-            "notationGloss": "Bishop to g6, check",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-18w-played-move-1",
-                  "category": "played-move",
-                  "title": "18.Bg6+ (Bishop to g6, check)",
-                  "description": "The board after 18.Bg6+.",
-                  "fen": "r2q1r2/pb3kbQ/2n1p1Bp/1p6/2pP4/2P5/PP3PPP/R1B2RK1 b - - 4 18",
-                  "highlights": [
-                    "c2",
-                    "g6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "c2",
-                      "to": "g6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 77,
-                "end": 112
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "Stronger than ",
@@ -3394,41 +2169,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "18...Kf6",
-            "text": "",
-            "notationGloss": "King to f6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-18b-played-move-1",
-                  "category": "played-move",
-                  "title": "18...Kf6 (King to f6)",
-                  "description": "The board after 18...Kf6.",
-                  "fen": "r2q1r2/pb4bQ/2n1pkBp/1p6/2pP4/2P5/PP3PPP/R1B2RK1 w - - 5 19",
-                  "highlights": [
-                    "f7",
-                    "f6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f7",
-                      "to": "f6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 19
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Certainly not ",
             "text": "Certainly not ",
@@ -3484,41 +2224,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "19.Bh5",
-            "text": "",
-            "notationGloss": "Bishop to h5",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-19w-played-move-1",
-                  "category": "played-move",
-                  "title": "19.Bh5 (Bishop to h5)",
-                  "description": "The board after 19.Bh5.",
-                  "fen": "r2q1r2/pb4bQ/2n1pk1p/1p5B/2pP4/2P5/PP3PPP/R1B2RK1 b - - 6 19",
-                  "highlights": [
-                    "g6",
-                    "h5"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g6",
-                      "to": "h5"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 92
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "White is still angling for ",
             "text": "White is still angling for ",
@@ -3565,41 +2270,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "19...Ne7",
-            "text": "",
-            "notationGloss": "Knight to e7",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-19b-played-move-1",
-                  "category": "played-move",
-                  "title": "19...Ne7 (Knight to e7)",
-                  "description": "The board after 19...Ne7.",
-                  "fen": "r2q1r2/pb2n1bQ/4pk1p/1p5B/2pP4/2P5/PP3PPP/R1B2RK1 w - - 7 20",
-                  "highlights": [
-                    "c6",
-                    "e7"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "c6",
-                      "to": "e7"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 40
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "The only way to prevent the queen check.",
             "text": "The only way to prevent the queen check.",
@@ -3613,41 +2283,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "20.Bxh6",
-            "text": "",
-            "notationGloss": "Bishop takes on h6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-20w-played-move-1",
-                  "category": "played-move",
-                  "title": "20.Bxh6 (Bishop takes on h6)",
-                  "description": "The board after 20.Bxh6.",
-                  "fen": "r2q1r2/pb2n1bQ/4pk1B/1p5B/2pP4/2P5/PP3PPP/R4RK1 b - - 0 20",
-                  "highlights": [
-                    "c1",
-                    "h6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "c1",
-                      "to": "h6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 89,
-                "end": 176
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "White is not playing to pick up stray pawns, but to bring another piece into the attack. The pawn that is added to the collection is incidental to the general scheme of things.",
             "text": "White is not playing to pick up stray pawns, but to bring another piece into the attack. The pawn that is added to the collection is incidental to the general scheme of things.",
@@ -3657,41 +2292,6 @@
       },
       "black": {
         "segments": [
-          {
-            "type": "preview",
-            "original": "20...Rg8",
-            "text": "",
-            "notationGloss": "Rook to g8",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-20b-played-move-1",
-                  "category": "played-move",
-                  "title": "20...Rg8 (Rook to g8)",
-                  "description": "The board after 20...Rg8.",
-                  "fen": "r2q2r1/pb2n1bQ/4pk1B/1p5B/2pP4/2P5/PP3PPP/R4RK1 w - - 1 21",
-                  "highlights": [
-                    "f8",
-                    "g8"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f8",
-                      "to": "g8"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 8,
-                "end": 119
-              }
-            ]
-          },
           {
             "type": "text",
             "original": "To parry the threat of ",
@@ -3798,41 +2398,6 @@
       "white": {
         "segments": [
           {
-            "type": "preview",
-            "original": "21.h4",
-            "text": "",
-            "notationGloss": "Pawn to h4",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-21w-played-move-1",
-                  "category": "played-move",
-                  "title": "21.h4 (Pawn to h4)",
-                  "description": "The board after 21.h4.",
-                  "fen": "r2q2r1/pb2n1bQ/4pk1B/1p5B/2pP3P/2P5/PP3PP1/R4RK1 b - - 0 21",
-                  "highlights": [
-                    "h2",
-                    "h4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "h2",
-                      "to": "h4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 26
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "The new threat is ",
             "text": "The new threat is ",
@@ -3884,41 +2449,6 @@
       "black": {
         "segments": [
           {
-            "type": "preview",
-            "original": "21...Bxh6",
-            "text": "",
-            "notationGloss": "Bishop takes on h6",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-21b-played-move-1",
-                  "category": "played-move",
-                  "title": "21...Bxh6 (Bishop takes on h6)",
-                  "description": "The board after 21...Bxh6.",
-                  "fen": "r2q2r1/pb2n2Q/4pk1b/1p5B/2pP3P/2P5/PP3PP1/R4RK1 w - - 0 22",
-                  "highlights": [
-                    "g7",
-                    "h6"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g7",
-                      "to": "h6"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 63
-              }
-            ]
-          },
-          {
             "type": "text",
             "original": "Loses on the spot, but there was no defence for Black: if ",
             "text": "Loses on the spot, but there was no defense for Black: if ",
@@ -3965,36 +2495,7 @@
     {
       "moveNumber": 22,
       "white": {
-        "segments": [
-          {
-            "type": "preview",
-            "original": "22.Qf7#",
-            "text": "",
-            "notationGloss": "Queen to f7, checkmate",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-03-22w-played-move-1",
-                  "category": "played-move",
-                  "title": "22.Qf7# (Queen to f7, checkmate)",
-                  "description": "The board after 22.Qf7#.",
-                  "fen": "r2q2r1/pb2nQ2/4pk1b/1p5B/2pP3P/2P5/PP3PP1/R4RK1 b - - 1 22",
-                  "highlights": [
-                    "h7",
-                    "f7"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "h7",
-                      "to": "f7"
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        ]
+        "segments": []
       }
     }
   ]

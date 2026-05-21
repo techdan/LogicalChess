@@ -20,14 +20,16 @@ import type {
   PreviewItem,
   SourceRef,
 } from "../src/types/game";
-import { getHalfMoveGloss } from "../src/lib/chessNotation";
 import { normalizeBookText } from "../src/lib/text";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Phase 2 retired the `played-move` category: the main board already renders
+// the played move with from/to highlights, so a duplicate replay preview was
+// redundant. Any annotation item that still uses it is a stale artifact that
+// the validator now flags as an error.
 const VALID_CATEGORIES = new Set<string>([
-  "played-move",
   "san-reference",
   "square-reference",
   "piece-action",
@@ -50,10 +52,6 @@ const PAWN_PUSH_REF_REGEX = /(?:\b\d+\s*(?:\.{1,3}|\u2026)?\s*|\.\.\.)[a-h][1-8]
 const LONG_PREVIEW_SPAN_CHARS = 120;
 const PARAGRAPH_COVERAGE_RATIO = 0.7;
 const PARAGRAPH_COVERAGE_MIN_CHARS = 120;
-const PLAYED_MOVE_SCOPE_REGEX =
-  /\b(?:attack(?:s|ing)?|control(?:s|ling)?|command(?:s|ing)?|pressure|pin(?:s|ning)?|diagonal|weak|support(?:s|ing)?|defend(?:s|ing)?|block(?:s|ing)?|open(?:s|ing)?|free(?:s|ing)?|guard(?:s|ing)?|target(?:s|ing)?|point(?:s|ing)?\s+at|advance)\b/i;
-const HARD_PLAYED_MOVE_SCOPE_REGEX =
-  /\b(?:free(?:s|ing|d)?|release(?:s|d)?|open(?:s|ing)?\s+(?:lines?|paths?)|diagonal|support(?:s|ing)?.*\badvance|point(?:s|ing)?\s+at)\b/i;
 // Pin/pinned matches deliberately require a concrete target word. Bare
 // "a pin" / "the pin" without a follow-on object reads as rhetoric ("fear of a
 // pin", "submit to the pin", "ward off a pin") and was the dominant source of
@@ -110,6 +108,440 @@ function pieceOnSquare(fen: string, square: string): string | null {
   return piece ? `${piece.color}${piece.type}` : null;
 }
 
+const KNIGHT_DELTAS: Array<[number, number]> = [
+  [1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2],
+];
+const BISHOP_DIRS: Array<[number, number]> = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+const ROOK_DIRS: Array<[number, number]> = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const QUEEN_DIRS: Array<[number, number]> = [...BISHOP_DIRS, ...ROOK_DIRS];
+
+function squareToCoord(square: string): [number, number] {
+  return [square.charCodeAt(0) - "a".charCodeAt(0), parseInt(square[1], 10) - 1];
+}
+
+function coordToSquare(file: number, rank: number): string | null {
+  if (file < 0 || file > 7 || rank < 0 || rank > 7) return null;
+  return String.fromCharCode("a".charCodeAt(0) + file) + String(rank + 1);
+}
+
+const PIECE_NAMES: Record<string, string> = {
+  k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn",
+};
+
+interface AttackResult {
+  attacks: boolean;
+  reason: string;
+  blocker?: string;
+}
+
+// Returns whether the piece on `from` legally attacks `to` in the given FEN.
+// "Attacks" means the square is in the piece's standard attack set with
+// blockers honored. A slider that hits a blocker still attacks the blocker
+// (capture is legal). Pinned pieces still attack along their pin.
+function pieceAttacks(fen: string, from: string, to: string): AttackResult {
+  const chess = loadChess(fen);
+  if (!chess) return { attacks: false, reason: "FEN failed to load" };
+  if (!isSquare(from) || !isSquare(to)) return { attacks: false, reason: "invalid square" };
+  if (from === to) return { attacks: false, reason: "from equals to" };
+
+  const piece = chess.get(from as Square);
+  if (!piece) return { attacks: false, reason: `no piece on ${from}` };
+
+  const pieceName = PIECE_NAMES[piece.type] ?? piece.type;
+  const [ff, fr] = squareToCoord(from);
+  const [tf, tr] = squareToCoord(to);
+  const dFile = tf - ff;
+  const dRank = tr - fr;
+
+  if (piece.type === "n") {
+    const ok = KNIGHT_DELTAS.some(([df, dr]) => df === dFile && dr === dRank);
+    return ok
+      ? { attacks: true, reason: "" }
+      : { attacks: false, reason: `${pieceName} on ${from} does not jump to ${to}` };
+  }
+
+  if (piece.type === "k") {
+    const ok = Math.max(Math.abs(dFile), Math.abs(dRank)) === 1;
+    return ok
+      ? { attacks: true, reason: "" }
+      : { attacks: false, reason: `${pieceName} on ${from} is not adjacent to ${to}` };
+  }
+
+  if (piece.type === "p") {
+    const dir = piece.color === "w" ? 1 : -1;
+    const ok = dRank === dir && Math.abs(dFile) === 1;
+    const colorName = piece.color === "w" ? "white" : "black";
+    return ok
+      ? { attacks: true, reason: "" }
+      : { attacks: false, reason: `${colorName} ${pieceName} on ${from} does not attack ${to}` };
+  }
+
+  // Sliders
+  const dirs = piece.type === "b" ? BISHOP_DIRS : piece.type === "r" ? ROOK_DIRS : QUEEN_DIRS;
+  const isDiagonal = Math.abs(dFile) === Math.abs(dRank) && dFile !== 0;
+  const isOrthogonal = (dFile === 0) !== (dRank === 0); // exactly one is zero
+  if (piece.type === "b" && !isDiagonal) {
+    return { attacks: false, reason: `${pieceName} on ${from} is not on a diagonal with ${to}` };
+  }
+  if (piece.type === "r" && !isOrthogonal) {
+    return { attacks: false, reason: `${pieceName} on ${from} is not on the same rank or file as ${to}` };
+  }
+  if (piece.type === "q" && !isDiagonal && !isOrthogonal) {
+    return { attacks: false, reason: `${pieceName} on ${from} is not on the same rank, file, or diagonal as ${to}` };
+  }
+
+  const stepFile = Math.sign(dFile);
+  const stepRank = Math.sign(dRank);
+  if (!dirs.some(([df, dr]) => df === stepFile && dr === stepRank)) {
+    return { attacks: false, reason: `${pieceName} on ${from} cannot move toward ${to}` };
+  }
+
+  let f = ff + stepFile;
+  let r = fr + stepRank;
+  while (f !== tf || r !== tr) {
+    const sq = coordToSquare(f, r);
+    if (!sq) return { attacks: false, reason: "ray left the board" };
+    const blocker = chess.get(sq as Square);
+    if (blocker) {
+      return {
+        attacks: false,
+        reason: `${pieceName} on ${from} is blocked at ${sq} on the way to ${to}`,
+        blocker: sq,
+      };
+    }
+    f += stepFile;
+    r += stepRank;
+  }
+  return { attacks: true, reason: "" };
+}
+
+// Categories whose arrows are factual "this piece attacks/controls this
+// square" claims in the depicted position. Mismatches here are real bugs
+// and should error.
+//
+// The other arrow-bearing categories are teaching visualizations that
+// intentionally tolerate non-attack arrows:
+//   - tactical-motif: pin/X-ray chains, "f2 is pinned, line continues to g1"
+//   - geometric-line: showing a slider's full diagonal/file/rank, including
+//     squares beyond a current blocker
+//   - counterfactual: showing future-state arrows on the current FEN
+//   - plan: future intent, not current attack
+// These are excluded from the attack-legality check.
+const ATTACK_ARROW_CATEGORIES = new Set([
+  "piece-action",
+  "weakness-map",
+]);
+
+const WORD_TO_NUMBER: Record<string, number> = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
+  twice: 2, thrice: 3,
+};
+
+// Match phrases that genuinely describe an attacker/defender count. We
+// require an attack/defense verb in the same phrase — bare "two pieces"
+// matches things like "frees two pieces" / "releases two pieces" and used
+// to be a major source of false positives.
+const ATTACKER_COUNT_REGEX =
+  /\b(one|two|three|four|five|six|seven|eight|twice|thrice|\d+)\s+(?:attackers?|defenders?|pieces?\s+(?:attack|defend|guard|protect|cover|threaten|hit))\b/gi;
+const ATTACK_VERB_COUNT_REGEX =
+  /\b(?:attack|defend|guard|protect|cover|threaten|hit)(?:s|ed|ing)?\b[^.;]*?\b(one|two|three|four|five|six|seven|eight|twice|thrice|\d+)\s+times?\b/gi;
+
+// Returns the highest count of arrows converging on a single `to` square in
+// the preview, or 0 if no arrows.
+function maxConvergenceCount(
+  items: PreviewItem[]
+): { count: number; square: string | null } {
+  const tally = new Map<string, number>();
+  for (const item of items) {
+    for (const arrow of item.arrows ?? []) {
+      if (!isSquare(arrow.to)) continue;
+      tally.set(arrow.to, (tally.get(arrow.to) ?? 0) + 1);
+    }
+  }
+  let best: { count: number; square: string | null } = { count: 0, square: null };
+  for (const [square, count] of tally) {
+    if (count > best.count) best = { count, square };
+  }
+  return best;
+}
+
+function parseCountWord(word: string): number | null {
+  const lower = word.toLowerCase();
+  if (lower in WORD_TO_NUMBER) return WORD_TO_NUMBER[lower];
+  const n = Number(lower);
+  return Number.isInteger(n) && n > 0 && n <= 8 ? n : null;
+}
+
+// Compare two FENs ignoring halfmove and fullmove counters (last two fields).
+// The position/side/castling/ep portion is what matters for "same board state".
+function fensEquivalent(a: string, b: string): boolean {
+  const head = (fen: string) => fen.trim().split(/\s+/).slice(0, 4).join(" ");
+  return head(a) === head(b);
+}
+
+// Replays the arrow as a chess.js move on the predecessor FEN, returning the
+// resulting FEN or null if the move is illegal. Promotions are guessed
+// (Q) — the actual promotion piece comes from the SAN, not the arrow.
+function replayArrow(
+  predecessorFen: string,
+  arrow: { from: string; to: string }
+): { fen: string | null; reason: string } {
+  const chess = loadChess(predecessorFen);
+  if (!chess) return { fen: null, reason: "predecessor FEN failed to load" };
+  try {
+    const result = chess.move({ from: arrow.from, to: arrow.to, promotion: "q" });
+    if (!result) return { fen: null, reason: "move rejected by chess.js" };
+    return { fen: chess.fen(), reason: "" };
+  } catch (err) {
+    return { fen: null, reason: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+function validateVariationChain(
+  segment: AnnotationSegment,
+  half: string,
+  segmentIndex: number,
+  playedMove: HalfMove | null
+): Issue[] {
+  const issues: Issue[] = [];
+  if (segment.type !== "preview") return issues;
+  if (segment.preview.mode !== "stack") return issues;
+  const items = segment.preview.items;
+  if (items.length < 2) return issues;
+  const isVariation = items.every(
+    (it) => it.category === "variation-step" || it.category === "tactical-motif"
+  );
+  if (!isVariation) return issues;
+
+  // Try to anchor item 0 to the played move's fenAfter (the most common case:
+  // a variation explored from the position after the half-move just played).
+  let anchorFen: string | null = playedMove?.fenAfter ?? null;
+  if (items[0].arrows && items[0].arrows[0] && anchorFen) {
+    const replay = replayArrow(anchorFen, items[0].arrows[0]);
+    if (replay.fen && fensEquivalent(replay.fen, items[0].fen)) {
+      // Chain anchored at fenAfter — item 0 verified.
+    } else {
+      // Item 0 might branch off some other context (rare). Don't error on
+      // item 0 alone; check chain integrity from item 1 onward.
+      anchorFen = null;
+    }
+  }
+
+  for (let i = 1; i < items.length; i++) {
+    const prev = items[i - 1];
+    const cur = items[i];
+    if (!cur.arrows || cur.arrows.length === 0) continue;
+    const replay = replayArrow(prev.fen, cur.arrows[0]);
+    if (!replay.fen) {
+      issues.push({
+        level: "error",
+        half,
+        segment: segmentIndex,
+        item: i,
+        message:
+          `variation-step ${i} arrow ${cur.arrows[0].from}->${cur.arrows[0].to} is illegal on the previous step's FEN: ${replay.reason}`,
+      });
+      continue;
+    }
+    if (!fensEquivalent(replay.fen, cur.fen)) {
+      issues.push({
+        level: "error",
+        half,
+        segment: segmentIndex,
+        item: i,
+        message:
+          `variation-step ${i} FEN does not match replay of previous step + arrow ${cur.arrows[0].from}->${cur.arrows[0].to}`,
+      });
+    }
+  }
+
+  return issues;
+}
+
+// "the b6 bishop", "f6 knight", "d3-bishop", "e4 pawn"
+const PIECE_AT_SQUARE_REGEX =
+  /\b([a-h][1-8])[\s-]+(king|queen|rook|bishop|knight|pawn|piece)\b/gi;
+// "bishop on b6", "knight at f6", "the queen on e7"
+const PIECE_ON_SQUARE_REGEX =
+  /\b(?:king|queen|rook|bishop|knight|pawn|piece)\s+(?:on|at)\s+([a-h][1-8])\b/gi;
+
+// Drop everything after a comparative connector — squares mentioned in a
+// comparison ("just as e4 frees the queen and f1 bishop") aren't claims
+// about the current item.
+const COMPARATIVE_CUTOFF_REGEX =
+  /,?\s+(?:just\s+as|similar\s+to|like\s+|whereas|while\s+|as\s+(?:does|did|in)\b|compared\s+to|in\s+contrast\s+to)\b/i;
+
+function stripComparativeClauses(text: string): string {
+  const match = text.match(COMPARATIVE_CUTOFF_REGEX);
+  if (match && match.index !== undefined) return text.slice(0, match.index);
+  return text;
+}
+
+function findNamedPieceSquares(text: string): Set<string> {
+  const stripped = stripComparativeClauses(text);
+  const squares = new Set<string>();
+  PIECE_AT_SQUARE_REGEX.lastIndex = 0;
+  for (const match of stripped.matchAll(PIECE_AT_SQUARE_REGEX)) {
+    squares.add(match[1].toLowerCase());
+  }
+  PIECE_ON_SQUARE_REGEX.lastIndex = 0;
+  for (const match of stripped.matchAll(PIECE_ON_SQUARE_REGEX)) {
+    squares.add(match[1].toLowerCase());
+  }
+  return squares;
+}
+
+function previewVisualizesSquare(item: PreviewItem, square: string): boolean {
+  if ((item.highlights ?? []).includes(square)) return true;
+  if ((item.arrows ?? []).some((a) => a.from === square || a.to === square)) return true;
+  return false;
+}
+
+function validateInPreviewClaimCoverage(
+  segment: AnnotationSegment,
+  half: string,
+  segmentIndex: number,
+  playedMove: HalfMove | null
+): Issue[] {
+  const issues: Issue[] = [];
+  if (segment.type !== "preview") return issues;
+  if (isPlayedMovePreview(segment)) return issues;
+
+  // Squares that don't need a per-preview highlight because the reader can
+  // already see them from context:
+  //   - the played move's to-square (visible on the main board, highlighted)
+  //   - any sibling alternative-move's to-square (a sibling item already
+  //     visualizes it; descriptions reference siblings contrastively)
+  const exemptSquares = new Set<string>();
+  if (playedMove?.to) exemptSquares.add(playedMove.to);
+  const items = segment.preview.items;
+  const isAlternativeStack = items.every((it) => it.category === "alternative-move");
+  if (isAlternativeStack) {
+    for (const it of items) {
+      for (const arrow of it.arrows ?? []) {
+        if (isSquare(arrow.to)) exemptSquares.add(arrow.to);
+      }
+    }
+  }
+
+  // Segment-level claims (the panel text and the original prose) should be
+  // visualized in at least one of the preview's items.
+  const segText = `${segment.text ?? ""} ${segment.original ?? ""}`;
+  const segSquares = findNamedPieceSquares(segText);
+  for (const sq of segSquares) {
+    if (exemptSquares.has(sq)) continue;
+    const visualized = items.some((it) => previewVisualizesSquare(it, sq));
+    if (!visualized) {
+      issues.push({
+        level: "warn",
+        half,
+        segment: segmentIndex,
+        message:
+          `prose names a piece on ${sq} but no item in this preview highlights or arrows ${sq}`,
+      });
+    }
+  }
+
+  // Item-level claims (title/description) must be visualized in the same item.
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    const itemText = `${item.title ?? ""} ${item.description ?? ""}`;
+    const itemSquares = findNamedPieceSquares(itemText);
+    for (const sq of itemSquares) {
+      if (exemptSquares.has(sq)) continue;
+      if (!previewVisualizesSquare(item, sq)) {
+        issues.push({
+          level: "warn",
+          half,
+          segment: segmentIndex,
+          item: i,
+          message:
+            `preview item names a piece on ${sq} but neither highlights nor arrows include ${sq}`,
+        });
+      }
+    }
+  }
+
+  return issues;
+}
+
+function validateAttackerCount(
+  segment: AnnotationSegment,
+  half: string,
+  segmentIndex: number
+): Issue[] {
+  const issues: Issue[] = [];
+  if (segment.type !== "preview") return issues;
+  if (isPlayedMovePreview(segment)) return issues;
+  // Skip stack-mode previews: each item depicts a different position, so
+  // summing arrows across items isn't a meaningful "N attackers" check.
+  if (segment.preview.mode === "stack") return issues;
+
+  const text = segment.original || segment.text || "";
+  if (!text) return issues;
+
+  const claimedCounts = new Set<number>();
+  ATTACK_VERB_COUNT_REGEX.lastIndex = 0;
+  for (const match of text.matchAll(ATTACK_VERB_COUNT_REGEX)) {
+    const n = parseCountWord(match[1]);
+    if (n !== null) claimedCounts.add(n);
+  }
+  ATTACKER_COUNT_REGEX.lastIndex = 0;
+  for (const match of text.matchAll(ATTACKER_COUNT_REGEX)) {
+    const n = parseCountWord(match[1]);
+    if (n !== null) claimedCounts.add(n);
+  }
+  if (claimedCounts.size === 0) return issues;
+
+  const { count: arrowCount, square } = maxConvergenceCount(segment.preview.items);
+
+  // Prose can mention attacker AND defender counts in the same paragraph
+  // ("attacks three times, only two pieces defend"). The preview typically
+  // visualizes one side. As long as the arrow count matches AT LEAST ONE
+  // of the claimed counts, treat it as consistent.
+  if (claimedCounts.has(arrowCount)) return issues;
+
+  const claimedList = [...claimedCounts].sort((a, b) => a - b).join(" or ");
+  issues.push({
+    level: "warn",
+    half,
+    segment: segmentIndex,
+    message:
+      `prose claims ${claimedList} attackers/defenders ` +
+      `but preview has ${arrowCount} arrow(s) converging on ${square ?? "any square"}; ` +
+      `verify the named pieces are visualized`,
+  });
+
+  return issues;
+}
+
+function validateArrowGeometry(
+  item: PreviewItem,
+  half: string,
+  segment: number,
+  index: number
+): Issue[] {
+  const issues: Issue[] = [];
+  if (!item.arrows || item.arrows.length === 0) return issues;
+  if (!ATTACK_ARROW_CATEGORIES.has(item.category)) return issues;
+
+  for (const arrow of item.arrows) {
+    if (!isSquare(arrow.from) || !isSquare(arrow.to)) continue;
+    const result = pieceAttacks(item.fen, arrow.from, arrow.to);
+    if (!result.attacks) {
+      issues.push({
+        level: "error",
+        half,
+        segment,
+        item: index,
+        message:
+          `arrow ${arrow.from}->${arrow.to} on ${item.category} preview is not a legal attack: ${result.reason}`,
+      });
+    }
+  }
+  return issues;
+}
+
 function collectHalfMoves(game: Game): { key: string; move: HalfMove }[] {
   const out: { key: string; move: HalfMove }[] = [];
   for (const m of game.moves) {
@@ -117,45 +549,6 @@ function collectHalfMoves(game: Game): { key: string; move: HalfMove }[] {
     if (m.black) out.push({ key: `${m.moveNumber}b`, move: m.black });
   }
   return out;
-}
-
-function arrowsEqual(
-  a: { from: string; to: string }[] | undefined,
-  b: { from: string; to: string }[] | undefined
-): boolean {
-  const aa = a ?? [];
-  const bb = b ?? [];
-  if (aa.length !== bb.length) return false;
-  return aa.every((arrow, i) => arrow.from === bb[i].from && arrow.to === bb[i].to);
-}
-
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function formatMoveNotation(moveNumber: string, side: "w" | "b", san: string): string {
-  return side === "w" ? `${moveNumber}.${san}` : `${moveNumber}...${san}`;
-}
-
-function startsWithPlayedMoveLabel(text: string, half: string, playedMove: HalfMove | null): boolean {
-  if (!playedMove) {
-    return false;
-  }
-
-  const match = half.match(/^(\d+)([wb])$/);
-  if (!match) {
-    return false;
-  }
-
-  const notation = formatMoveNotation(match[1], match[2] as "w" | "b", playedMove.san);
-  const spacedNotation = match[2] === "w"
-    ? `${match[1]} ${playedMove.san}`
-    : `${match[1]} ... ${playedMove.san}`;
-  const pattern = new RegExp(
-    `^\\s*(?:${escapeRegExp(notation)}|${escapeRegExp(spacedNotation)})(?:\\s|[.:;!?]|$)`
-  );
-
-  return pattern.test(text);
 }
 
 function collectReferenceRanges(text: string): Array<{ start: number; end: number }> {
@@ -200,8 +593,14 @@ function sentenceCount(text: string): number {
     .filter((sentence) => sentence.trim().length > 0).length;
 }
 
+// Retained for detecting stale "played-move" items in pre-migration data.
+// The category is no longer in `PreviewCategory`, so the comparison goes
+// through a string cast.
 function isPlayedMovePreview(segment: AnnotationSegment): boolean {
-  return segment.type === "preview" && segment.preview.items.some((item) => item.category === "played-move");
+  return (
+    segment.type === "preview" &&
+    segment.preview.items.some((item) => (item.category as string) === "played-move")
+  );
 }
 
 function validateClickTargetGranularity(
@@ -269,87 +668,6 @@ function validateClickTargetGranularity(
         half,
         segment: index,
         message: `sourceRef covers ${Math.round(coverage * 100)}% of paragraph for ${referenceCount} chess reference(s); Original click target is probably too broad`,
-      });
-    }
-  }
-
-  return issues;
-}
-
-function validatePlayedMoveScope(
-  segment: AnnotationSegment,
-  half: string,
-  playedMove: HalfMove | null,
-  sourceParagraphs: string[]
-): Issue[] {
-  if (segment.type !== "preview" || !playedMove) {
-    return [];
-  }
-
-  const issues: Issue[] = [];
-  const text = normalizeBookText(segment.text).trim();
-  if (!text) {
-    return issues;
-  }
-
-  if (sentenceCount(text) > 1) {
-    issues.push({
-      level: "warn",
-      half,
-      segment: 0,
-      message:
-        "played-move text has multiple sentences; keep segment 1 to the move replay and split reasons into later previews",
-    });
-  }
-
-  const allowedSquares = new Set([playedMove.from, playedMove.to].filter(Boolean));
-  const extraSquares = [...new Set(text.match(SQUARE_REGEX) ?? [])].filter((sq) => !allowedSquares.has(sq));
-  if (extraSquares.length > 0) {
-    issues.push({
-      level: "warn",
-      half,
-      segment: 0,
-      message:
-        `played-move text names square(s) outside the move ${extraSquares.join(", ")}; use a separate concept preview for that board claim`,
-    });
-  }
-
-  if (PLAYED_MOVE_SCOPE_REGEX.test(text) && (extraSquares.length > 0 || sentenceCount(text) > 1)) {
-    issues.push({
-      level: "warn",
-      half,
-      segment: 0,
-      message:
-        "played-move text appears to include support/attack/pressure/line reasoning; segment 1 should only replay the move",
-    });
-  }
-
-  if (HARD_PLAYED_MOVE_SCOPE_REGEX.test(text) && extraSquares.length > 0) {
-    issues.push({
-      level: "error",
-      half,
-      segment: 0,
-      message:
-        "played-move text combines a separate board claim with another square; split the claim into a later preview",
-    });
-  }
-
-  for (const ref of segment.sourceRefs ?? []) {
-    if (!Number.isInteger(ref.paragraphIndex) || ref.paragraphIndex < 0 || ref.paragraphIndex >= sourceParagraphs.length) {
-      continue;
-    }
-    const paragraph = sourceParagraphs[ref.paragraphIndex];
-    if (!Number.isInteger(ref.start) || !Number.isInteger(ref.end) || ref.start < 0 || ref.end <= ref.start || ref.end > paragraph.length) {
-      continue;
-    }
-    const snippet = paragraph.slice(ref.start, ref.end).trim();
-    if (snippet.length > LONG_PREVIEW_SPAN_CHARS && PLAYED_MOVE_SCOPE_REGEX.test(snippet)) {
-      issues.push({
-        level: "warn",
-        half,
-        segment: 0,
-        message:
-          "played-move sourceRef covers a broad explanatory claim; link only the move label or neutral replay phrase",
       });
     }
   }
@@ -471,6 +789,8 @@ function validatePreviewItem(
     }
   }
 
+  issues.push(...validateArrowGeometry(item, half, segment, index));
+
   return issues;
 }
 
@@ -547,7 +867,11 @@ function validateStackRule(segment: AnnotationSegment, half: string, index: numb
   return issues;
 }
 
-function coverageChecks(segments: AnnotationSegment[], half: string): Issue[] {
+function coverageChecks(
+  segments: AnnotationSegment[],
+  half: string,
+  playedMove: HalfMove | null
+): Issue[] {
   const issues: Issue[] = [];
   const previewOriginals = segments
     .filter((s) => s.type === "preview")
@@ -555,9 +879,25 @@ function coverageChecks(segments: AnnotationSegment[], half: string): Issue[] {
     .join(" ");
   const allOriginals = segments.map((s) => s.original).join(" ");
 
+  // The played move's own SAN and from/to squares are rendered by the main
+  // board (with from/to highlighted), so the reader sees them without a
+  // preview. Exempt them from the "must appear in a preview" coverage rule —
+  // it only catches other SANs/squares mentioned in the prose.
+  const exemptSquares = new Set<string>();
+  if (playedMove?.from) exemptSquares.add(playedMove.from);
+  if (playedMove?.to) exemptSquares.add(playedMove.to);
+  // SAN_REGEX strips trailing `+`/`#` because of the `\b` boundary (the
+  // check-mark is non-word, and so is the punctuation that follows it in
+  // prose). Normalize both sides of the comparison so e.g. "Qg3" and
+  // "Qg3+" are treated as the same SAN.
+  const stripCheck = (san: string) => san.replace(/[+#]+$/, "");
+  const exemptSan = new Set<string>();
+  if (playedMove?.san) exemptSan.add(stripCheck(playedMove.san));
+
   const squaresAll = new Set(allOriginals.match(SQUARE_REGEX) ?? []);
   const squaresPreviews = new Set(previewOriginals.match(SQUARE_REGEX) ?? []);
   for (const sq of squaresAll) {
+    if (exemptSquares.has(sq)) continue;
     if (!squaresPreviews.has(sq)) {
       issues.push({
         level: "warn",
@@ -568,9 +908,13 @@ function coverageChecks(segments: AnnotationSegment[], half: string): Issue[] {
   }
 
   const sanAll = new Set(allOriginals.match(SAN_REGEX) ?? []);
-  const sanPreviews = new Set(previewOriginals.match(SAN_REGEX) ?? []);
+  const sanPreviews = new Set(
+    (previewOriginals.match(SAN_REGEX) ?? []).map(stripCheck)
+  );
   for (const san of sanAll) {
-    if (!sanPreviews.has(san)) {
+    const normalized = stripCheck(san);
+    if (exemptSan.has(normalized)) continue;
+    if (!sanPreviews.has(normalized)) {
       issues.push({
         level: "warn",
         half,
@@ -730,90 +1074,29 @@ function validateHalfMoveAnnotation(
   const segments = ann.segments;
   const normalizedSourceParagraphs = sourceParagraphs.map(normalizeBookText);
 
-  if (!Array.isArray(segments) || segments.length === 0) {
-    issues.push({ level: "error", half, message: "annotation has no segments" });
+  if (!Array.isArray(segments)) {
+    issues.push({ level: "error", half, message: "annotation segments must be an array" });
     return issues;
   }
-
-  const isResigns = playedMove?.san === "Resigns";
-  const expectsPlayedMove = playedMove !== null && !isResigns;
-
-  if (expectsPlayedMove) {
-    const first = segments[0];
-    if (first.type !== "preview") {
+  if (segments.length === 0) {
+    // Zero segments is acceptable when the book has no prose for this move
+    // (e.g., a final checkmate where the chapter ends without commentary).
+    // If the book does have source paragraphs, the half-move is missing
+    // its annotation.
+    if (sourceParagraphs.some((p) => p.trim().length > 0)) {
       issues.push({
         level: "error",
         half,
-        segment: 0,
-        message: "segment 1 must be a preview with category played-move (§3)",
+        message: `annotation has no segments but the book has ${sourceParagraphs.length} source paragraph(s) of commentary`,
       });
-    } else {
-      const item = first.preview?.items?.[0];
-      if (!item) {
-        issues.push({
-          level: "error",
-          half,
-          segment: 0,
-          message: "segment 1 preview has no items",
-        });
-      } else {
-        if (item.category !== "played-move") {
-          issues.push({
-            level: "error",
-            half,
-            segment: 0,
-            item: 0,
-            message: `segment 1 item 0 must have category "played-move", got "${item.category}"`,
-          });
-        }
-        if (playedMove && item.fen !== playedMove.fenAfter) {
-          issues.push({
-            level: "error",
-            half,
-            segment: 0,
-            item: 0,
-            message: `played-move FEN does not match move.fenAfter`,
-          });
-        }
-        if (playedMove?.from && playedMove?.to) {
-          const expected = [{ from: playedMove.from, to: playedMove.to }];
-          if (!arrowsEqual(item.arrows, expected)) {
-            issues.push({
-              level: "warn",
-              half,
-              segment: 0,
-              item: 0,
-              message: `played-move arrows should be [{${playedMove.from}->${playedMove.to}}]`,
-            });
-          }
-        }
-      }
-
-      if (playedMove && first.notationGloss) {
-        const expected = getHalfMoveGloss(playedMove);
-        if (first.notationGloss !== expected) {
-          issues.push({
-            level: "error",
-            half,
-            segment: 0,
-            message: `notationGloss "${first.notationGloss}" != getHalfMoveGloss "${expected}"`,
-          });
-        }
-      }
-
-      if (startsWithPlayedMoveLabel(first.text, half, playedMove)) {
-        issues.push({
-          level: "error",
-          half,
-          segment: 0,
-          message:
-            "played-move segment text must not repeat the move label; the panel header already shows the move",
-        });
-      }
-
-      issues.push(...validatePlayedMoveScope(first, half, playedMove, normalizedSourceParagraphs));
     }
+    return issues;
   }
+
+  // Phase 2: half-moves no longer carry a segment-1 played-move preview.
+  // The main board renders the played position; previews exist only for
+  // prose that makes a separate board claim. If an item's category is still
+  // `played-move`, the per-item check below errors via VALID_CATEGORIES.
 
   for (let i = 0; i < segments.length; i++) {
     const seg = segments[i];
@@ -849,20 +1132,25 @@ function validateHalfMoveAnnotation(
       }
       issues.push(...validateStackRule(seg, half, i));
       issues.push(...validateClickTargetGranularity(seg, half, i, normalizedSourceParagraphs));
+      issues.push(...validateAttackerCount(seg, half, i));
+      issues.push(...validateVariationChain(seg, half, i, playedMove));
+      issues.push(...validateInPreviewClaimCoverage(seg, half, i, playedMove));
       for (let j = 0; j < seg.preview.items.length; j++) {
         issues.push(...validatePreviewItem(seg.preview.items[j], half, i, j));
       }
     }
   }
 
-  issues.push(...coverageChecks(segments, half));
+  issues.push(...coverageChecks(segments, half, playedMove));
   issues.push(...validateSourceRefs(segments, half, normalizedSourceParagraphs));
   issues.push(...validateSourceClaimCoverage(segments, half, normalizedSourceParagraphs));
 
   return issues;
 }
 
-function validateAnnotation(game: Game, ann: GameAnnotations): Issue[] {
+export type { Issue, IssueLevel };
+
+export function validateAnnotation(game: Game, ann: GameAnnotations): Issue[] {
   const issues: Issue[] = [];
 
   if (ann.gameId !== game.id) {
@@ -988,4 +1276,9 @@ function main() {
   process.exit(errors.length > 0 ? 1 : 0);
 }
 
-main();
+// Run main() only when invoked directly. When imported (e.g. by
+// build-review-data.ts) we just want the exported helpers, not the CLI exit.
+const invokedPath = process.argv[1] ?? "";
+if (invokedPath.endsWith("validate-annotation.ts") || invokedPath.endsWith("validate-annotation.js")) {
+  main();
+}

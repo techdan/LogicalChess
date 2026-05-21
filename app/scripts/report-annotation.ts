@@ -106,7 +106,7 @@ function notesFor(
   const notes: string[] = [];
   const previews = previewCount(ann);
   const cats = categoriesOf(ann);
-  const nonPlayedPreviews = cats.filter((c) => c !== "played-move").length;
+  const stalePlayedMove = cats.filter((c) => (c as string) === "played-move").length;
 
   if (previews > HEAVY_PREVIEW_THRESHOLD) {
     notes.push(`${previews} previews (heavy)`);
@@ -115,15 +115,11 @@ function notesFor(
   if (linkedPreviews < previews) {
     notes.push(`${previews - linkedPreviews} preview(s) not linked in Original`);
   }
-  if (played && bookParagraphs >= 2 && nonPlayedPreviews === 0) {
-    notes.push(`${bookParagraphs} paragraphs but no non-played previews`);
+  if (played && bookParagraphs >= 2 && previews === 0) {
+    notes.push(`${bookParagraphs} paragraphs but no previews`);
   }
-  if (played && played.san !== "Resigns") {
-    const first = ann.segments[0];
-    const firstCat = first?.type === "preview" ? first.preview.items[0]?.category : undefined;
-    if (firstCat !== "played-move") {
-      notes.push(`missing played-move at seg 0`);
-    }
+  if (stalePlayedMove > 0) {
+    notes.push(`${stalePlayedMove} stale played-move preview(s) — run strip-played-move-previews.ts`);
   }
   return notes;
 }

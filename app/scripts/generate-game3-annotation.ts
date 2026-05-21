@@ -359,38 +359,6 @@ function referencedParagraphSegment(
   };
 }
 
-function playedMoveSegment(
-  gameId: number,
-  moveNumber: number,
-  side: "w" | "b",
-  move: HalfMove
-): PreviewAnnotationSegment {
-  const notation = formatMoveNotation(moveNumber, side, move.san);
-  const gloss = getHalfMoveGloss(move);
-  const highlights = [move.from, move.to].filter(Boolean);
-
-  return {
-    type: "preview",
-    original: notation,
-    text: "",
-    notationGloss: gloss,
-    preview: {
-      mode: "single",
-      items: [
-        {
-          id: `game-${String(gameId).padStart(2, "0")}-${moveNumber}${side}-played-move-1`,
-          category: "played-move",
-          title: `${notation} (${gloss})`,
-          description: `The board after ${notation}.`,
-          fen: move.fenAfter,
-          highlights,
-          arrows: move.from && move.to ? [{ from: move.from, to: move.to }] : undefined,
-        },
-      ],
-    },
-  };
-}
-
 function textSegmentsForSource(
   gameId: number,
   key: string,
@@ -474,10 +442,7 @@ function annotationForHalfMove(
   const key = `${moveNumber}${side}`;
 
   return {
-    segments: [
-      playedMoveSegment(gameId, moveNumber, side, move),
-      ...textSegmentsForSource(gameId, key, move, beforeFen),
-    ],
+    segments: [...textSegmentsForSource(gameId, key, move, beforeFen)],
   };
 }
 

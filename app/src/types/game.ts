@@ -77,7 +77,6 @@ export interface DiagramPosition {
 export type PieceType = "p" | "n" | "b" | "r" | "q" | "k";
 
 export type PreviewCategory =
-  | "played-move"
   | "san-reference"
   | "square-reference"
   | "piece-action"

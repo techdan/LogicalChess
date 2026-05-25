@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useCallback, useMemo, ReactNode } from "react";
+import React, { createContext, useContext, useState, useCallback, useMemo, useRef, ReactNode } from "react";
 import { PreviewPayload } from "@/types/game";
 
 export interface PreviewGroup {
@@ -35,6 +35,11 @@ interface PreviewBoardContextValue {
   goToPreviousPreviewGroup: () => boolean;
   hasNextPreviewGroup: boolean;
   hasPreviousPreviewGroup: boolean;
+  // Request that the LAST preview of the next-registered sequence opens at
+  // its last item. Used by Left-arrow navigation that crosses a move
+  // boundary so the user lands directly on the previous move's final
+  // preview (enabling a clean L/R toggle between two adjacent moves).
+  requestOpenLastOnNextSequence: () => void;
 }
 
 const PreviewBoardContext = createContext<PreviewBoardContextValue | null>(null);
@@ -43,6 +48,11 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
   const [previewGroups, setPreviewGroups] = useState<PreviewGroup[]>([]);
   const [activeItemIndex, setActiveItemIndex] = useState(0);
   const [previewSequence, setPreviewSequenceState] = useState<PreviewGroup[]>([]);
+  // A one-shot flag set by Left-across-boundary nav. Held in a ref so
+  // setPreviewSequence (called from AnnotatedText's effect) can satisfy it
+  // synchronously when the new move's sequence arrives, without needing a
+  // separate effect that re-triggers cascading renders.
+  const pendingOpenLastRef = useRef<boolean>(false);
 
   const togglePreviewGroup = useCallback((group: PreviewGroup) => {
     setPreviewGroups((currentGroups) => {
@@ -107,6 +117,12 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
 
   const setPreviewSequence = useCallback((groups: PreviewGroup[]) => {
     setPreviewSequenceState(groups);
+    if (pendingOpenLastRef.current && groups.length > 0) {
+      const last = groups[groups.length - 1];
+      setPreviewGroups([last]);
+      setActiveItemIndex(Math.max(0, last.payload.items.length - 1));
+      pendingOpenLastRef.current = false;
+    }
   }, []);
 
   const activeGroupIndexInSequence = useMemo(() => {
@@ -149,6 +165,10 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
     return true;
   }, [activeGroup, previewSequence]);
 
+  const requestOpenLastOnNextSequence = useCallback(() => {
+    pendingOpenLastRef.current = true;
+  }, []);
+
   const value = useMemo(
     () => ({
       previewGroups,
@@ -170,6 +190,7 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
       goToPreviousPreviewGroup,
       hasNextPreviewGroup,
       hasPreviousPreviewGroup,
+      requestOpenLastOnNextSequence,
     }),
     [
       previewGroups,
@@ -191,6 +212,7 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
       goToPreviousPreviewGroup,
       hasNextPreviewGroup,
       hasPreviousPreviewGroup,
+      requestOpenLastOnNextSequence,
     ]
   );
 

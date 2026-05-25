@@ -9,14 +9,20 @@ import { usePreviewBoard } from "@/context/PreviewBoardContext";
  * Used by both `useKeyboardNavigation` (arrow keys) and the iPad/touch
  * tap zones so they stay in lockstep.
  *
- * Navigation order:
- *  - Within an open stack, advance/back the stack item.
+ * Asymmetric by design: Right always advances cleanly (no auto-open on
+ * the new move), Left always re-opens the previous move's last preview.
+ * This makes alternating L/R toggle cleanly between two adjacent moves:
+ *
+ *   move N last preview   -- R -->   move N+1 (no preview)
+ *   move N+1 (no preview) -- L -->   move N last preview
+ *
+ * Order of resolution:
+ *  - In an open stack, advance/back the stack item.
  *  - At a stack boundary, jump to the next/prev preview group on this
  *    half-move.
- *  - With no preview open, open the first/last preview on this half-move.
- *  - At the very edge (last preview's last item, or first preview's first
- *    item), close the preview and advance/back the move.
- *  - On a half-move with no previews, jump directly to next/prev move.
+ *  - Otherwise: close any preview and dispatch the move. On Left, also
+ *    request the new move's last preview to auto-open once its sequence
+ *    is registered.
  */
 export function useGameNavigation() {
   const { dispatch } = useGame();
@@ -28,8 +34,8 @@ export function useGameNavigation() {
     goToPreviousPreviewItem,
     goToNextPreviewGroup,
     goToPreviousPreviewGroup,
-    previewSequence,
     clearPreviews,
+    requestOpenLastOnNextSequence,
   } = usePreviewBoard();
 
   const goNext = useCallback(() => {
@@ -38,7 +44,8 @@ export function useGameNavigation() {
       return;
     }
     if (activeGroup && goToNextPreviewGroup()) return;
-    if (!activeGroup && previewSequence.length > 0 && goToNextPreviewGroup()) return;
+    // Exiting previews on this move OR none open: just advance the move.
+    // No auto-open of the next move's previews.
     clearPreviews();
     dispatch({ type: "NEXT_MOVE" });
   }, [
@@ -48,7 +55,6 @@ export function useGameNavigation() {
     dispatch,
     goToNextPreviewGroup,
     goToNextPreviewItem,
-    previewSequence,
   ]);
 
   const goPrevious = useCallback(() => {
@@ -57,8 +63,11 @@ export function useGameNavigation() {
       return;
     }
     if (activeGroup && goToPreviousPreviewGroup()) return;
-    if (!activeGroup && previewSequence.length > 0 && goToPreviousPreviewGroup()) return;
+    // Exiting previews on this move OR none open: step back AND open the
+    // previous move's last preview at its last item so the L/R cycle
+    // between adjacent moves is one keypress in each direction.
     clearPreviews();
+    requestOpenLastOnNextSequence();
     dispatch({ type: "PREV_MOVE" });
   }, [
     activeGroup,
@@ -67,7 +76,7 @@ export function useGameNavigation() {
     dispatch,
     goToPreviousPreviewGroup,
     goToPreviousPreviewItem,
-    previewSequence,
+    requestOpenLastOnNextSequence,
   ]);
 
   return { goNext, goPrevious };

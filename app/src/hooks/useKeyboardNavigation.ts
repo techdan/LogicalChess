@@ -3,20 +3,12 @@
 import { useEffect } from "react";
 import { useGame } from "@/context/GameContext";
 import { usePreviewBoard } from "@/context/PreviewBoardContext";
+import { useGameNavigation } from "@/hooks/useGameNavigation";
 
 export function useKeyboardNavigation() {
   const { dispatch } = useGame();
-  const {
-    activeGroup,
-    canGoToNextPreviewItem,
-    canGoToPreviousPreviewItem,
-    goToNextPreviewItem,
-    goToPreviousPreviewItem,
-    goToNextPreviewGroup,
-    goToPreviousPreviewGroup,
-    previewSequence,
-    clearPreviews,
-  } = usePreviewBoard();
+  const { clearPreviews } = usePreviewBoard();
+  const { goNext, goPrevious } = useGameNavigation();
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -29,44 +21,14 @@ export function useKeyboardNavigation() {
       }
 
       switch (event.key) {
-        case "ArrowRight": {
+        case "ArrowRight":
           event.preventDefault();
-          // Within an open stack, advance to the next item.
-          if (activeGroup && canGoToNextPreviewItem) {
-            goToNextPreviewItem();
-            break;
-          }
-          // Move to the next preview group on this half-move.
-          if (activeGroup && goToNextPreviewGroup()) {
-            break;
-          }
-          // No preview open yet — open the first preview group of this
-          // half-move so the next press walks through it.
-          if (!activeGroup && previewSequence.length > 0 && goToNextPreviewGroup()) {
-            break;
-          }
-          // At the last preview (or this half-move has none): close any
-          // preview and advance the move.
-          clearPreviews();
-          dispatch({ type: "NEXT_MOVE" });
+          goNext();
           break;
-        }
-        case "ArrowLeft": {
+        case "ArrowLeft":
           event.preventDefault();
-          if (activeGroup && canGoToPreviousPreviewItem) {
-            goToPreviousPreviewItem();
-            break;
-          }
-          if (activeGroup && goToPreviousPreviewGroup()) {
-            break;
-          }
-          if (!activeGroup && previewSequence.length > 0 && goToPreviousPreviewGroup()) {
-            break;
-          }
-          clearPreviews();
-          dispatch({ type: "PREV_MOVE" });
+          goPrevious();
           break;
-        }
         case "Home":
           event.preventDefault();
           clearPreviews();
@@ -86,16 +48,5 @@ export function useKeyboardNavigation() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [
-    activeGroup,
-    canGoToNextPreviewItem,
-    canGoToPreviousPreviewItem,
-    clearPreviews,
-    dispatch,
-    goToNextPreviewGroup,
-    goToNextPreviewItem,
-    goToPreviousPreviewGroup,
-    goToPreviousPreviewItem,
-    previewSequence,
-  ]);
+  }, [clearPreviews, dispatch, goNext, goPrevious]);
 }

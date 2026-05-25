@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Logical Chess (app)
 
-## Getting Started
+Next.js 16 + React 19 + TypeScript app for the interactive *Logical Chess: Move by Move* reader.
 
-First, run the development server:
+For product direction, architecture, and the annotation pipeline see the repo root:
+
+- [`../Logical Chess Spec.md`](../Logical%20Chess%20Spec.md) — product spec.
+- [`../Annotation Guide.md`](../Annotation%20Guide.md) — annotation rubric, validators, prompt template, workflow.
+- [`../AGENTS.md`](../AGENTS.md) — working rules for agents.
+- [`../CLAUDE.md`](../CLAUDE.md) — Claude Code project instructions.
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build
+npm run lint
+npx tsc --noEmit     # typecheck only
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Annotation pipeline (per game N)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx tsx scripts/parse-game<N>.ts                  # writes game-NN.json
+npx tsx scripts/fix-stack-ids.ts <N>              # repair script
+npx tsx scripts/fix-stack-descriptions.ts <N>     # repair script
+npx tsx scripts/strip-played-move-previews.ts <N> # retire stale played-move segments
+npx tsx scripts/validate-annotation.ts <N>        # exits non-zero on error
+npx tsx scripts/report-annotation.ts <N>          # coverage table
+npx tsx scripts/build-review-data.ts              # writes review-bugs.json for /review
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See **§14 Workflow** in `Annotation Guide.md` for the full generate → validate → review → fix loop.
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/` — the main reader: board, captures, preview board, explanation panel, move browser.
+- `/review` — internal validator-bug review tool. Loads `src/data/review-bugs.json`; export decisions and apply with `scripts/apply-review-decisions.ts`.

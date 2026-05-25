@@ -483,6 +483,13 @@ export function AnnotatedText({
 
   useEffect(() => {
     setPreviewSequence(sequence);
+    return () => {
+      // Clear on unmount so navigation never acts on a stale sequence
+      // when the panel switches to a placeholder view. On normal updates
+      // React batches this cleanup with the next effect call, so the
+      // intermediate empty state isn't observable.
+      setPreviewSequence([]);
+    };
   }, [sequence, setPreviewSequence]);
 
   if (textStyle === "original") {

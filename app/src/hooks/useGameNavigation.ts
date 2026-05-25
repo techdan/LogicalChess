@@ -30,7 +30,7 @@ import { usePreviewBoard } from "@/context/PreviewBoardContext";
  *    its last item once its sequence is registered.
  */
 export function useGameNavigation() {
-  const { dispatch } = useGame();
+  const { state, dispatch, totalHalfMoves } = useGame();
   const {
     activeGroup,
     canGoToNextPreviewItem,
@@ -43,6 +43,7 @@ export function useGameNavigation() {
     clearPreviews,
     requestOpenLastOnNextSequence,
   } = usePreviewBoard();
+  const { currentMoveIndex } = state;
 
   const goNext = useCallback(() => {
     if (activeGroup && canGoToNextPreviewItem) {
@@ -55,18 +56,22 @@ export function useGameNavigation() {
     if (!activeGroup && previewSequence.length > 0 && goToNextPreviewGroup()) {
       return;
     }
-    // At the end of this move's previews, or no previews available:
-    // advance the move with no preview open on the new move.
+    // Move-advance branch. If we're already on the last half-move there
+    // is nowhere to go — do nothing rather than loop back to the same
+    // move with no preview.
+    if (currentMoveIndex >= totalHalfMoves - 1) return;
     clearPreviews();
     dispatch({ type: "NEXT_MOVE" });
   }, [
     activeGroup,
     canGoToNextPreviewItem,
     clearPreviews,
+    currentMoveIndex,
     dispatch,
     goToNextPreviewGroup,
     goToNextPreviewItem,
     previewSequence,
+    totalHalfMoves,
   ]);
 
   const goPrevious = useCallback(() => {
@@ -75,8 +80,9 @@ export function useGameNavigation() {
       return;
     }
     if (activeGroup && goToPreviousPreviewGroup()) return;
-    // Otherwise step back AND open the previous move's last preview at
-    // its last item.
+    // Move-back branch. -1 is the opening (the position before the first
+    // played move); nothing precedes it.
+    if (currentMoveIndex <= -1) return;
     clearPreviews();
     requestOpenLastOnNextSequence();
     dispatch({ type: "PREV_MOVE" });
@@ -84,6 +90,7 @@ export function useGameNavigation() {
     activeGroup,
     canGoToPreviousPreviewItem,
     clearPreviews,
+    currentMoveIndex,
     dispatch,
     goToPreviousPreviewGroup,
     goToPreviousPreviewItem,

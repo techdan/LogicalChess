@@ -3,6 +3,7 @@
 import { Suspense, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GameProvider } from "@/context/GameContext";
+import { PreviewBoardProvider } from "@/context/PreviewBoardContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { GameViewer } from "@/components/game/GameViewer";
 import { Header } from "@/components/layout/Header";
@@ -70,15 +71,17 @@ function HomeContent() {
           annotations={annotationsMap[selectedGame.id] ?? null}
           initialMoveIndex={providerInitialMoveIndex}
         >
-          <Header
-            metadata={selectedGame.metadata}
-            games={gameSummaries}
-            selectedGameId={selectedGame.id}
-            onSelectGame={handleSelectGame}
-          />
-          <main className="pb-3 pt-1.5 md:min-h-0 md:flex-1 md:overflow-hidden lg:pb-5 lg:pt-2">
-            <GameViewer />
-          </main>
+          <PreviewBoardProvider>
+            <Header
+              metadata={selectedGame.metadata}
+              games={gameSummaries}
+              selectedGameId={selectedGame.id}
+              onSelectGame={handleSelectGame}
+            />
+            <main className="pb-3 pt-1.5 md:min-h-0 md:flex-1 md:overflow-hidden lg:pb-5 lg:pt-2">
+              <GameViewer />
+            </main>
+          </PreviewBoardProvider>
         </GameProvider>
       </div>
     </ThemeProvider>

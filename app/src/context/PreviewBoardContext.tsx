@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useCallback, useMemo, useRef, ReactNode } from "react";
+import React, { createContext, useContext, useState, useCallback, useEffect, useMemo, useRef, ReactNode } from "react";
 import { PreviewPayload } from "@/types/game";
 
 export interface PreviewGroup {
@@ -117,13 +117,24 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
 
   const setPreviewSequence = useCallback((groups: PreviewGroup[]) => {
     setPreviewSequenceState(groups);
-    if (pendingOpenLastRef.current && groups.length > 0) {
-      const last = groups[groups.length - 1];
-      setPreviewGroups([last]);
-      setActiveItemIndex(Math.max(0, last.payload.items.length - 1));
-      pendingOpenLastRef.current = false;
-    }
   }, []);
+
+  // Handle the pending "open-last" request AFTER all child effects have
+  // run. Provider effects fire LAST in the commit phase (children first),
+  // so this runs after ExplanationPanel's clearPreviews() — meaning the
+  // opened preview survives. The setState calls inside are intentional:
+  // a purely-synchronous fix is impossible since ExplanationPanel's
+  // clearPreviews effect runs between the sequence update and provider
+  // effects.
+  useEffect(() => {
+    if (!pendingOpenLastRef.current) return;
+    if (previewSequence.length === 0) return;
+    const last = previewSequence[previewSequence.length - 1];
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPreviewGroups([last]);
+    setActiveItemIndex(Math.max(0, last.payload.items.length - 1));
+    pendingOpenLastRef.current = false;
+  }, [previewSequence]);
 
   const activeGroupIndexInSequence = useMemo(() => {
     if (!activeGroup) return -1;

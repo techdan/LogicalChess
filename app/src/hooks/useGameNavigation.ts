@@ -9,20 +9,25 @@ import { usePreviewBoard } from "@/context/PreviewBoardContext";
  * Used by both `useKeyboardNavigation` (arrow keys) and the iPad/touch
  * tap zones so they stay in lockstep.
  *
- * Asymmetric by design: Right always advances cleanly (no auto-open on
- * the new move), Left always re-opens the previous move's last preview.
- * This makes alternating L/R toggle cleanly between two adjacent moves:
+ * Direction matters: Right enters previews from the start (item 0 of the
+ * first group) and walks forward. Left enters from the end (last item of
+ * the last group, including across the previous move's boundary).
  *
- *   move N last preview   -- R -->   move N+1 (no preview)
- *   move N+1 (no preview) -- L -->   move N last preview
+ * Resolution order for Right:
+ *  - In an open stack, advance the stack item.
+ *  - At a stack boundary, jump to the next preview group.
+ *  - With no preview open and the current move HAS previews, open the
+ *    first preview at item 0.
+ *  - Otherwise (at last preview's last item, or no previews on current
+ *    move), close any preview and advance the move.
  *
- * Order of resolution:
- *  - In an open stack, advance/back the stack item.
- *  - At a stack boundary, jump to the next/prev preview group on this
- *    half-move.
- *  - Otherwise: close any preview and dispatch the move. On Left, also
- *    request the new move's last preview to auto-open once its sequence
- *    is registered.
+ * Resolution order for Left:
+ *  - In an open stack, back up the stack item.
+ *  - At a stack boundary, jump to the previous preview group at its last
+ *    item.
+ *  - Otherwise (no preview open OR at first preview's first item), step
+ *    back AND request the previous move's last preview to auto-open at
+ *    its last item once its sequence is registered.
  */
 export function useGameNavigation() {
   const { dispatch } = useGame();
@@ -34,6 +39,7 @@ export function useGameNavigation() {
     goToPreviousPreviewItem,
     goToNextPreviewGroup,
     goToPreviousPreviewGroup,
+    previewSequence,
     clearPreviews,
     requestOpenLastOnNextSequence,
   } = usePreviewBoard();
@@ -44,8 +50,13 @@ export function useGameNavigation() {
       return;
     }
     if (activeGroup && goToNextPreviewGroup()) return;
-    // Exiting previews on this move OR none open: just advance the move.
-    // No auto-open of the next move's previews.
+    // No preview open and the current move has previews — enter at the
+    // first preview's first item.
+    if (!activeGroup && previewSequence.length > 0 && goToNextPreviewGroup()) {
+      return;
+    }
+    // At the end of this move's previews, or no previews available:
+    // advance the move with no preview open on the new move.
     clearPreviews();
     dispatch({ type: "NEXT_MOVE" });
   }, [
@@ -55,6 +66,7 @@ export function useGameNavigation() {
     dispatch,
     goToNextPreviewGroup,
     goToNextPreviewItem,
+    previewSequence,
   ]);
 
   const goPrevious = useCallback(() => {
@@ -63,9 +75,8 @@ export function useGameNavigation() {
       return;
     }
     if (activeGroup && goToPreviousPreviewGroup()) return;
-    // Exiting previews on this move OR none open: step back AND open the
-    // previous move's last preview at its last item so the L/R cycle
-    // between adjacent moves is one keypress in each direction.
+    // Otherwise step back AND open the previous move's last preview at
+    // its last item.
     clearPreviews();
     requestOpenLastOnNextSequence();
     dispatch({ type: "PREV_MOVE" });

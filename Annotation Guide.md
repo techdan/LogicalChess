@@ -257,13 +257,15 @@ Used only for genuinely abstract claims: "a centered knight attacks 8 squares; a
 `mode: "single"` is the default. Switch to `mode: "stack"` if and only if one of:
 
 1. **Alternative-move list:** the paragraph names ≥ 3 candidate moves at the same decision point. Stack contains one `alternative-move` item per candidate, in book order.
-2. **Multi-ply variation:** the paragraph walks ≥ 3 plies of a single line. Stack contains one `variation-step` item per ply (the final ply may be a `tactical-motif`).
+2. **Multi-ply variation:** the paragraph walks ≥ 2 plies of a single line. Stack contains one `variation-step` item per ply (the final ply may be a `tactical-motif`). This includes the common 2-ply "X fails to Y" / "X runs into Y" / "X is met by Y" idioms — the user needs to see the board after X before the refutation lands on Y, so each ply is its own item.
 3. **Mating-net / threat fan:** the paragraph describes ≥ 2 distinct threats from one position (`...Qh3+ Qxh2#` *and* `Rxf2 Nxf2#`). Stack contains one item per threat or refutation.
 4. **Two-position comparison:** comparing the same idea on two boards (`comparative-diagram` × 2: centered knight vs edge knight).
 
 Otherwise: `mode: "single"`. A single mentioned alternative, a single named square, a single piece-action — all `single`.
 
-The decision rule is mechanical: ≥ 3 candidates, ≥ 3 plies, ≥ 2 threats, or a pairwise comparison. The annotator should not invent stacks for stylistic reasons.
+The decision rule is mechanical: ≥ 3 candidates, ≥ 2 plies, ≥ 2 threats, or a pairwise comparison. The annotator should not invent stacks for stylistic reasons.
+
+**Anti-pattern to avoid:** a single-mode preview whose `text` or `original` walks through more than one ply (e.g., "16.Re1 fails to 16...Bxf2#"). The validator now warns on this combination via a refutation/sequence connector check; the fix is to split into a `variation-step` stack ending in a `tactical-motif`.
 
 ---
 
@@ -414,7 +416,8 @@ Every generated annotation file must pass `app/scripts/validate-annotation.ts`. 
 10. **Gloss correctness:** every `notationGloss` on an SAN-reference segment equals `getHalfMoveGloss(...)` for that move.
 11. **SAN coverage:** every SAN token in the half-move's combined `original` text appears in some segment's `original`, and if it's a position-introducing token, in a preview segment of an SAN-bearing category.
 12. **Square coverage:** every `[a-h][1-8]` in the combined `original` text appears in some segment's `original`.
-13. **Stack-rule sanity:** for every `mode: "stack"`, the items match the trigger (≥ 3 alternatives / ≥ 3 plies / ≥ 2 threats / pairwise comparison). Reject single-item stacks.
+13. **Stack-rule sanity:** for every `mode: "stack"`, the items match the trigger (≥ 3 alternatives / ≥ 2 plies / ≥ 2 threats / pairwise comparison). Reject single-item stacks.
+13a. **Unstack-variation:** for every `mode: "single"` preview, count distinct move-numbered tokens in the combined `text` + `original` (e.g., `16.Re1`, `16...Bxf2#`, `2 d4`). If ≥ 2 distinct tokens are referenced, warn: a single board can't depict more than one position, so the preview should be a `variation-step` stack with one item per ply (final ply may be `tactical-motif`).
 14. **Counterfactual FEN sanity:** every `counterfactual` FEN must round-trip through `new Chess(fen).fen()` and any move referenced in the segment's `text` must be legal in that FEN.
 15. **Source refs:** every preview segment has `sourceRefs`, and every range is valid for the corresponding normalized source paragraph.
 16. **Click-target granularity:** preview spans should be the smallest useful SAN/square span or compact line. The validator warns when a single preview wraps multiple sentences, most of a paragraph, or a long text span with only one or two chess references.
@@ -514,12 +517,20 @@ RULES
 - Use mode "stack" only when:
   (a) ≥3 candidate moves at the same decision point — items are
       alternative-move, in book order.
-  (b) ≥3 plies of a single variation — items are variation-step
-      (last ply may be tactical-motif).
+  (b) ≥2 plies of a single variation — items are variation-step
+      (last ply may be tactical-motif). This includes the common
+      2-ply "X fails to Y" / "X runs into Y" / "X is met by Y"
+      idiom: the reader needs to see the board after X before the
+      refutation lands, so X is one item and Y is the next.
   (c) ≥2 distinct threats from one position — items are
       tactical-motif.
   (d) Pairwise comparison — two comparative-diagram items.
   Otherwise mode "single".
+- Hard rule: a single-mode preview must not reference more than ONE
+  move-numbered token in its text/original. If you find yourself
+  writing "16.Re1 fails to 16...Bxf2#" inside a single preview,
+  STOP — that's two boards and needs a 2-item variation-step stack.
+  The validator (§11 check 13a) surfaces these as warnings.
 - Every SAN token in the original prose must end up inside a preview
   segment's "original" field. Every [a-h][1-8] square reference must
   also end up inside a preview segment.

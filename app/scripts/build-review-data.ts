@@ -185,6 +185,14 @@ const CLASS_META: Record<string, Omit<ReviewClass, "bugs">> = {
     fixRecipe:
       "Split the modernization into two sentences and emit two separate preview segments, each with its own visualization. Manual edit — no auto-fix.",
   },
+  "unstack-variation": {
+    id: "unstack-variation",
+    label: "Single-mode preview references multiple moves",
+    description:
+      "A single-mode preview's text/original references more than one distinct move-numbered token (e.g., `16.Re1` + `16...Bxf2#`). Per §5 every multi-ply variation needs a `variation-step` stack so each ply gets its own board.",
+    fixRecipe:
+      "Convert the preview from `mode: \"single\"` to `mode: \"stack\"`. Add one item per ply: each step is a `variation-step` (final ply may be `tactical-motif`). FEN of each item is computed by replaying the ply on the previous item's FEN. Manual edit — the structural change isn't auto-proposable.",
+  },
   "other": {
     id: "other",
     label: "Other",
@@ -215,6 +223,7 @@ function classify(message: string): string {
     return "variation-chain";
   if (/appears in text but not in any preview/.test(message)) return "san-square-coverage";
   if (/preview text joins two board ideas/.test(message)) return "compound-preview-text";
+  if (/single-mode preview references \d+ distinct move tokens/.test(message)) return "unstack-variation";
   return "other";
 }
 

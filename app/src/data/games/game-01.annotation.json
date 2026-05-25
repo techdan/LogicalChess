@@ -2863,35 +2863,27 @@
             "original": "If White tries 16.Re1, then 16...Bxf2# is mate.",
             "text": "Trying to make room with 16.Re1 fails immediately to 16...Bxf2#.",
             "preview": {
-              "mode": "single",
+              "mode": "stack",
               "items": [
                 {
-                  "id": "game-01-15b-tactical-motif-2",
+                  "id": "game-01-15b-variation-step-2",
+                  "category": "variation-step",
+                  "title": "16.Re1 (Rook to e1)",
+                  "description": "White steps the rook to e1 hoping to give the king a flight square.",
+                  "fen": "r3k2r/bpp2ppp/p2p4/P7/2B1P1n1/2P4q/1P1N1P2/R1BQR1K1 b kq - 3 16",
+                  "highlights": ["f1", "e1", "g1"],
+                  "arrows": [{ "from": "f1", "to": "e1" }]
+                },
+                {
+                  "id": "game-01-15b-tactical-motif-3",
                   "category": "tactical-motif",
-                  "title": "16...Bxf2# after 16.Re1",
-                  "description": "The bishop sacrifice becomes mate because the escape square is covered.",
+                  "title": "16...Bxf2# (Bishop takes on f2, checkmate)",
+                  "description": "The bishop captures the f2 pawn with check; the king has no escape on g1.",
                   "fen": "r3k2r/1pp2ppp/p2p4/P7/2B1P1n1/2P4q/1P1N1b2/R1BQR1K1 w kq - 0 17",
-                  "highlights": [
-                    "f1",
-                    "e1",
-                    "a7",
-                    "f2",
-                    "g1",
-                    "h1"
-                  ],
+                  "highlights": ["a7", "f2", "g1"],
                   "arrows": [
-                    {
-                      "from": "f1",
-                      "to": "e1"
-                    },
-                    {
-                      "from": "a7",
-                      "to": "f2"
-                    },
-                    {
-                      "from": "f2",
-                      "to": "g1"
-                    }
+                    { "from": "a7", "to": "f2" },
+                    { "from": "f2", "to": "g1" }
                   ]
                 }
               ]
@@ -3260,35 +3252,27 @@
             "original": "As 18.Rxf2 runs into 18...Nxf2#, there was no escape.",
             "text": "The defensive try 18.Rxf2 also fails: 18...Nxf2# mates from the other direction.",
             "preview": {
-              "mode": "single",
+              "mode": "stack",
               "items": [
                 {
-                  "id": "game-01-18w-tactical-motif-4",
+                  "id": "game-01-18w-variation-step-4",
+                  "category": "variation-step",
+                  "title": "18.Rxf2 (Rook takes on f2)",
+                  "description": "White tries to remove the bishop and clear a defender for the king.",
+                  "fen": "r3k2r/1pp2ppp/p2p4/P7/2B1P1n1/2P2Nq1/1P3R2/R1BQ3K b kq - 0 18",
+                  "highlights": ["f1", "f2"],
+                  "arrows": [{ "from": "f1", "to": "f2" }]
+                },
+                {
+                  "id": "game-01-18w-tactical-motif-5",
                   "category": "tactical-motif",
-                  "title": "18...Nxf2# refutes 18.Rxf2",
-                  "description": "Even after the rook captures the bishop, the knight lands on f2 with checkmate.",
+                  "title": "18...Nxf2# (Knight takes on f2, checkmate)",
+                  "description": "The knight recaptures with check; the queen on g3 covers g1 and g2, and h1 has no other escape.",
                   "fen": "r3k2r/1pp2ppp/p2p4/P7/2B1P3/2P2Nq1/1P3n2/R1BQ3K w kq - 0 19",
-                  "highlights": [
-                    "f1",
-                    "f2",
-                    "g4",
-                    "g3",
-                    "g1",
-                    "h1"
-                  ],
+                  "highlights": ["g4", "f2", "h1", "g3", "g1"],
                   "arrows": [
-                    {
-                      "from": "f1",
-                      "to": "f2"
-                    },
-                    {
-                      "from": "g4",
-                      "to": "f2"
-                    },
-                    {
-                      "from": "g3",
-                      "to": "g1"
-                    }
+                    { "from": "g4", "to": "f2" },
+                    { "from": "f2", "to": "h1" }
                   ]
                 }
               ]

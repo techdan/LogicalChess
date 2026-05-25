@@ -410,6 +410,50 @@ function hasChessReference(text: string): boolean {
   return /\b[a-h][1-8]\b/.test(text) || /\b(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8])\b/.test(text);
 }
 
+// Detect single-mode previews that reference more than one distinct move.
+// Per §5, a multi-ply variation belongs in a variation-step stack so each
+// ply gets its own board. We count move tokens that carry a move-number
+// prefix ("16.Re1", "16...Bxf2#", "2 d4"); bare SAN without a number is
+// usually an inline reference to the played move or a single claim and
+// would create too many false positives.
+const MOVE_NUMBERED_REF_REGEX =
+  /\b\d+\s*(?:\.{1,3}|…)?\s*(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8])(?:=[QRBN])?[+#]?/g;
+
+function normalizeMoveToken(raw: string): string {
+  // Collapse whitespace, normalize dots and ellipsis so "16. Re1" and
+  // "16.Re1" and "16 Re1" dedupe to the same token.
+  return raw
+    .replace(/\s+/g, "")
+    .replace(/…/g, "...")
+    .replace(/\.+/g, ".")
+    .toLowerCase();
+}
+
+function validateUnstackVariation(
+  segment: AnnotationSegment,
+  half: string,
+  segmentIndex: number
+): Issue[] {
+  const issues: Issue[] = [];
+  if (segment.type !== "preview") return issues;
+  if (segment.preview.mode !== "single") return issues;
+
+  const combinedText = `${segment.text ?? ""} ${segment.original ?? ""}`;
+  const matches = combinedText.match(MOVE_NUMBERED_REF_REGEX) ?? [];
+  const distinct = new Set(matches.map(normalizeMoveToken));
+  if (distinct.size < 2) return issues;
+
+  issues.push({
+    level: "warn",
+    half,
+    segment: segmentIndex,
+    message:
+      `single-mode preview references ${distinct.size} distinct move tokens (${[...distinct].join(", ")}); ` +
+      `per §5 multi-ply variations should be a variation-step stack so each ply is its own board`,
+  });
+  return issues;
+}
+
 function validateCompoundPreviewText(
   segment: AnnotationSegment,
   half: string,
@@ -886,14 +930,11 @@ function validateStackRule(segment: AnnotationSegment, half: string, index: numb
         message: `alternative-move stack has ${items.length} item(s); §5 reserves stacks for ≥3 candidates — consider mode "single"`,
       });
     }
-    if (allVar && items.length < 3) {
-      issues.push({
-        level: "warn",
-        half,
-        segment: index,
-        message: `variation-step stack has ${items.length} item(s); §5 reserves stacks for ≥3 plies`,
-      });
-    }
+    // Variation-step stacks are allowed at >=2 plies. A 2-ply variation
+    // (white move + black refutation) is the common "X fails to Y" idiom
+    // and should be a stack so the reader can step through each board.
+    // Single-item variation stacks are rejected above as part of the
+    // mode === "stack" check.
   }
 
   if (mode === "single" && items.length > 1) {
@@ -1177,6 +1218,7 @@ function validateHalfMoveAnnotation(
       issues.push(...validateVariationChain(seg, half, i, playedMove));
       issues.push(...validateInPreviewClaimCoverage(seg, half, i, playedMove));
       issues.push(...validateCompoundPreviewText(seg, half, i));
+      issues.push(...validateUnstackVariation(seg, half, i));
       for (let j = 0; j < seg.preview.items.length; j++) {
         issues.push(...validatePreviewItem(seg.preview.items[j], half, i, j));
       }

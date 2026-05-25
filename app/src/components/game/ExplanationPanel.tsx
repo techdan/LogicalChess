@@ -52,6 +52,7 @@ export function ExplanationPanel() {
     clearPreviews,
     goToNextPreviewItem,
     goToPreviousPreviewItem,
+    setPreviewSequence,
   } = usePreviewBoard();
   const { colorTheme } = useTheme();
   const { currentMoveIndex } = state;
@@ -61,7 +62,11 @@ export function ExplanationPanel() {
 
   useEffect(() => {
     clearPreviews();
-  }, [clearPreviews, currentMoveIndex, textView]);
+    // Clear the registered sequence too so navigation doesn't act on stale
+    // previews when the next render is a placeholder (no AnnotatedText) or
+    // before AnnotatedText's effect repopulates it.
+    setPreviewSequence([]);
+  }, [clearPreviews, currentMoveIndex, textView, setPreviewSequence]);
 
   const handleTextViewChange = (nextView: TextView) => {
     localStorage.setItem(STORAGE_KEY, nextView);

@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect, useMemo } from "react";
 import { ClickableNotation } from "./ClickableNotation";
 import { HalfMoveAnnotation, AnnotationSegment, PreviewPayload } from "@/types/game";
 import { normalizeBookText } from "@/lib/text";
+import { usePreviewBoard, type PreviewGroup } from "@/context/PreviewBoardContext";
 
 export type TextStyle = "modern" | "original";
 
@@ -274,6 +276,66 @@ export function buildAnnotationParagraphs(annotation: HalfMoveAnnotation): Annot
   }));
 }
 
+function slugifyPreviewId(raw: string): string {
+  return raw.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+}
+
+// Mirrors the preview IDs that AnnotatedParagraph (Modern) and
+// OriginalParagraph (Original) construct when they render ClickableNotation.
+// Returning groups in render order lets keyboard navigation walk them.
+function computePreviewSequence(
+  annotation: HalfMoveAnnotation,
+  contextLabel: string,
+  textStyle: TextStyle,
+  sourceParagraphs: string[]
+): PreviewGroup[] {
+  const groups: PreviewGroup[] = [];
+
+  if (textStyle === "original" && sourceParagraphs.length > 0) {
+    const linkMap = buildSourceLinks(annotation);
+    const sortedParagraphIndexes = Array.from(linkMap.keys()).sort((a, b) => a - b);
+    for (const paragraphIndex of sortedParagraphIndexes) {
+      const linkGroups = linkMap.get(paragraphIndex) ?? [];
+      for (const link of linkGroups) {
+        const text = sourceParagraphs[paragraphIndex]?.slice(link.start, link.end) ?? link.caption;
+        const previewId = slugifyPreviewId(
+          `${contextLabel}-source-${paragraphIndex}-${link.start}-${link.links
+            .map((item) => item.segmentIndex)
+            .join("-")}`
+        );
+        groups.push({
+          id: previewId,
+          contextLabel,
+          triggerText: text || link.caption,
+          payload: link.preview,
+        });
+      }
+    }
+    return groups;
+  }
+
+  // Modern view (default): walk visible paragraphs and their preview segments
+  // in order, matching AnnotatedParagraph's render.
+  const paragraphs = buildAnnotationParagraphs(annotation);
+  paragraphs.forEach((paragraph) => {
+    paragraph.segments.forEach((segment, sIndex) => {
+      if (segment.type !== "preview") return;
+      const text = normalizeBookText(segment.text);
+      if (!text) return;
+      const previewId = slugifyPreviewId(
+        `${contextLabel}-${paragraph.paragraphIndex}-${sIndex}`
+      );
+      groups.push({
+        id: previewId,
+        contextLabel,
+        triggerText: text,
+        payload: segment.preview,
+      });
+    });
+  });
+  return groups;
+}
+
 export function AnnotatedParagraph({
   paragraph,
   textStyle,
@@ -404,6 +466,25 @@ export function AnnotatedText({
   textStyle = "modern",
   contextLabel,
 }: AnnotatedTextProps) {
+  const { setPreviewSequence } = usePreviewBoard();
+
+  const sourceParagraphsForSequence = useMemo(
+    () => getSourceParagraphs(originalText, originalParagraphs),
+    [originalText, originalParagraphs]
+  );
+
+  const sequence = useMemo(
+    () =>
+      annotation
+        ? computePreviewSequence(annotation, contextLabel, textStyle, sourceParagraphsForSequence)
+        : [],
+    [annotation, contextLabel, textStyle, sourceParagraphsForSequence]
+  );
+
+  useEffect(() => {
+    setPreviewSequence(sequence);
+  }, [sequence, setPreviewSequence]);
+
   if (textStyle === "original") {
     const paragraphs = getSourceParagraphs(originalText, originalParagraphs);
 

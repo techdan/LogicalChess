@@ -24,6 +24,17 @@ interface PreviewBoardContextValue {
   setActiveItemIndex: (index: number) => void;
   canGoToPreviousPreviewItem: boolean;
   canGoToNextPreviewItem: boolean;
+  // The full ordered list of preview groups for the currently-rendered
+  // explanation panel. Registered by AnnotatedText so keyboard navigation
+  // can walk across previews and across moves.
+  previewSequence: PreviewGroup[];
+  setPreviewSequence: (groups: PreviewGroup[]) => void;
+  // Navigate across preview groups (not just stack items). Returns true if
+  // navigation happened.
+  goToNextPreviewGroup: () => boolean;
+  goToPreviousPreviewGroup: () => boolean;
+  hasNextPreviewGroup: boolean;
+  hasPreviousPreviewGroup: boolean;
 }
 
 const PreviewBoardContext = createContext<PreviewBoardContextValue | null>(null);
@@ -31,6 +42,7 @@ const PreviewBoardContext = createContext<PreviewBoardContextValue | null>(null)
 export function PreviewBoardProvider({ children }: { children: ReactNode }) {
   const [previewGroups, setPreviewGroups] = useState<PreviewGroup[]>([]);
   const [activeItemIndex, setActiveItemIndex] = useState(0);
+  const [previewSequence, setPreviewSequenceState] = useState<PreviewGroup[]>([]);
 
   const togglePreviewGroup = useCallback((group: PreviewGroup) => {
     setPreviewGroups((currentGroups) => {
@@ -93,6 +105,50 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
   const canGoToNextPreviewItem =
     activeGroup !== null && boundedActiveItemIndex < activeItemCount - 1;
 
+  const setPreviewSequence = useCallback((groups: PreviewGroup[]) => {
+    setPreviewSequenceState(groups);
+  }, []);
+
+  const activeGroupIndexInSequence = useMemo(() => {
+    if (!activeGroup) return -1;
+    return previewSequence.findIndex((group) => group.id === activeGroup.id);
+  }, [activeGroup, previewSequence]);
+
+  const hasNextPreviewGroup =
+    previewSequence.length > 0 &&
+    activeGroupIndexInSequence >= 0 &&
+    activeGroupIndexInSequence < previewSequence.length - 1;
+  const hasPreviousPreviewGroup =
+    previewSequence.length > 0 &&
+    activeGroupIndexInSequence > 0;
+
+  const goToNextPreviewGroup = useCallback((): boolean => {
+    if (previewSequence.length === 0) return false;
+    const currentIndex = activeGroup
+      ? previewSequence.findIndex((group) => group.id === activeGroup.id)
+      : -1;
+    const nextIndex = currentIndex + 1;
+    if (nextIndex >= previewSequence.length) return false;
+    setPreviewGroups([previewSequence[nextIndex]]);
+    setActiveItemIndex(0);
+    return true;
+  }, [activeGroup, previewSequence]);
+
+  const goToPreviousPreviewGroup = useCallback((): boolean => {
+    if (previewSequence.length === 0) return false;
+    const currentIndex = activeGroup
+      ? previewSequence.findIndex((group) => group.id === activeGroup.id)
+      : previewSequence.length;
+    const prevIndex = currentIndex - 1;
+    if (prevIndex < 0) return false;
+    const prevGroup = previewSequence[prevIndex];
+    setPreviewGroups([prevGroup]);
+    // Land on the LAST item of the previous group so that further Left
+    // presses continue walking the stack backwards.
+    setActiveItemIndex(Math.max(0, prevGroup.payload.items.length - 1));
+    return true;
+  }, [activeGroup, previewSequence]);
+
   const value = useMemo(
     () => ({
       previewGroups,
@@ -108,6 +164,12 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
       setActiveItemIndex: setActiveItemIndexClamped,
       canGoToPreviousPreviewItem,
       canGoToNextPreviewItem,
+      previewSequence,
+      setPreviewSequence,
+      goToNextPreviewGroup,
+      goToPreviousPreviewGroup,
+      hasNextPreviewGroup,
+      hasPreviousPreviewGroup,
     }),
     [
       previewGroups,
@@ -123,6 +185,12 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
       setActiveItemIndexClamped,
       canGoToPreviousPreviewItem,
       canGoToNextPreviewItem,
+      previewSequence,
+      setPreviewSequence,
+      goToNextPreviewGroup,
+      goToPreviousPreviewGroup,
+      hasNextPreviewGroup,
+      hasPreviousPreviewGroup,
     ]
   );
 

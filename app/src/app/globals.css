@@ -95,3 +95,125 @@ body {
   background-color: rgba(96, 165, 250, 0.15);
   border-bottom-color: #93c5fd;
 }
+
+@media (orientation: landscape) and (any-pointer: coarse) and (min-width: 768px) and (max-width: 1366px) {
+  :root {
+    --lc-landscape-pad-x: 0.75rem;
+    --lc-landscape-pad-y: 0.5rem;
+    --lc-landscape-gap: 0.75rem;
+    --lc-landscape-header-height: 3.5rem;
+  }
+
+  .lc-app-shell {
+    position: relative;
+  }
+
+  .lc-app-header,
+  body > div:not([hidden]) > header {
+    position: absolute;
+    top: 0;
+    right: var(--lc-landscape-pad-x);
+    left: calc(var(--lc-landscape-pad-x) + min(40vw, 20rem) + var(--lc-landscape-gap));
+    z-index: 30;
+    min-height: var(--lc-landscape-header-height);
+    border-left: 1px solid rgb(229 231 235);
+  }
+
+  .dark .lc-app-header {
+    border-left-color: rgb(55 65 81);
+  }
+
+  .lc-header-inner,
+  body > div:not([hidden]) > header > div {
+    max-width: none;
+    padding: 0.5rem;
+  }
+
+  .lc-header-title,
+  body > div:not([hidden]) > header h1,
+  body > div:not([hidden]) > header h1 + p {
+    display: none;
+  }
+
+  .lc-app-main,
+  body > div:not([hidden]) > main {
+    height: 100dvh;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .lc-game-viewer {
+    height: 100%;
+    max-width: none;
+    grid-template-columns: min(40vw, 20rem) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+    align-items: start;
+    gap: var(--lc-landscape-gap);
+    padding: var(--lc-landscape-pad-y) var(--lc-landscape-pad-x);
+  }
+
+  .lc-main-board {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    align-items: flex-start;
+    min-height: 0;
+  }
+
+  .lc-preview-board {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    align-items: flex-start;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .lc-narrative {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+    padding-top: calc(var(--lc-landscape-header-height) + var(--lc-landscape-gap));
+  }
+
+  .lc-explanation-panel {
+    flex: 1 1 auto;
+    height: auto;
+    max-height: none !important;
+    min-height: 0;
+  }
+
+  .lc-board-card,
+  .lc-captured-pieces {
+    max-width: min(
+      100%,
+      calc((100dvh - (var(--lc-landscape-pad-y) * 2) - var(--lc-landscape-gap)) / 2 - 4rem)
+    );
+  }
+
+  .lc-preview-wrap,
+  .lc-preview-empty {
+    max-width: min(
+      100%,
+      calc((100dvh - (var(--lc-landscape-pad-y) * 2) - var(--lc-landscape-gap)) / 2 - 6rem)
+    );
+  }
+
+  .lc-preview-wrap > .mt-3 {
+    margin-top: 0.5rem;
+    min-height: 2rem;
+  }
+
+  .lc-preview-wrap > .mt-3 p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+}

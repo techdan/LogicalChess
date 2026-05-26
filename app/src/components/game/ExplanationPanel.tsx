@@ -121,7 +121,7 @@ export function ExplanationPanel() {
     return (
       <div
         ref={panelRef}
-        className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800"
+        className="lc-explanation-panel flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800"
         style={panelMaxHeight ? { maxHeight: `${panelMaxHeight}px` } : undefined}
       >
         <PanelHeader
@@ -176,7 +176,7 @@ export function ExplanationPanel() {
   return (
     <div
       ref={panelRef}
-      className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800"
+      className="lc-explanation-panel flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800"
       style={panelMaxHeight ? { maxHeight: `${panelMaxHeight}px` } : undefined}
     >
       <PanelHeader

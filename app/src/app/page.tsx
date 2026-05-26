@@ -64,7 +64,7 @@ function HomeContent() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-slate-50 transition-colors duration-300 md:flex md:h-dvh md:flex-col md:overflow-hidden dark:bg-slate-900">
+      <div className="lc-app-shell min-h-screen bg-slate-50 transition-colors duration-300 md:flex md:h-dvh md:flex-col md:overflow-hidden dark:bg-slate-900">
         <GameProvider
           key={selectedGame.id}
           game={selectedGame}
@@ -78,7 +78,7 @@ function HomeContent() {
               selectedGameId={selectedGame.id}
               onSelectGame={handleSelectGame}
             />
-            <main className="pb-3 pt-1.5 md:min-h-0 md:flex-1 md:overflow-hidden lg:pb-5 lg:pt-2">
+            <main className="lc-app-main relative pb-3 pt-1.5 md:min-h-0 md:flex-1 md:overflow-hidden lg:pb-5 lg:pt-2">
               <GameViewer />
             </main>
           </PreviewBoardProvider>

@@ -35,7 +35,7 @@ export function ChessBoard() {
   return (
     <div
       ref={swipeRef}
-      className="w-full max-w-[450px] touch-pan-y select-none overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl ring-1 ring-black/5 md:max-w-full lg:max-w-[450px] dark:border-slate-700 dark:bg-slate-800 dark:ring-white/10"
+      className="lc-board-card w-full max-w-[450px] touch-pan-y select-none overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl ring-1 ring-black/5 md:max-w-full lg:max-w-[450px] dark:border-slate-700 dark:bg-slate-800 dark:ring-white/10"
     >
       <div className="flex h-9 items-center border-b border-slate-200 bg-slate-50 px-3 lg:h-10 dark:border-slate-700 dark:bg-slate-700">
         <span className="truncate text-sm font-semibold text-slate-900 lg:text-base dark:text-slate-100">

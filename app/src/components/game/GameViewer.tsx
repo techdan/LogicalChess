@@ -17,19 +17,19 @@ export function GameViewer() {
     <>
       <UrlSync />
       <TapZones />
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-3 pb-3 pt-0.5 sm:px-4 md:h-full md:min-h-0 md:overflow-hidden lg:gap-4 lg:pb-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:items-start lg:gap-4">
-          <div className="flex flex-col items-center">
-            <ChessBoard />
-            <CapturedPieces />
-          </div>
-
-          <div className="flex flex-col items-center">
-            <BoardPreview />
-          </div>
+      <div className="lc-game-viewer mx-auto grid max-w-7xl grid-cols-1 gap-3 px-3 pb-3 pt-0.5 sm:px-4 md:h-full md:min-h-0 md:grid-cols-2 md:items-start md:overflow-hidden lg:gap-4 lg:pb-4">
+        <div className="lc-main-board flex min-w-0 flex-col items-center">
+          <ChessBoard />
+          <CapturedPieces />
         </div>
 
-        <ExplanationPanel />
+        <div className="lc-preview-board flex min-w-0 flex-col items-center">
+          <BoardPreview />
+        </div>
+
+        <div className="lc-narrative min-w-0 md:col-span-2">
+          <ExplanationPanel />
+        </div>
       </div>
     </>
   );

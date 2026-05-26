@@ -45,11 +45,11 @@ export function Header({ metadata, games, selectedGameId, onSelectGame }: Header
   }, []);
 
   return (
-    <header className="border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
-      <div className="mx-auto max-w-7xl px-3 py-2 sm:px-4 lg:py-3">
+    <header className="lc-app-header border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
+      <div className="lc-header-inner mx-auto max-w-7xl px-3 py-2 sm:px-4 lg:py-3">
         <div className="flex min-w-0 flex-nowrap items-center justify-between gap-2 lg:gap-4">
           <div className="flex min-w-0 flex-1 items-center gap-2 lg:gap-4">
-            <div className="min-w-0 shrink">
+            <div className="lc-header-title min-w-0 shrink">
               <h1 className="truncate text-base font-bold text-gray-900 sm:text-lg lg:text-xl dark:text-gray-100">
                 Logical Chess: Move By Move
               </h1>

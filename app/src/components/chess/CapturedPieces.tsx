@@ -90,7 +90,7 @@ export function CapturedPieces() {
   );
 
   return (
-    <div className="mt-1 flex min-h-[1.75rem] w-full max-w-[450px] items-center justify-between px-1 text-sm md:max-w-full lg:max-w-[450px]">
+    <div className="lc-captured-pieces mt-1 flex min-h-[1.75rem] w-full max-w-[450px] items-center justify-between px-1 text-sm md:max-w-full lg:max-w-[450px]">
       {/* White's captures (Pieces White captured -> Black pieces) */}
       <div className="flex items-center gap-1">
         <div className="flex items-center gap-0.5 min-h-[1.5rem]">

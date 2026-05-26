@@ -83,7 +83,7 @@ export function BoardPreview() {
 
   if (!activeGroup) {
     return (
-      <div className="flex aspect-square w-full max-w-[450px] items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/40 px-6 text-center md:max-w-full lg:max-w-[450px] dark:border-slate-700 dark:bg-slate-900/30">
+      <div className="lc-preview-empty flex aspect-square w-full max-w-[450px] items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/40 px-6 text-center md:max-w-full lg:max-w-[450px] dark:border-slate-700 dark:bg-slate-900/30">
         <p className="max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
           Linked boards open here. Tap a highlighted note in the explanation to compare a position with the main board.
         </p>
@@ -104,7 +104,7 @@ export function BoardPreview() {
       : "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-100";
 
   return (
-    <div className="w-full max-w-[450px] md:max-w-full lg:max-w-[450px]">
+    <div className="lc-preview-wrap w-full max-w-[450px] md:max-w-full lg:max-w-[450px]">
       <article
         ref={swipeRef}
         className="relative w-full touch-pan-y select-none overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ring-1 ring-black/5 dark:border-slate-700 dark:bg-slate-800 dark:ring-white/10"

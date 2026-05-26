@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useGameNavigation } from "@/hooks/useGameNavigation";
 
 /**
- * Full-height left/right tap zones flanking the main content. On iPad and
+ * Main-content-height left/right tap zones flanking the main content. On iPad and
  * other touch devices these provide the same navigation as the left/right
  * arrow keys (preview-walk with move transitions at the boundary).
  *
@@ -18,7 +18,7 @@ export function TapZones() {
   const { goNext, goPrevious } = useGameNavigation();
 
   const baseClasses =
-    "fixed top-0 bottom-0 z-30 hidden cursor-pointer items-center justify-center " +
+    "absolute top-0 bottom-0 z-30 hidden cursor-pointer items-center justify-center " +
     "bg-transparent text-slate-400/30 transition-all " +
     "hover:bg-slate-900/[0.03] hover:text-slate-500/60 " +
     "active:bg-slate-900/[0.07] active:text-slate-600/80 " +

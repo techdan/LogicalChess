@@ -24,6 +24,9 @@ npm-debug.log*
 *.swp
 *.swo
 
+# Notepad++ plugin (tags database)
+app/src/lib/tags.sqlite
+
 # OS
 .DS_Store
 Thumbs.db

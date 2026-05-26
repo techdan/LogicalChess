@@ -118,3 +118,11 @@ the single source of truth for strings such as `Nf3 (Knight to f3)`.
 - Use the preview area for sentence-linked boards.
 - Use one annotation file per game.
 - Everything clickable needs a pointer cursor.
+
+## Game Status
+
+- **Game 1 is DONE and LOCKED.** `src/data/games/game-01.annotation.json` is the
+  golden, validator-clean reference and is set read-only on disk. Do not
+  regenerate or edit it without explicit instruction (clear the read-only flag
+  deliberately if you ever must). Games 2 and 3 also validate clean
+  (`npx tsx scripts/validate-annotation.ts {1,2,3}` → 0/0/0).

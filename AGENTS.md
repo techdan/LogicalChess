@@ -92,6 +92,7 @@ If you change the explanation or annotation model, update:
 
 ## Working Rules
 
+- **Game 1 is done and locked.** `app/src/data/games/game-01.annotation.json` is the golden, validator-clean reference and is set read-only on disk. Do not regenerate or edit it without explicit instruction. Games 2 and 3 are also validator-clean (0/0/0).
 - Use per-game files. Do not create one giant cross-game annotation file.
 - Use the real game position by default for previews.
 - Only use minimal boards for truly abstract concepts.

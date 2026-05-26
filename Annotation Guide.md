@@ -265,7 +265,14 @@ Otherwise: `mode: "single"`. A single mentioned alternative, a single named squa
 
 The decision rule is mechanical: ≥ 3 candidates, ≥ 2 plies, ≥ 2 threats, or a pairwise comparison. The annotator should not invent stacks for stylistic reasons.
 
-**Anti-pattern to avoid:** a single-mode preview whose `text` or `original` walks through more than one ply (e.g., "16.Re1 fails to 16...Bxf2#"). The validator now warns on this combination via a refutation/sequence connector check; the fix is to split into a `variation-step` stack ending in a `tactical-motif`.
+**Anti-pattern to avoid:** a single-mode preview whose `text` or `original` walks through more than one ply (e.g., "16.Re1 fails to 16...Bxf2#"). The validator warns on this (counts distinct move-numbered tokens in `text` + `original`); the fix is to split into a `variation-step` stack ending in a `tactical-motif`.
+
+### Edge cases (codified after the Game 2/3 split pass)
+
+- **Two candidates, not three.** A bare "X or Y" choice (two candidate moves, e.g. "3...c5 or 3...Bf5", "17.Bxh6 or 17.Qxe6+") is **two separate single-mode `alternative-move` previews**, *not* a 2-item stack. A `stack` of `alternative-move` items is reserved for ≥ 3 candidates; the validator warns on a 2-item alternative stack.
+- **Same-side plans are `plan`, never `variation-step` stacks.** A development plan that walks the *same* side's moves ("10...Qc7 followed by 11...Bb7 and 12...Rd8", "...Qf6 followed by ...Rh8") is one `plan` preview on the current position, with one arrow per intended move. Chess can't make consecutive same-side moves into a legal alternating line, so it can't be a chain-validated `variation-step` stack — and a plan depicts *intentions on one board*, not a sequence of positions. The unstack validator therefore exempts `plan`-category previews from the multi-token warning.
+- **Threats / forward plans need a flipped anchor.** When a line shows the side-to-move playing "next" out of turn (a threat like "16...Rxg2+ 17.Kh1 Qh4#", or a forward idea like White's "12.Nxf6+ ..." quoted at move 11w), build the stack from an **anchor with the side-to-move toggled** to the moving side (Guide §7: adjust side-to-move rather than inventing a waiting move). The remaining plies then alternate legally because the checks force the replies. `scripts/build-variation-stack.ts` produces these FENs deterministically; `scripts/convert-game3-previews.ts` is the worked example (base FEN + optional `prefix` moves + `flip`).
+- **Stacks are never "compound."** A `mode: "stack"` summary `text` legitimately names several moves (it summarizes the whole line). The compound-text validator only fires on `mode: "single"`.
 
 ---
 
@@ -344,6 +351,15 @@ When the source joins two distinct board ideas with `while`, `whereas`, `but`, a
 
 The test: if you'd want the reader to be able to click each clause and see a *different* board, those clauses belong in different sentences. Modernizing into separate sentences is what makes the §9 "one preview per idea" rule mechanical instead of a judgement call.
 
+**Split only when the contrast is a *different* board.** The mechanical test the validator now applies to a single-mode preview: split when the clause after the connector names a square the preview's board does **not** already show (its highlights ∪ arrow endpoints). If both clauses are about the *same* move/position, keep one preview.
+
+| Contrast | Verdict |
+|---|---|
+| "2.Nc3 develops a knight, **but** it does not attack e5" | **Keep single** — e5 is already on the Nc3 board; one idea. |
+| "2.Bc4 develops a bishop, **but** Black has more freedom than after Nf3" | **Split** — Nf3 (f3) is a different move/board than the Bc4 preview shows. |
+
+When you split a cross-move contrast, the second clause often just compares to the *played* move (already on the main board); that half becomes a plain `type: "text"` segment, not a second preview.
+
 ---
 
 ## 9. Segmentation
@@ -417,7 +433,8 @@ Every generated annotation file must pass `app/scripts/validate-annotation.ts`. 
 11. **SAN coverage:** every SAN token in the half-move's combined `original` text appears in some segment's `original`, and if it's a position-introducing token, in a preview segment of an SAN-bearing category.
 12. **Square coverage:** every `[a-h][1-8]` in the combined `original` text appears in some segment's `original`.
 13. **Stack-rule sanity:** for every `mode: "stack"`, the items match the trigger (≥ 3 alternatives / ≥ 2 plies / ≥ 2 threats / pairwise comparison). Reject single-item stacks.
-13a. **Unstack-variation:** for every `mode: "single"` preview, count distinct move-numbered tokens in the combined `text` + `original` (e.g., `16.Re1`, `16...Bxf2#`, `2 d4`). If ≥ 2 distinct tokens are referenced, warn: a single board can't depict more than one position, so the preview should be a `variation-step` stack with one item per ply (final ply may be `tactical-motif`).
+13a. **Unstack-variation:** for every `mode: "single"` preview, count distinct move-numbered tokens in the combined `text` + `original` (e.g., `16.Re1`, `16...Bxf2#`, `2 d4`). If ≥ 2 distinct tokens are referenced, warn: a single board can't depict more than one position, so the preview should be a `variation-step` stack with one item per ply (final ply may be `tactical-motif`). **Exemptions:** (a) `plan`-category previews are not flagged — a plan shows intentions on one board, not a sequence (see §5 edge cases); (b) token normalization drops the move-number separator, so book style `17 Bxh6`, dotted `17.Bxh6`, and `17...Bxh6` collapse to one token and don't read as a multi-move line.
+13b. **Compound preview text:** for every `mode: "single"` preview whose `text` joins two clauses with a contrast connector (`, but`, `while`, `whereas`, `; `, …), warn only when the clause after the connector names a square the item's board does not already cover (highlights ∪ arrow endpoints). Same-move contrasts ("Nc3 develops, but does not attack e5") stay single; cross-move contrasts ("Bc4 develops, but Black has more freedom than after Nf3") split. Stacks are never flagged (see §5).
 14. **Counterfactual FEN sanity:** every `counterfactual` FEN must round-trip through `new Chess(fen).fen()` and any move referenced in the segment's `text` must be legal in that FEN.
 15. **Source refs:** every preview segment has `sourceRefs`, and every range is valid for the corresponding normalized source paragraph.
 16. **Click-target granularity:** preview spans should be the smallest useful SAN/square span or compact line. The validator warns when a single preview wraps multiple sentences, most of a paragraph, or a long text span with only one or two chess references.
@@ -708,11 +725,28 @@ loop catch what it catches.
 
 ### Re-running Game 1 against this guide
 
+> **Game 1 is complete and locked.** Its annotation file is the golden reference
+> (validator-clean) and is set read-only. Do not regenerate or edit it without
+> explicit instruction; clear the read-only flag deliberately if you must.
+
 1. Keep `app/src/types/game.ts`, `scripts/validate-annotation.ts`, and `scripts/report-annotation.ts` aligned with this guide.
 2. Regenerate `app/src/data/games/game-01.annotation.json` directly in the canonical shape.
 3. Run the validator and report.
 4. Fix the annotation, prompt, or guide until validation is green and report warnings are understood.
 5. Promote the result to the golden file.
+
+### Decisions log
+
+- **Game 2/3 split pass (2026-05-25).** Reviewer confirmed the validator's
+  compound/unstack flags are mostly real and decided how to resolve them. The
+  resulting rules are codified in §5 (edge cases), §8 (split-only-when-different),
+  and §11 (rules 13a/13b). Run-specific choices, recorded so future games match:
+  - **Fidelity:** convert every flagged multi-move line into a *full* per-ply
+    stack and rewrite raw-notation summaries into teacher's-voice prose (no
+    capping of deep mating lines).
+  - **Categorize per line:** forced line → `variation-step` stack; "X or Y" →
+    two single `alternative-move` previews; same-side plan → one `plan` preview.
+  - Result: Games 1–3 validate 0/0/0; `review-bugs.json` is empty.
 
 ---
 

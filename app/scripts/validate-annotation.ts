@@ -420,12 +420,15 @@ const MOVE_NUMBERED_REF_REGEX =
   /\b\d+\s*(?:\.{1,3}|…)?\s*(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8])(?:=[QRBN])?[+#]?/g;
 
 function normalizeMoveToken(raw: string): string {
-  // Collapse whitespace, normalize dots and ellipsis so "16. Re1" and
-  // "16.Re1" and "16 Re1" dedupe to the same token.
+  // Drop the move-number separator entirely so the book style ("16 Re1"), the
+  // dotted white style ("16.Re1"), and the dotted black style ("16...Re1") all
+  // collapse to one token. We only count distinct positions, and these forms
+  // can name the same move — e.g. a preview whose `original` is "17 Bxh6" and
+  // whose modernized `text` is "17.Bxh6" must not read as two moves.
   return raw
     .replace(/\s+/g, "")
-    .replace(/…/g, "...")
-    .replace(/\.+/g, ".")
+    .replace(/…/g, "")
+    .replace(/\.+/g, "")
     .toLowerCase();
 }
 
@@ -437,6 +440,12 @@ function validateUnstackVariation(
   const issues: Issue[] = [];
   if (segment.type !== "preview") return issues;
   if (segment.preview.mode !== "single") return issues;
+  // A `plan` depicts intentions on ONE position (arrows to several destination
+  // squares), not a sequence of positions. The §13a rationale — "a single board
+  // can't depict more than one position" — does not apply, so a same-side
+  // development plan ("Qc7 followed by Bb7 and Rd8") legitimately names several
+  // moves on one board. Only variations (sequences) must become stacks.
+  if (segment.preview.items.every((it) => it.category === "plan")) return issues;
 
   const combinedText = `${segment.text ?? ""} ${segment.original ?? ""}`;
   const matches = combinedText.match(MOVE_NUMBERED_REF_REGEX) ?? [];
@@ -454,6 +463,13 @@ function validateUnstackVariation(
   return issues;
 }
 
+// Destination squares named in a clause, from both bare squares and SAN moves.
+// Boundary-free on purpose so the "f3" inside "Nf3" is caught alongside a bare
+// "e5"; over-matching is safe because we only act on squares the board misses.
+function squaresInClause(text: string): string[] {
+  return text.match(/[a-h][1-8]/g) ?? [];
+}
+
 function validateCompoundPreviewText(
   segment: AnnotationSegment,
   half: string,
@@ -461,6 +477,11 @@ function validateCompoundPreviewText(
 ): Issue[] {
   const issues: Issue[] = [];
   if (segment.type !== "preview") return issues;
+  // A stack already shows one board per ply, so its summary text legitimately
+  // names several moves ("17.g3, but Black mates"). Only single-mode previews —
+  // one board for one idea — can wrongly bundle two distinct board ideas.
+  if (segment.preview.mode !== "single") return issues;
+
   const text = (segment.text ?? "").trim();
   if (!text) return issues;
 
@@ -470,6 +491,20 @@ function validateCompoundPreviewText(
   const left = text.slice(0, match.index);
   const right = text.slice(match.index + match[0].length);
   if (!hasChessReference(left) || !hasChessReference(right)) return issues;
+
+  // The contrast is a *second* board idea only when the right clause points at a
+  // square the single preview's board does not already show. When every square
+  // the right clause names is already highlighted or on an arrow (e.g. "Nc3
+  // develops, but does not attack e5" — e5 is already on the Nc3 board), both
+  // clauses describe the same position and one preview is correct.
+  const item = segment.preview.items[0];
+  const covered = new Set<string>(item?.highlights ?? []);
+  for (const a of item?.arrows ?? []) {
+    covered.add(a.from);
+    covered.add(a.to);
+  }
+  const hasUncovered = squaresInClause(right).some((sq) => !covered.has(sq));
+  if (!hasUncovered) return issues;
 
   issues.push({
     level: "warn",

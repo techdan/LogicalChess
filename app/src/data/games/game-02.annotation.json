@@ -294,8 +294,8 @@
           },
           {
             "type": "preview",
-            "original": "It is also stronger than 2.Bc4, which is less forcing.",
-            "text": "2.Bc4 develops a bishop, but Black has more freedom than after Nf3.",
+            "original": "It is also stronger than 2.Bc4,",
+            "text": "2.Bc4 also develops a piece.",
             "preview": {
               "mode": "single",
               "items": [
@@ -303,7 +303,7 @@
                   "id": "game-02-2w-alternative-move-2",
                   "category": "alternative-move",
                   "title": "2.Bc4 (Bishop to c4)",
-                  "description": "Also developing, but less forcing than Nf3 because Black can choose more freely.",
+                  "description": "A natural developing move for the bishop.",
                   "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
                   "highlights": [
                     "f1",
@@ -325,6 +325,11 @@
                 "end": 61
               }
             ]
+          },
+          {
+            "type": "text",
+            "original": "which is less forcing.",
+            "text": "It is less forcing than Nf3, so Black keeps more freedom in how he replies."
           },
           {
             "type": "preview",
@@ -669,16 +674,15 @@
             "text": "White's idea is to build a broad center with d4 and, if Black captures, recapture with the c-pawn.",
             "newParagraph": true,
             "preview": {
-              "mode": "single",
+              "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-4w-plan-1",
-                  "category": "plan",
-                  "title": "White prepares d4",
-                  "description": "The c3 pawn supports d4. The preview shows the intended central break, without inventing Black's missing reply.",
-                  "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+                  "id": "game-02-4w-variation-step-1",
+                  "category": "variation-step",
+                  "title": "5.d4 (Pawn to d4)",
+                  "description": "White advances the d-pawn, attacking both the e5 pawn and the c5 bishop.",
+                  "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
                   "highlights": [
-                    "c3",
                     "d2",
                     "d4",
                     "e5",
@@ -688,7 +692,38 @@
                     {
                       "from": "d2",
                       "to": "d4"
-                    },
+                    }
+                  ]
+                },
+                {
+                  "id": "game-02-4w-variation-step-2",
+                  "category": "variation-step",
+                  "title": "5...exd4 (Pawn takes on d4)",
+                  "description": "To save the e-pawn, Black is forced to capture on d4.",
+                  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+                  "highlights": [
+                    "e5",
+                    "d4"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "e5",
+                      "to": "d4"
+                    }
+                  ]
+                },
+                {
+                  "id": "game-02-4w-variation-step-3",
+                  "category": "variation-step",
+                  "title": "6.cxd4 (Pawn takes on d4)",
+                  "description": "White recaptures with the c-pawn and ends up with two strong pawns in the center.",
+                  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+                  "highlights": [
+                    "c3",
+                    "d4",
+                    "e4"
+                  ],
+                  "arrows": [
                     {
                       "from": "c3",
                       "to": "d4"
@@ -894,30 +929,54 @@
             "text": "Black's queen now supports a tactic: trade on d4, then take e4 with check.",
             "newParagraph": true,
             "preview": {
-              "mode": "single",
+              "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-5b-plan-1",
-                  "category": "plan",
-                  "title": "Black threatens the e4 pawn",
-                  "description": "The arrows show the intended pawn exchange and queen capture; the book states the plan without specifying White's intervening move.",
-                  "fen": "r1b1k1nr/ppppqppp/1bn5/4p3/2BPP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6",
+                  "id": "game-02-5b-variation-step-1",
+                  "category": "variation-step",
+                  "title": "6...exd4 (Pawn takes on d4)",
+                  "description": "Black opens the center by capturing the d-pawn.",
+                  "fen": "r1b1k1nr/ppppqppp/1bn5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 7",
                   "highlights": [
                     "e5",
-                    "d4",
-                    "c3",
-                    "e4",
-                    "e7"
+                    "d4"
                   ],
                   "arrows": [
                     {
                       "from": "e5",
                       "to": "d4"
-                    },
+                    }
+                  ]
+                },
+                {
+                  "id": "game-02-5b-variation-step-2",
+                  "category": "variation-step",
+                  "title": "7.cxd4 (Pawn takes on d4)",
+                  "description": "White recaptures, but now the e4 pawn is left undefended.",
+                  "fen": "r1b1k1nr/ppppqppp/1bn5/8/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+                  "highlights": [
+                    "c3",
+                    "d4",
+                    "e4"
+                  ],
+                  "arrows": [
                     {
                       "from": "c3",
                       "to": "d4"
-                    },
+                    }
+                  ]
+                },
+                {
+                  "id": "game-02-5b-tactical-motif-3",
+                  "category": "tactical-motif",
+                  "title": "7...Qxe4+ (Queen takes on e4, check)",
+                  "description": "The queen grabs the loose e4 pawn with check, winning a pawn.",
+                  "fen": "r1b1k1nr/pppp1ppp/1bn5/8/2BPq3/5N2/PP3PPP/RNBQK2R w KQkq - 0 8",
+                  "highlights": [
+                    "e7",
+                    "e4"
+                  ],
+                  "arrows": [
                     {
                       "from": "e7",
                       "to": "e4"
@@ -1226,16 +1285,16 @@
           {
             "type": "preview",
             "original": "After 7...Na5 8.Bd3, White threatens 9.b4 to win the awkward knight.",
-            "text": "The flashy retreat to a5 would leave the knight vulnerable to b4.",
+            "text": "The flashy retreat to a5 lets White trap the knight: after 8.Bd3, the threat of 9.b4 leaves it no safe square.",
             "newParagraph": true,
             "preview": {
-              "mode": "single",
+              "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-7b-alternative-move-1",
-                  "category": "alternative-move",
+                  "id": "game-02-7b-variation-step-1",
+                  "category": "variation-step",
                   "title": "7...Na5 (Knight to a5)",
-                  "description": "The knight goes to the side, where it can become a target.",
+                  "description": "The knight heads to the rim, where it is awkwardly placed.",
                   "fen": "r1b1k2r/ppppqppp/1b3n2/n2Pp3/2B1P3/2P2N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
                   "highlights": [
                     "c6",
@@ -1247,6 +1306,34 @@
                       "to": "a5"
                     }
                   ]
+                },
+                {
+                  "id": "game-02-7b-variation-step-2",
+                  "category": "variation-step",
+                  "title": "8.Bd3 (Bishop to d3)",
+                  "description": "White redeploys the bishop and gets ready to chase the knight.",
+                  "fen": "r1b1k2r/ppppqppp/1b3n2/n2Pp3/4P3/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 2 8",
+                  "highlights": [
+                    "c4",
+                    "d3"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "c4",
+                      "to": "d3"
+                    }
+                  ]
+                },
+                {
+                  "id": "game-02-7b-tactical-motif-3",
+                  "category": "tactical-motif",
+                  "title": "9.b4 traps the knight",
+                  "description": "The pawn attacks the a5 knight, which has no safe retreat - White wins it.",
+                  "fen": "r1b1k2r/ppppqppp/1b3n2/n2Pp3/1P2P3/2PB1N2/P4PPP/RNBQ1RK1 b kq - 0 9",
+                  "highlights": [
+                    "b4",
+                    "a5"
+                  ]
                 }
               ]
             },
@@ -1255,42 +1342,6 @@
                 "paragraphIndex": 0,
                 "start": 72,
                 "end": 175
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "After 8.Bd3 White would threaten 9.b4.",
-            "text": "With the bishop on d3, b4 would chase the knight on a5.",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-7b-plan-2",
-                  "category": "plan",
-                  "title": "b4 would trap the knight",
-                  "description": "This preview shows the position after 7...Na5 8.Bd3, with the b-pawn ready to attack the knight.",
-                  "fen": "r1b1k2r/ppppqppp/1b3n2/n2Pp3/4P3/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 2 8",
-                  "highlights": [
-                    "a5",
-                    "b2",
-                    "b4",
-                    "d3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "b2",
-                      "to": "b4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 65
               }
             ]
           }
@@ -2280,27 +2331,57 @@
             "text": "The hidden point is a direct mating net on the g-file and h-file.",
             "newParagraph": true,
             "preview": {
-              "mode": "single",
+              "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-13b-tactical-motif-7",
-                  "category": "tactical-motif",
-                  "title": "Threat after ...Bf3",
-                  "description": "From the ...Bf3 position, Black threatens Rxg2+ followed by Qh4#.",
-                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2PP1/RN3RK1 w q - 2 16",
+                  "id": "game-02-13b-variation-step-1",
+                  "category": "variation-step",
+                  "title": "16...Rxg2+ (Rook takes on g2, check)",
+                  "description": "With the bishop on f3, the rook crashes through on g2 with check.",
+                  "fen": "rn2k3/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2Pr1/RN3RK1 w q - 0 17",
                   "highlights": [
                     "g8",
                     "g2",
-                    "g1",
-                    "h1",
-                    "h4",
                     "f3"
                   ],
                   "arrows": [
                     {
                       "from": "g8",
                       "to": "g2"
-                    },
+                    }
+                  ]
+                },
+                {
+                  "id": "game-02-13b-variation-step-2",
+                  "category": "variation-step",
+                  "title": "17.Kh1 (King to h1)",
+                  "description": "The king is forced into the corner.",
+                  "fen": "rn2k3/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2Pr1/RN3R1K b q - 1 17",
+                  "highlights": [
+                    "g1",
+                    "h1"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "g1",
+                      "to": "h1"
+                    }
+                  ]
+                },
+                {
+                  "id": "game-02-13b-tactical-motif-3",
+                  "category": "tactical-motif",
+                  "title": "17...Qh4# (Queen to h4, checkmate)",
+                  "description": "The queen swings to h4 with mate: the bishop on f3 and the rook on g2 lock the king in the corner.",
+                  "fen": "rn2k3/ppp2p2/1b1p3B/3Pp3/4P2q/2PB1b2/PPQ2Pr1/RN3R1K w q - 2 18",
+                  "highlights": [
+                    "e7",
+                    "h4",
+                    "f3",
+                    "g2",
+                    "h1"
+                  ],
+                  "arrows": [
                     {
                       "from": "e7",
                       "to": "h4"

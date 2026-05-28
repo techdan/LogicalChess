@@ -585,6 +585,93 @@ function validateInPreviewClaimCoverage(
   return issues;
 }
 
+// Piece-type nouns named in prose: "rook", "the queen", "two bishops". The
+// king is deliberately excluded — it is essentially never an attacker in an
+// "X joins Y and Z" enumeration, but "the king" / "near the king" appears
+// constantly as context for the target, so including it is all false positives.
+const PIECE_NOUN_REGEX = /\b(queen|rook|bishop|knight|pawn)s?\b/gi;
+const NOUN_TO_TYPE: Record<string, string> = {
+  queen: "q", rook: "r", bishop: "b", knight: "n", pawn: "p",
+};
+
+// Cut the prose at the first defensive verb or contrast/comparison connector so
+// only the attacker clause is scanned. Without this, "...attack g4, but the
+// queen defends" or "...the queen cannot guard g4" would read the defender's
+// piece name as if it were an attacker.
+const DEFENDER_OR_CONTRAST_CUTOFF =
+  /(?:;\s|,?\s+(?:but|while|whereas|although|yet|though)\s|\b(?:defend(?:s|ed|ing)?|guard(?:s|ed|ing)?|protect(?:s|ed|ing)?|support(?:s|ed|ing)?)\b)/i;
+
+function attackerClause(text: string): string {
+  const stripped = stripComparativeClauses(text);
+  const m = stripped.match(DEFENDER_OR_CONTRAST_CUTOFF);
+  if (m && m.index !== undefined) return stripped.slice(0, m.index);
+  return stripped;
+}
+
+// §11 check: the piece *types* the prose names as attackers must match the
+// pieces the arrows actually come from. The arrows are derived deterministically
+// (chess.attackers), so when they disagree with the free-text prose, the prose
+// has drifted off a correct board — e.g. naming the "queen" as the third
+// attacker on g4 while the real attacker (and the arrow) is the knight.
+//
+// Scoped tightly to keep the heuristic quiet:
+//   - single-mode piece-action / weakness-map previews only,
+//   - only the converging-attacker case (>=2 arrows on one target), which is
+//     where "X joins Y and Z on T" enumerations — and their naming errors —
+//     live. Single-arrow prose names one piece and rarely drifts, and skipping
+//     it avoids the "bishop attacks the knight on f6" target-noun false positive.
+// Warn-only: a fuzzy prose scan is a net, not a proof, so a rare false positive
+// should surface in /review to skip, not break the build.
+function validateAttackerPieceNames(
+  segment: AnnotationSegment,
+  half: string,
+  segmentIndex: number
+): Issue[] {
+  const issues: Issue[] = [];
+  if (segment.type !== "preview") return issues;
+  if (segment.preview.mode !== "single") return issues;
+  const item = segment.preview.items[0];
+  if (!item || !ATTACK_ARROW_CATEGORIES.has(item.category)) return issues;
+
+  const { count, square } = maxConvergenceCount(segment.preview.items);
+  if (count < 2 || !square) return issues;
+
+  // Pieces the reader is allowed to name: the attackers (arrow `from` squares)
+  // and the victim sitting on the target (arrow `to` squares).
+  const allowedTypes = new Set<string>();
+  for (const arrow of item.arrows ?? []) {
+    const from = pieceOnSquare(item.fen, arrow.from);
+    if (from) allowedTypes.add(from[1]);
+    const to = pieceOnSquare(item.fen, arrow.to);
+    if (to) allowedTypes.add(to[1]);
+  }
+  if (allowedTypes.size === 0) return issues;
+
+  const prose = attackerClause(
+    `${segment.text ?? ""} ${item.title ?? ""} ${item.description ?? ""}`
+  );
+  const named = new Set<string>();
+  PIECE_NOUN_REGEX.lastIndex = 0;
+  for (const m of prose.matchAll(PIECE_NOUN_REGEX)) {
+    named.add(NOUN_TO_TYPE[m[1].toLowerCase()]);
+  }
+
+  const nameOf = (t: string) => PIECE_NAMES[t] ?? t;
+  const stray = [...named].filter((t) => !allowedTypes.has(t)).map(nameOf);
+  if (stray.length === 0) return issues;
+
+  issues.push({
+    level: "warn",
+    half,
+    segment: segmentIndex,
+    message:
+      `prose names ${stray.join(", ")} among the attackers on ${square}, ` +
+      `but the arrows come from ${[...allowedTypes].map(nameOf).join(", ")}; ` +
+      `the arrows are deterministic (chess.attackers) — fix the prose to name the real attackers`,
+  });
+  return issues;
+}
+
 function validateAttackerCount(
   segment: AnnotationSegment,
   half: string,
@@ -1250,6 +1337,7 @@ function validateHalfMoveAnnotation(
       issues.push(...validateStackRule(seg, half, i));
       issues.push(...validateClickTargetGranularity(seg, half, i, normalizedSourceParagraphs));
       issues.push(...validateAttackerCount(seg, half, i));
+      issues.push(...validateAttackerPieceNames(seg, half, i));
       issues.push(...validateVariationChain(seg, half, i, playedMove));
       issues.push(...validateInPreviewClaimCoverage(seg, half, i, playedMove));
       issues.push(...validateCompoundPreviewText(seg, half, i));

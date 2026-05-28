@@ -2036,7 +2036,7 @@
           {
             "type": "preview",
             "original": "Black now attacks the g-pawn three times while only two pieces defend it.",
-            "text": "The rook joins the queen and bishop in piling pressure onto g4.",
+            "text": "The rook joins the knight and bishop in piling pressure onto g4.",
             "newParagraph": true,
             "preview": {
               "mode": "single",
@@ -2048,13 +2048,10 @@
                   "description": "Black increases pressure on the g-pawn and keeps opening lines near the king.",
                   "fen": "rnb1k1r1/ppp1qp2/1b1p1n1p/3Pp3/4P1P1/2PB4/PP2QPPN/RNB2RK1 w q - 1 13",
                   "highlights": [
-                    "g8",
-                    "g4",
-                    "e7",
-                    "b6",
-                    "g1",
                     "c8",
-                    "f6"
+                    "g8",
+                    "f6",
+                    "g4"
                   ],
                   "arrows": [
                     {
@@ -2328,16 +2325,35 @@
           {
             "type": "preview",
             "original": "After 15...Bf3, Black threatens 16...Rxg2+ 17.Kh1 Qh4#.",
-            "text": "The hidden point is a direct mating net on the g-file and h-file.",
+            "text": "After 15...Bf3 it is White's move, but there is no defense — whatever White plays, Black is already threatening mate.",
             "newParagraph": true,
             "preview": {
               "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-13b-variation-step-1",
+                  "id": "game-02-13b-variation-step-7",
+                  "category": "variation-step",
+                  "title": "15...Bf3 (bishop arrives, threat is set)",
+                  "description": "The bishop has come c8–g4–f3. It is now White's move, but White has no defense — Black is threatening to break through on g2.",
+                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2PP1/RN3RK1 b q - 2 16",
+                  "highlights": [
+                    "g4",
+                    "f3",
+                    "g2",
+                    "g8"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "g4",
+                      "to": "f3"
+                    }
+                  ]
+                },
+                {
+                  "id": "game-02-13b-variation-step-8",
                   "category": "variation-step",
                   "title": "16...Rxg2+ (Rook takes on g2, check)",
-                  "description": "With the bishop on f3, the rook crashes through on g2 with check.",
+                  "description": "Whatever White tries on move 16, Black smashes through: the rook sacrifices on g2 with check, guarded by the f3 bishop.",
                   "fen": "rn2k3/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2Pr1/RN3RK1 w q - 0 17",
                   "highlights": [
                     "g8",
@@ -2352,14 +2368,16 @@
                   ]
                 },
                 {
-                  "id": "game-02-13b-variation-step-2",
+                  "id": "game-02-13b-variation-step-9",
                   "category": "variation-step",
                   "title": "17.Kh1 (King to h1)",
-                  "description": "The king is forced into the corner.",
+                  "description": "The king cannot take on g2 because the f3 bishop guards that square, so it is forced into the corner.",
                   "fen": "rn2k3/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2Pr1/RN3R1K b q - 1 17",
                   "highlights": [
                     "g1",
-                    "h1"
+                    "h1",
+                    "g2",
+                    "f3"
                   ],
                   "arrows": [
                     {
@@ -2369,10 +2387,10 @@
                   ]
                 },
                 {
-                  "id": "game-02-13b-tactical-motif-3",
+                  "id": "game-02-13b-tactical-motif-10",
                   "category": "tactical-motif",
                   "title": "17...Qh4# (Queen to h4, checkmate)",
-                  "description": "The queen swings to h4 with mate: the bishop on f3 and the rook on g2 lock the king in the corner.",
+                  "description": "The queen swings from e7 to h4 with mate: the bishop on f3 and the rook on g2 seal the king on h1.",
                   "fen": "rn2k3/ppp2p2/1b1p3B/3Pp3/4P2q/2PB1b2/PPQ2Pr1/RN3R1K w q - 2 18",
                   "highlights": [
                     "e7",
@@ -2401,13 +2419,13 @@
           {
             "type": "preview",
             "original": "In this line, Black exploits the helplessness of White's pinned pawns.",
-            "text": "After ...Bf3, the g2 pawn is pinned to the king and the f2 pawn is tied to its rook, so neither can move to break the attack.",
+            "text": "Still in the 14.Nxg4 line, once the bishop reaches f3, the g2 pawn is pinned to the king on g1 and the f2 pawn is tied to the f1 rook — so neither shield pawn can move to break the attack.",
             "newParagraph": true,
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-13b-tactical-motif-8",
+                  "id": "game-02-13b-tactical-motif-11",
                   "category": "tactical-motif",
                   "title": "g2 and f2 are pinned",
                   "description": "The bishop on f3 pins the g2 pawn to the king on g1, and the b6 bishop pins f2 to the f1 rook. With both shield pawns frozen, the mating ideas land.",

@@ -32,7 +32,7 @@ export function TapZones() {
         onClick={goPrevious}
         aria-label="Previous preview or move"
         tabIndex={-1}
-        className={`${baseClasses} left-0 w-[max(48px,calc((100vw-1280px)/2))]`}
+        className={`${baseClasses} lc-tap-zone-previous left-0 w-[max(48px,calc((100vw-1280px)/2))]`}
       >
         <ChevronLeft className="h-8 w-8" aria-hidden="true" />
       </button>
@@ -41,7 +41,7 @@ export function TapZones() {
         onClick={goNext}
         aria-label="Next preview or move"
         tabIndex={-1}
-        className={`${baseClasses} right-0 w-[max(48px,calc((100vw-1280px)/2))]`}
+        className={`${baseClasses} lc-tap-zone-next right-0 w-[max(48px,calc((100vw-1280px)/2))]`}
       >
         <ChevronRight className="h-8 w-8" aria-hidden="true" />
       </button>

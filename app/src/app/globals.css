@@ -142,6 +142,10 @@ body {
     padding-bottom: 0;
   }
 
+  .lc-tap-zone-next {
+    top: calc(var(--lc-landscape-header-height) + var(--lc-landscape-gap));
+  }
+
   .lc-game-viewer {
     height: 100%;
     max-width: none;

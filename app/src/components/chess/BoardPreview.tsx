@@ -1,159 +1,61 @@
 "use client";
-
+import { ArrowUpRight, ChevronLeft, ChevronRight, MousePointer2, X } from "lucide-react";
 import { Chessboard } from "react-chessboard";
+import { useLayoutEffect, useRef } from "react";
 import { usePreviewBoard } from "@/context/PreviewBoardContext";
 import { PreviewItem } from "@/types/game";
-import { useTheme } from "@/context/ThemeContext";
 import { useSwipe } from "@/hooks/useSwipe";
 
-function PreviewBoard({
-  item,
-  highlightColor,
-  arrowColor,
-  colorTheme,
-}: {
-  item: PreviewItem;
-  highlightColor: string;
-  arrowColor: string;
-  colorTheme: "orange" | "indigo";
-}) {
+function PreviewBoard({ item }: { item: PreviewItem }) {
   const squareStyles: Record<string, React.CSSProperties> = {};
-  const highlightedSquares = new Set(item.highlights || []);
-  for (const arrow of item.arrows || []) {
-    highlightedSquares.add(arrow.from);
-    highlightedSquares.add(arrow.to);
-  }
-
-  for (const square of highlightedSquares) {
-    squareStyles[square] = {
-      backgroundColor: highlightColor,
-    };
-  }
-
-  const arrows = (item.arrows || []).map((arrow) => ({
-    startSquare: arrow.from,
-    endSquare: arrow.to,
-    color: arrowColor,
-  }));
-
-  return (
-    <Chessboard
-      options={{
-        position: item.fen,
-        allowDragging: false,
-        arrows,
-        squareStyles,
-        boardOrientation: "white",
-        darkSquareStyle: colorTheme === "orange" ? undefined : { backgroundColor: "#64748b" },
-        lightSquareStyle: colorTheme === "orange" ? undefined : { backgroundColor: "#e2e8f0" },
-        animationDurationInMs: 200,
-      }}
-    />
-  );
+  const squares = new Set(item.highlights || []);
+  for (const arrow of item.arrows || []) { squares.add(arrow.from); squares.add(arrow.to); }
+  for (const square of squares) squareStyles[square] = { backgroundColor: "rgba(206, 168, 75, .65)" };
+  // Distinct IDs keep the library's square queries away from the hidden game board.
+  return <Chessboard key={`${item.id}-${item.fen}`} options={{ id: "linked-passage-board", position: item.fen, allowDragging: false, allowDrawingArrows: false,
+    arrows: (item.arrows || []).map((arrow) => ({ startSquare: arrow.from, endSquare: arrow.to, color: "rgba(173, 107, 40, .88)" })),
+    squareStyles, boardOrientation: "white", darkSquareStyle: { backgroundColor: "#708878" }, lightSquareStyle: { backgroundColor: "#ece9da" }, animationDurationInMs: 0 }} />;
 }
 
 export function BoardPreview() {
-  const {
-    activeGroup,
-    activeItemCount,
-    activeItemIndex,
-    canGoToNextPreviewItem,
-    canGoToPreviousPreviewItem,
-    goToNextPreviewItem,
-    goToPreviousPreviewItem,
-    setActiveItemIndex,
-  } = usePreviewBoard();
-  const { colorTheme } = useTheme();
-
-  const highlightColor =
-    colorTheme === "orange" ? "rgba(255, 170, 0, 0.5)" : "rgba(99, 102, 241, 0.5)";
-
-  const arrowColor =
-    colorTheme === "orange" ? "rgba(255, 170, 0, 0.8)" : "rgba(99, 102, 241, 0.8)";
-
+  const { activeGroup, activeItemCount, activeItemIndex, canGoToNextPreviewItem, canGoToPreviousPreviewItem,
+    goToNextPreviewItem, goToPreviousPreviewItem, setActiveItemIndex, clearPreviews } = usePreviewBoard();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const activeGroupId = activeGroup?.id;
+  useLayoutEffect(() => {
+    if (!activeGroupId) return;
+    if (panelRef.current) {
+      panelRef.current.scrollTop = 0;
+      if (panelRef.current.parentElement) panelRef.current.parentElement.scrollTop = 0;
+    }
+    // Wait for the companion panel and its reading clearance to exist before
+    // positioning the selected passage above it on a small screen.
+    const isPhone = window.matchMedia("(max-width: 760px)").matches;
+    document.querySelector<HTMLElement>('.lc-passage[aria-pressed="true"]')?.scrollIntoView({ block: isPhone ? "start" : "nearest", behavior: "instant" });
+  }, [activeGroupId]);
   const swipeRef = useSwipe<HTMLDivElement>({
-    onSwipeLeft: () => {
-      if (canGoToNextPreviewItem) goToNextPreviewItem();
-    },
-    onSwipeRight: () => {
-      if (canGoToPreviousPreviewItem) goToPreviousPreviewItem();
-    },
+    onSwipeLeft: () => { if (canGoToNextPreviewItem) goToNextPreviewItem(); },
+    onSwipeRight: () => { if (canGoToPreviousPreviewItem) goToPreviousPreviewItem(); },
     enabled: activeItemCount > 1,
   });
-
-  if (!activeGroup) {
-    return (
-      <div className="lc-preview-empty flex aspect-square w-full max-w-[450px] items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/40 px-6 text-center md:max-w-full lg:max-w-[450px] dark:border-slate-700 dark:bg-slate-900/30">
-        <p className="max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-          Linked boards open here. Tap a highlighted note in the explanation to compare a position with the main board.
-        </p>
-      </div>
-    );
-  }
-
-  const activeItem = activeGroup.payload.items[activeItemIndex];
-  const isStacked = activeItemCount > 1;
-
-  const dotActiveClass =
-    colorTheme === "orange"
-      ? "bg-orange-500 dark:bg-orange-300"
-      : "bg-indigo-500 dark:bg-indigo-300";
-  const chipClass =
-    colorTheme === "orange"
-      ? "bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-100"
-      : "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-100";
-
-  return (
-    <div className="lc-preview-wrap w-full max-w-[450px] md:max-w-full lg:max-w-[450px]">
-      <article
-        ref={swipeRef}
-        className="relative w-full touch-pan-y select-none overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ring-1 ring-black/5 dark:border-slate-700 dark:bg-slate-800 dark:ring-white/10"
-      >
-        <div className="flex h-9 items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-3 lg:h-10 dark:border-slate-700 dark:bg-slate-700">
-          <h4 className="min-w-0 truncate text-sm font-semibold text-slate-900 lg:text-base dark:text-slate-100">
-            {activeItem.title}
-          </h4>
-          {isStacked ? (
-            <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold lg:text-[11px] ${chipClass}`}>
-              {activeItemIndex + 1}/{activeItemCount}
-            </span>
-          ) : null}
-        </div>
-
-        <div className="aspect-square w-full">
-          <PreviewBoard
-            key={activeItem.id}
-            item={activeItem}
-            highlightColor={highlightColor}
-            arrowColor={arrowColor}
-            colorTheme={colorTheme}
-          />
-        </div>
-      </article>
-
-      <div className="mt-3 min-h-[2.75rem] px-1">
-        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          {activeItem.description}
-        </p>
-      </div>
-
-      {isStacked ? (
-        <div className="mt-1 flex items-center justify-center gap-1.5">
-          {activeGroup.payload.items.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-label={`Show preview ${index + 1} of ${activeItemCount}`}
-              onClick={() => setActiveItemIndex(index)}
-              className={`h-2 rounded-full transition-all ${
-                index === activeItemIndex
-                  ? `w-5 cursor-pointer ${dotActiveClass}`
-                  : "w-2 cursor-pointer bg-slate-300 hover:bg-slate-400 dark:bg-slate-600 dark:hover:bg-slate-500"
-              }`}
-            />
-          ))}
-        </div>
-      ) : null}
-    </div>
-  );
+  const close = () => {
+    // Return keyboard focus to the exact passage that opened this diagram.
+    document.querySelector<HTMLElement>('.lc-passage[aria-pressed="true"]')?.focus({ preventScroll: true });
+    clearPreviews();
+  };
+  const item = activeGroup?.payload.items[activeItemIndex];
+  return <div ref={panelRef} id="linked-board-preview" className={`lc-preview-wrap ${item ? "lc-preview-open" : "lc-preview-empty"}`}>
+    <div className="lc-section-label"><span className="lc-eyebrow">On the board</span>{item ? <button className="lc-icon-button" aria-label="Close diagram" onClick={close}><X size={16} aria-hidden="true" /></button> : <ArrowUpRight size={16} aria-hidden="true" />}</div>
+    {item && activeGroup ? <div className="lc-preview-content" ref={swipeRef}>
+      <div className="lc-preview-heading" aria-live="polite"><span className="lc-preview-kicker">Exploring a passage</span><h4>{item.title}</h4></div>
+      <div className="lc-preview-surface" role="img" aria-label={`Diagram: ${item.title}. ${item.description}`}><PreviewBoard item={item} /></div>
+      {activeItemCount > 1 ? <div className="lc-preview-pagination">
+        <button className="lc-icon-button" aria-label="Previous diagram" disabled={!canGoToPreviousPreviewItem} onClick={goToPreviousPreviewItem}><ChevronLeft size={18} aria-hidden="true" /></button>
+        <label><span className="sr-only">Choose a diagram</span><select aria-label="Choose a diagram" value={activeItemIndex} onChange={(event) => setActiveItemIndex(Number(event.target.value))}>{activeGroup.payload.items.map((entry, index) => <option key={entry.id} value={index}>{index + 1} / {activeItemCount} · {entry.title}</option>)}</select></label>
+        <button className="lc-icon-button" aria-label="Next diagram" disabled={!canGoToNextPreviewItem} onClick={goToNextPreviewItem}><ChevronRight size={18} aria-hidden="true" /></button>
+      </div> : null}
+      <p className="lc-preview-description">{item.description}</p>
+      <details className="lc-preview-source"><summary>From the passage</summary><blockquote>{activeGroup.triggerText.replace(/\*([^*]+)\*/g, "$1")}</blockquote></details>
+    </div> : <div className="lc-preview-invitation"><div className="lc-diagram-symbol" aria-hidden="true"><MousePointer2 size={24} strokeWidth={1.2} /></div><h4>See the idea.</h4><p>Select an underlined passage to explore its pieces, plans, or alternative moves.</p><span>Your place in the game stays here.</span></div>}
+  </div>;
 }

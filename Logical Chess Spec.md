@@ -6,7 +6,7 @@ Logical Chess turns Irving Chernev's "Logical Chess: Move By Move" into an inter
 
 This document is now the single root spec for the project. Older architecture and annotation docs have been moved to `docs/archive/`.
 
-Operational guide for generating annotations: see `Annotation Guide.md` (rubric, 12-category preview taxonomy, prompt template, validators).
+Operational guide for generating annotations: see `Annotation Guide.md` (rubric, preview categories, prompt template, validators).
 
 ## Product Goal
 
@@ -133,7 +133,7 @@ When a sentence is clicked:
 - the linked preview should open in the preview area
 - the clicked text should be visually active
 - the preview should feel aligned with the clicked sentence
-- preview pagination should live in the explanation header so the board area does not shift between moves
+- the persistent bottom bar walks through the move explanation, each linked passage and all of its diagrams, then the next move; its labels show the next action. Direct diagram pagination remains available beside the board.
 
 Dense passages may open a vertical stack of preview cards rather than one oversized board.
 
@@ -154,7 +154,7 @@ This keeps each game isolated and avoids giant global files.
 
 ### Current Reality
 
-The current runtime loads the clean Game 1, Game 2, and Game 3 paths:
+The current runtime loads Games 1–4:
 
 - `app/src/data/games/game-01.json`
 - `app/src/data/games/game-01.annotation.json`
@@ -162,6 +162,8 @@ The current runtime loads the clean Game 1, Game 2, and Game 3 paths:
 - `app/src/data/games/game-02.annotation.json`
 - `app/src/data/games/game-03.json`
 - `app/src/data/games/game-03.annotation.json`
+- `app/src/data/games/game-04.json`
+- `app/src/data/games/game-04.annotation.json`
 
 The learner-facing UI has one modernized annotation track plus `Original` as a
 comparison view. `Original` must render from the parsed book source in
@@ -186,8 +188,8 @@ Use paragraph-first, sentence-aware segmentation:
 - Keep meaningful clauses together when they describe one idea.
 - Split when the reader needs a different board state to understand the next step.
 - Avoid over-fragmenting a paragraph into dozens of tiny clicks unless the passage is truly a move-by-move sequence.
-- Add `sourceRefs` for preview segments after annotation generation so the
-  exact original book text can reuse the same board previews.
+- Select `sourceRefs` before rewriting a preview's passage, so the exact
+  original book text and modern explanation retain the same board connection.
 
 Good segmentation:
 
@@ -241,7 +243,7 @@ Do not invent unmentioned moves just to make a plan legal. If the text describes
 
 The current shared game types live in `app/src/types/game.ts`.
 
-The learner-facing annotation format should converge on something like this:
+The learner-facing annotation format uses this shape:
 
 ```ts
 interface GameAnnotations {
@@ -257,6 +259,7 @@ interface MoveAnnotation {
 }
 
 interface HalfMoveAnnotation {
+  sourceHash: string; // Required by the compiler; identifies normalized source paragraphs.
   segments: AnnotationSegment[];
 }
 
@@ -288,6 +291,7 @@ interface PreviewItem {
   fen: string;
   highlights: string[];
   arrows?: { from: string; to: string }[];
+  position: PreviewPosition; // Explicit game ply, replayed line, or justified abstract diagram.
 }
 ```
 
@@ -298,6 +302,8 @@ Notes:
   `normalizeBookText` is applied. The `Original` view uses these ranges to wrap
   exact book text with the matching preview payload.
 - `mode: "stack"` supports grouped preview cards for alternatives.
+- Every segment has one exact source range. All ranges together partition each paragraph without omissions, overlaps, or reordering.
+- `position` and `sourceHash` are build-time metadata. The reader renders the existing FEN and preview payload; it does not infer boards or source links.
 - This is the current annotation shape. Deprecated `clickable` + single-board
   annotation files are not part of the active app.
 
@@ -319,7 +325,10 @@ Notes:
 3. Extract explanation text.
 4. Replay moves with `chess.js` to generate legal positions.
 5. Produce base per-game JSON.
-6. Produce annotation JSON at build time.
+6. Select exact source ranges, preserve every passage in modern prose, and author explicit position recipes.
+7. Compile preview FENs and validate complete source coverage, replay, schema, and attack geometry before publishing annotation JSON.
+
+New games use the reusable `parse-game.ts` and compact `scripts/authoring/game-NN.ts` draft. `author-game.ts` expands editorial choices into the unchanged runtime JSON format. It generates repeated source text, exact offsets, hashes, IDs, board states, and move glosses, while rejecting source drift and ambiguous boundaries. Game 4 is the first completed pilot: 35 half-moves and 79 source paragraphs. Games 1–3 retain their reviewed runtime files. See the Annotation Guide for the per-game commands and review procedure.
 
 There should be no runtime LLM dependency.
 
@@ -369,18 +378,37 @@ The codebase today has two remaining transitional concerns:
 - Games are being added one at a time through per-game parser and annotation files
 - preview area currently shows one preview group at a time
 
-The explanation panel header is the stable home for move navigation and preview paging. Consecutive linked annotations in the text should be visually separated so they do not read like one long sentence.
+The reader uses a warm paper palette, serif book typography, and a three-column desktop reading desk: the played game on the left, the book in the center, and optional passage diagrams on the right. The text-style control stays in the reading header. The bottom bar, plain arrow keys, and reserved left/right tap gutters share one reversible reading path: move explanation, each linked passage in text order, every diagram in that passage, then the next move. Previous retraces the same steps, including returning to the current move explanation before leaving it. The active passage is brought into view without reflowing the text. Footer labels identify the next action and show passage/diagram progress.
 
-These are implementation leftovers from annotation experimentation. They are not the final product direction.
+The move picker is one visibly joined control, including its list icon, move label, and dropdown chevron. It and Shift + arrow keys jump directly between played moves. Native dropdown options explicitly set foreground and background colors in both themes. Tablet tap gutters reserve their own space and never cover the book or controls. Escape closes the diagram and returns focus to its passage. Ordinary scrolling remains available for reading the full prose; no wheel gesture is hijacked.
+
+Adjacent links stay in their authored paragraph and wrap as normal inline text. Underlines show what is clickable; a background and stronger underline show the active passage without changing font weight or line wrapping. Passage links support Enter and Space. Opening a diagram never selects an invented move or changes the played position.
+
+On tablet widths, the companion column shows the game board until a passage is selected, then shows that passage's diagram. Closing the diagram returns to the game board. On phones, the book follows the game board and selected diagrams appear in a compact bottom companion panel above navigation. The selected passage is positioned above the panel; the book remains scrollable. Dense passages retain all preview items with explicit previous/next diagram controls and an item selector. The exact triggering passage is available in the diagram's “From the passage” disclosure.
+
+## Source-First Editorial Approach
+
+Choose links before building boards or rewriting the prose:
+
+1. Read a complete source paragraph and identify the question a board would answer: where, why, or what if.
+2. Select the exact sentence or clause that asks that question. Keep its explanation and conclusion together. A notation token or square name alone does not require a separate preview.
+3. Use the current board with highlights/arrows for a positional idea. Replay only the stated moves for an alternative or variation. Preserve every book idea, whether linked or plain text.
+4. Rewrite for clarity while retaining that source anchor and the paragraph structure.
+5. Review the passage and board together in Modern and Original. A valid FEN or a high link count does not establish a useful lesson.
+
+Games 1–3 have been rebuilt with explicit user authorization using this approach. Their 225 source paragraphs are fully accounted for, and every preview has a reproducible position recipe. Game 1 is again the read-only reference. The existing per-game rendering contract remains intact.
+
+The sync-source-refs.ts script fills missing ranges only from a unique exact match of segment.original in normalized source paragraphs. Existing ranges must match the selected source exactly. Ambiguous or stale anchors require editorial review. It never uses token similarity, word overlap, or sentence order to assign a board. The --check option audits without writing.
+
+The compiler checks a source hash per half-move, complete ordered paragraph coverage, exact source slices, and deterministic replay of every board. Plans can use intention arrows or an explicitly documented hypothetical turn; they never require invented replies. Each comparison branch carries its own complete replay recipe. The old token generator, character-count rules, and heuristic repair dashboard are removed. The Annotation Guide documents authoring and validation.
+
+Runtime rendering and preview navigation derive from the same ordered text spans. Original always comes from the parsed source. Keep selection optional and the reading surface stable; do not add a separate reading mode or automatic board-selection system to compensate for unclear anchors.
 
 ## Near-Term Roadmap
 
-1. Replace model comparison UI with one default learner-facing annotation track.
-2. Keep `Original` as a comparison option.
-3. Introduce readable notation glosses.
-4. Upgrade the preview area to support better sentence anchoring and multiple open preview cards.
-5. Migrate to one annotation file per game.
-6. Keep all book content while reducing over-fragmentation.
+1. Apply source-first selection to the next game, reviewing complete passages before generating previews.
+2. Test dense passages with the intended reader: can they spot a link, predict its board, and resume reading without losing their place?
+3. Add simultaneous comparison boards only if that reading test demonstrates a need. Do not rebuild the app or migrate the schema merely to change editorial selection.
 
 ## Quality Bar
 
@@ -400,6 +428,9 @@ cd app
 npm install
 npm run dev
 npm run lint
+npx tsx scripts/author-game.ts 4 --check
+npx tsx scripts/compile-annotation.ts all --check
+npx tsx --test scripts/*.test.ts scripts/*.test.tsx tests/*.test.tsx
 npx tsx scripts/parse-game1.ts
 npx tsx scripts/parse-game2.ts
 npx tsx scripts/parse-game3.ts
@@ -412,6 +443,8 @@ npx tsx scripts/validate-annotation.ts 3
 npx tsx scripts/report-annotation.ts 1
 npx tsx scripts/report-annotation.ts 2
 npx tsx scripts/report-annotation.ts 3
+npx tsx --test scripts/source-refs.test.ts scripts/reading.test.tsx
+npx tsx --test tests/reader-navigation.test.tsx
 ```
 
 ## Documentation Policy

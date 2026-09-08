@@ -13,15 +13,18 @@ import game02Data from "@/data/games/game-02.json";
 import game02Annotations from "@/data/games/game-02.annotation.json";
 import game03Data from "@/data/games/game-03.json";
 import game03Annotations from "@/data/games/game-03.annotation.json";
+import game04Data from "@/data/games/game-04.json";
+import game04Annotations from "@/data/games/game-04.annotation.json";
 import { Game, GameAnnotations } from "@/types/game";
 
-const games: Game[] = [game01Data as Game, game02Data as Game, game03Data as Game];
+const games: Game[] = [game01Data as Game, game02Data as Game, game03Data as Game, game04Data as Game];
 const gameSummaries = games.map((game) => ({ id: game.id, metadata: game.metadata }));
 
 const annotationsMap: Record<number, GameAnnotations> = {
   1: game01Annotations as GameAnnotations,
   2: game02Annotations as GameAnnotations,
   3: game03Annotations as GameAnnotations,
+  4: game04Annotations as GameAnnotations,
 };
 
 function HomeContent() {
@@ -64,7 +67,7 @@ function HomeContent() {
 
   return (
     <ThemeProvider>
-      <div className="lc-app-shell min-h-screen bg-slate-50 transition-colors duration-300 md:flex md:h-dvh md:flex-col md:overflow-hidden dark:bg-slate-900">
+      <div className="lc-app-shell">
         <GameProvider
           key={selectedGame.id}
           game={selectedGame}
@@ -78,7 +81,7 @@ function HomeContent() {
               selectedGameId={selectedGame.id}
               onSelectGame={handleSelectGame}
             />
-            <main className="lc-app-main relative pb-3 pt-1.5 md:min-h-0 md:flex-1 md:overflow-hidden lg:pb-5 lg:pt-2">
+            <main className="lc-app-main">
               <GameViewer />
             </main>
           </PreviewBoardProvider>

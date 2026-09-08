@@ -7,6 +7,7 @@ import * as path from "path";
 import { fileURLToPath } from "url";
 import type { Game } from "../src/types/game";
 import { normalizeBookText } from "../src/lib/text";
+import { sourceHash } from "./lib/annotation-engine";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -31,6 +32,7 @@ if (halfArg === "opening") {
   paragraphs = side?.explanation.source?.paragraphs ?? [];
 }
 
+console.log(`sourceHash: ${sourceHash(paragraphs)}`);
 paragraphs.forEach((raw, idx) => {
   const norm = normalizeBookText(raw);
   console.log(`\n--- paragraph ${idx} (len=${norm.length}) ---`);

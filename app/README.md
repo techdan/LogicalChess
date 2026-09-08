@@ -13,7 +13,7 @@ For product direction, architecture, and the annotation pipeline see the repo ro
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run dev          # http://localhost:3100 (dedicated chess port)
 npm run build
 npm run lint
 npx tsc --noEmit     # typecheck only
@@ -21,19 +21,33 @@ npx tsc --noEmit     # typecheck only
 
 ## Annotation pipeline (per game N)
 
+New games use the compact draft workflow (Game 4 is the reference):
+
 ```bash
-npx tsx scripts/parse-game<N>.ts                  # writes game-NN.json
-npx tsx scripts/fix-stack-ids.ts <N>              # repair script
-npx tsx scripts/fix-stack-descriptions.ts <N>     # repair script
-npx tsx scripts/strip-played-move-previews.ts <N> # retire stale played-move segments
-npx tsx scripts/validate-annotation.ts <N>        # exits non-zero on error
-npx tsx scripts/report-annotation.ts <N>          # coverage table
-npx tsx scripts/build-review-data.ts              # writes review-bugs.json for /review
+npx tsx scripts/parse-game.ts 4 ../book/epub_extracted/OEBPS/text00008.html "The Kingside Attack"
+npx tsx scripts/author-game.ts 4 --source-hash
+# Edit scripts/authoring/game-04.ts from the generated source packet.
+npx tsx scripts/author-game.ts 4
+npx tsx scripts/author-game.ts 4 --check
 ```
 
-See **§14 Workflow** in `Annotation Guide.md` for the full generate → validate → review → fix loop.
+Add the new source/annotation imports to `src/app/page.tsx`. The following diagnostics apply to all published games; the old per-game parsers remain for the protected Games 1–3.
+
+```bash
+npx tsx scripts/parse-game<N>.ts                  # writes game-NN.json
+npx tsx scripts/inspect-paragraphs.ts <N> <half>  # source ranges and hash
+npx tsx scripts/sync-source-refs.ts <N> --check   # audit exact anchors
+npx tsx scripts/compile-annotation.ts <N>        # derive FENs from authored recipes
+npx tsx scripts/compile-annotation.ts all --check # source, replay, and schema checks
+npx tsx scripts/validate-annotation.ts <N>        # exits non-zero on error
+npx tsx scripts/report-annotation.ts <N>          # coverage table
+npx tsx --test scripts/*.test.ts scripts/*.test.tsx tests/*.test.tsx
+```
+
+See **Authoring and validation** in `Annotation Guide.md`. Select exact source passages before rewriting or building boards. Every source paragraph remains accounted for, including plain text. The compiler verifies source hashes, coverage, and board provenance. Game 1 remains read-only unless the user explicitly authorizes edits.
 
 ## Routes
 
 - `/` — the main reader: board, captures, preview board, explanation panel, move browser.
-- `/review` — internal validator-bug review tool. Loads `src/data/review-bugs.json`; export decisions and apply with `scripts/apply-review-decisions.ts`.
+
+The obsolete heuristic repair dashboard and token-based annotation generator have been removed.

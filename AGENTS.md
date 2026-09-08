@@ -25,10 +25,12 @@ Legacy architecture and annotation docs have been moved to `docs/archive/`.
 - The preview area should eventually support multiple cards at once for dense passages and alternative-move lists.
 - Preserve the book's paragraph structure unless a split is necessary for understanding.
 - Do not over-fragment passages just because many words could be clickable.
+- Select exact source passages before rewriting or building boards. Every segment, including plain text, covers one contiguous `sourceRef`; together they cover every source paragraph in order.
+- Every annotation half has a `sourceHash`, and every preview has a deterministic `position` recipe. Run the compiler check after editing. The UI consumes the existing `segments` and `preview.items` payloads; these metadata fields are build-time concerns.
 
 ## Current Transitional State
 
-The current app now loads the clean Game 1, Game 2, and Game 3 paths:
+The current app loads Games 1–4:
 
 - `app/src/data/games/game-01.json`
 - `app/src/data/games/game-01.annotation.json`
@@ -36,11 +38,15 @@ The current app now loads the clean Game 1, Game 2, and Game 3 paths:
 - `app/src/data/games/game-02.annotation.json`
 - `app/src/data/games/game-03.json`
 - `app/src/data/games/game-03.annotation.json`
+- `app/src/data/games/game-04.json`
+- `app/src/data/games/game-04.annotation.json`
 - a learner-facing text-style toggle for `Modern / Original`
 
 The old Codex-vs-Claude annotation split is deprecated. Do not recreate `*.codex.json`
 Do not recreate `game-01.claude.json` or any `*.claude.json` annotation file.
 The only active annotation path is `game-NN.annotation.json`.
+
+For Game 4 and subsequent games, edit the compact draft `app/scripts/authoring/game-NN.ts` and run `author-game.ts N` to produce that runtime file. Use the reusable `parse-game.ts` for new source chapters. Do not hand-edit generated runtime JSON; `author-game.ts N --check` detects divergence. See the compact workflow in the Annotation Guide.
 
 ## Important Paths
 
@@ -56,6 +62,7 @@ LogicalChess/
     |   |-- parse-game2.ts
     |   |-- parse-game3.ts
     |   |-- sync-source-refs.ts
+    |   |-- compile-annotation.ts
     |   |-- validate-annotation.ts
     |   `-- report-annotation.ts
     `-- src/
@@ -92,7 +99,7 @@ If you change the explanation or annotation model, update:
 
 ## Working Rules
 
-- **Game 1 is done and locked.** `app/src/data/games/game-01.annotation.json` is the golden, validator-clean reference and is set read-only on disk. Do not regenerate or edit it without explicit instruction. Games 2 and 3 are also validator-clean (0/0/0).
+- **Games 1–3 were rebuilt using source-first annotations with explicit user authorization.** Game 1 is again the read-only golden reference; do not regenerate or edit it without explicit instruction. All three games pass complete source coverage, replay, schema, and attack-geometry checks. Passing those checks does not certify the teaching quality of a passage.
 - Use per-game files. Do not create one giant cross-game annotation file.
 - Use the real game position by default for previews.
 - Only use minimal boards for truly abstract concepts.
@@ -107,6 +114,9 @@ cd app
 npm install
 npm run dev
 npm run lint
+npx tsx scripts/author-game.ts 4 --check
+npx tsx scripts/compile-annotation.ts all --check
+npx tsx --test scripts/*.test.ts scripts/*.test.tsx tests/*.test.tsx
 npx tsx scripts/parse-game1.ts
 npx tsx scripts/parse-game2.ts
 npx tsx scripts/parse-game3.ts

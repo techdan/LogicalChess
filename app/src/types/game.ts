@@ -97,7 +97,24 @@ export interface PreviewItem {
   fen: string;
   highlights: string[];
   arrows?: { from: string; to: string }[];
+  /** Build-time provenance. The reader continues to render fen. */
+  position?: PreviewPosition;
 }
+
+export type PreviewPosition =
+  | { kind: "game"; ply: number }
+  | {
+      kind: "line";
+      ply: number;
+      moves: string[];
+      /** Explicitly stated threat/plan, with no invented intervening move. */
+      hypothetical?: { turn: "w" | "b"; moveNumber: number; reason: string; afterMoves?: number };
+    }
+  | {
+      kind: "diagram";
+      pieces: { square: string; color: "w" | "b"; type: PieceType }[];
+      reason: string;
+    };
 
 export interface PreviewPayload {
   mode: "single" | "stack";
@@ -131,6 +148,8 @@ export type AnnotationSegment = TextAnnotationSegment | PreviewAnnotationSegment
 
 export interface HalfMoveAnnotation {
   segments: AnnotationSegment[];
+  /** SHA-256 of normalized source paragraphs; detects stale character offsets. */
+  sourceHash?: string;
 }
 
 export interface MoveAnnotation {

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated editorial input; the EPUB and parsed game remain the sources.
+/scripts/authoring/*.source.txt

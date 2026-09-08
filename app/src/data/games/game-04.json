@@ -1,0 +1,945 @@
+{
+  "id": 4,
+  "metadata": {
+    "gameNumber": 4,
+    "white": "Blackburne",
+    "black": "Blanchard",
+    "location": "London",
+    "year": 1891,
+    "opening": "King’s Gambit Declined",
+    "result": "1-0",
+    "section": "The Kingside Attack"
+  },
+  "moves": [
+    {
+      "moveNumber": 1,
+      "white": {
+        "san": "e4",
+        "uci": "e2e4",
+        "from": "e2",
+        "to": "e4",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "explanation": {
+          "original": "Values were constant in many fields of endeavour at the time this game was played: *Stories began, “Once upon a time,”* *Tic-tac-toe players put a cross in the central square,* *Checker masters started with 11-15,* *Chess masters opened with 1 e4.* Despite the researches of the scientists, these remain good beginnings.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "787b493db7f718256de7c8a8de7e21ea61cd9a97",
+            "paragraphs": [
+              "Values were constant in many fields of endeavour at the time this game was played:",
+              "*Stories began, “Once upon a time,”*",
+              "*Tic-tac-toe players put a cross in the central square,*",
+              "*Checker masters started with 11-15,*",
+              "*Chess masters opened with 1 e4.*",
+              "Despite the researches of the scientists, these remain good beginnings."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "e5",
+        "uci": "e7e5",
+        "from": "e7",
+        "to": "e5",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "explanation": {
+          "original": "Black opens lines for two of his pieces and establishes equilibrium in the centre.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "22078e958a90170e529b2d9f4446d13440bbe2ae",
+            "paragraphs": [
+              "Black opens lines for two of his pieces and establishes equilibrium in the centre."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "moveNumber": 2,
+      "white": {
+        "san": "f4",
+        "uci": "f2f4",
+        "from": "f2",
+        "to": "f4",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+        "explanation": {
+          "original": "An offer of a pawn to induce Black to surrender his share of the centre. Accepting the gift enables White to continue with 3 Nf3, followed by 4 d4, and dominate the centre with his pawns. In addition, the opening of the f-file will offer White the opportunity of directing his attack at the vulnerable point f7. This is a tender spot whether Black’s king stays at home or castles.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "75dea5941d393c403beac653ea1e53617d97e6af",
+            "paragraphs": [
+              "An offer of a pawn to induce Black to surrender his share of the centre.",
+              "Accepting the gift enables White to continue with 3 Nf3, followed by 4 d4, and dominate the centre with his pawns. In addition, the opening of the f-file will offer White the opportunity of directing his attack at the vulnerable point f7. This is a tender spot whether Black’s king stays at home or castles."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "from": "f8",
+        "to": "c5",
+        "piece": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "rnbqk1nr/pppp1ppp/8/2b1p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3",
+        "explanation": {
+          "original": "Probably the safest way to decline the gambit: 1) The bishop bears down on the centre and controls an excellent diagonal. 2) The bishop supplements the pawn’s attack on d4 and prevents White from moving his d-pawn to d4. 3) The bishop’s presence at c5, overlooking gl, forbids White from castling in a hurry.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "653a462775644c623dc7cb022484015e6d9019e9",
+            "paragraphs": [
+              "Probably the safest way to decline the gambit:",
+              "1) The bishop bears down on the centre and controls an excellent diagonal.",
+              "2) The bishop supplements the pawn’s attack on d4 and prevents White from moving his d-pawn to d4.",
+              "3) The bishop’s presence at c5, overlooking gl, forbids White from castling in a hurry."
+            ]
+          }
+        },
+        "diagramId": "diagram-1"
+      }
+    },
+    {
+      "moveNumber": 3,
+      "white": {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "from": "b1",
+        "to": "c3",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "rnbqk1nr/pppp1ppp/8/2b1p3/4PP2/2N5/PPPP2PP/R1BQKBNR b KQkq - 2 3",
+        "explanation": {
+          "original": "White avoids 3 fxe5 because the reply (coming like a shot, probably) 3...Qh4+ 4 g3 (even worse is 4 Ke2 Qxe4#) 4...Qxe4+ wins a rook for Black. White’s actual move is not as energetic as 3 Nf3, but in playing 3 Nc3 Blackburne was trying to lure his opponent into playing 3....B xgl 4 R xgl Qh4+ 5 g3 Qxh2, when 6 Rg2 followed by 7 fxe5 gives White a fine game.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "8ec90223d6531b3cb0929b2659d355de1355836f",
+            "paragraphs": [
+              "White avoids 3 fxe5 because the reply (coming like a shot, probably) 3...Qh4+ 4 g3 (even worse is 4 Ke2 Qxe4#) 4...Qxe4+ wins a rook for Black.",
+              "White’s actual move is not as energetic as 3 Nf3, but in playing 3 Nc3 Blackburne was trying to lure his opponent into playing 3....B xgl 4 R xgl Qh4+ 5 g3 Qxh2, when 6 Rg2 followed by 7 fxe5 gives White a fine game."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "from": "b8",
+        "to": "c6",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 3 4",
+        "explanation": {
+          "original": "A simple retort to the dubious invitation. Black continues mustering his forces on the field of action. In the fight for control of the centre, his knight does its share by exerting pressure on the squares e5 and d4.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "eb17a7c7147f145fa68ba0d4a4dbe511aa2fd3f4",
+            "paragraphs": [
+              "A simple retort to the dubious invitation.",
+              "Black continues mustering his forces on the field of action. In the fight for control of the centre, his knight does its share by exerting pressure on the squares e5 and d4."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "moveNumber": 4,
+      "white": {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "from": "g1",
+        "to": "f3",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/4PP2/2N2N2/PPPP2PP/R1BQKB1R b KQkq - 4 4",
+        "explanation": {
+          "original": "Did White miss a chance to win material by 4 fxe5 Nxe5 5 d4? No, because 4 fxe5 is met by 4...d6, whereby Black offers a pawn for the sake of securing a free, easy development. The text-move puts an end to the possibility of being bothered by a queen check and revives the threat of winning the e-pawn.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "9a1871ee94831246749fe8ad7d67153ba51b0bb9",
+            "paragraphs": [
+              "Did White miss a chance to win material by 4 fxe5 Nxe5 5 d4? No, because 4 fxe5 is met by 4...d6, whereby Black offers a pawn for the sake of securing a free, easy development.",
+              "The text-move puts an end to the possibility of being bothered by a queen check and revives the threat of winning the e-pawn."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "exf4",
+        "uci": "e5f4",
+        "from": "e5",
+        "to": "f4",
+        "piece": "p",
+        "captured": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/4Pp2/2N2N2/PPPP2PP/R1BQKB1R w KQkq - 0 5",
+        "explanation": {
+          "original": "This is a poor move on at least four counts: 1) In moving a pawn instead of a piece, Black loses sight of the chief objective in all opening strategy: Move the pieces! Get them off the back rank and on the job! 2) He surrenders his hold on the centre and the privileges it confers. 3) He wastes time capturing a pawn which he cannot retain. 4) He permits White to seize the centre next move, which forces a retreat by his bishop and a consequent loss of time. Tarrasch considered a move such as the one just made by Black a worse offence than an outright blunder, such as leaving a piece *en prise.* Instead of this, Black might better have played 4...d6, which holds everything and lets the c8-bishop see daylight.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "a9221d9349f89a2449eed690c98e497c0d6ff6fd",
+            "paragraphs": [
+              "This is a poor move on at least four counts:",
+              "1) In moving a pawn instead of a piece, Black loses sight of the chief objective in all opening strategy: Move the pieces! Get them off the back rank and on the job!",
+              "2) He surrenders his hold on the centre and the privileges it confers.",
+              "3) He wastes time capturing a pawn which he cannot retain.",
+              "4) He permits White to seize the centre next move, which forces a retreat by his bishop and a consequent loss of time.",
+              "Tarrasch considered a move such as the one just made by Black a worse offence than an outright blunder, such as leaving a piece *en prise.*",
+              "Instead of this, Black might better have played 4...d6, which holds everything and lets the c8-bishop see daylight."
+            ]
+          }
+        },
+        "diagramId": "diagram-2"
+      }
+    },
+    {
+      "moveNumber": 5,
+      "white": {
+        "san": "d4",
+        "uci": "d2d4",
+        "from": "d2",
+        "to": "d4",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/3PPp2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 0 5",
+        "explanation": {
+          "original": "Of course! No player should take more than half a second to see the power of this pawn push! The pawn seizes control of a good bit of the centre (occupying d4 and attacking two other important squares), dislodges the bishop from its strong position, and uncovers an attack by his own c1-bishop on the f4-pawn.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "c507f6b2ba61e09162349c2d249bffa89797999b",
+            "paragraphs": [
+              "Of course! No player should take more than half a second to see the power of this pawn push! The pawn seizes control of a good bit of the centre (occupying d4 and attacking two other important squares), dislodges the bishop from its strong position, and uncovers an attack by his own c1-bishop on the f4-pawn."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "Bb4",
+        "uci": "c5b4",
+        "from": "c5",
+        "to": "b4",
+        "piece": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/8/1b1PPp2/2N2N2/PPP3PP/R1BQKB1R w KQkq - 1 6",
+        "explanation": {
+          "original": "It would have been sounder strategy to retreat to e7 instead, where the bishop is invaluable for defence.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "d5f8d3f6a4866c4e36f6a8c90d3e312c52680b01",
+            "paragraphs": [
+              "It would have been sounder strategy to retreat to e7 instead, where the bishop is invaluable for defence."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "moveNumber": 6,
+      "white": {
+        "san": "Bxf4",
+        "uci": "c1f4",
+        "from": "c1",
+        "to": "f4",
+        "piece": "b",
+        "captured": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/8/1b1PPB2/2N2N2/PPP3PP/R2QKB1R b KQkq - 0 6",
+        "explanation": {
+          "original": "White gains a tempo with this capture, as he recovers the lost pawn and develops a piece at the same time.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "6d97996cd3a5e21a0a4a74d416d249be180390dc",
+            "paragraphs": [
+              "White gains a tempo with this capture, as he recovers the lost pawn and develops a piece at the same time."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "d5",
+        "uci": "d7d5",
+        "from": "d7",
+        "to": "d5",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/ppp2ppp/2n5/3p4/1b1PPB2/2N2N2/PPP3PP/R2QKB1R w KQkq - 0 7",
+        "explanation": {
+          "original": "Black attacks the white e-pawn, disputing possession of the centre. Meanwhile, Black gives his queenside pieces more air.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "5dbc5a857862b5ce3f7188d083736358095f816b",
+            "paragraphs": [
+              "Black attacks the white e-pawn, disputing possession of the centre. Meanwhile, Black gives his queenside pieces more air."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "moveNumber": 7,
+      "white": {
+        "san": "e5",
+        "uci": "e4e5",
+        "from": "e4",
+        "to": "e5",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/ppp2ppp/2n5/3pP3/1b1P1B2/2N2N2/PPP3PP/R2QKB1R b KQkq - 0 7",
+        "explanation": {
+          "original": "All pawn moves have positive and negative aspects. (Tarrasch used to say, “Every pawn move loosens the position”) One drawback for White in the advance of his e-pawn is that the occupation of e5 by a pawn deprives his pieces of a useful square. The knight especially operates to great advantage when posted at e5. In compensation, the pawn exercises a cramping effect on Black’s entire position and imposes particular restraint on Black’s king’s knight, which cannot develop naturally at f6.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "95bc9f3f19105a65b4496c895ec8b74a7ec34e5a",
+            "paragraphs": [
+              "All pawn moves have positive and negative aspects. (Tarrasch used to say, “Every pawn move loosens the position”)",
+              "One drawback for White in the advance of his e-pawn is that the occupation of e5 by a pawn deprives his pieces of a useful square. The knight especially operates to great advantage when posted at e5.",
+              "In compensation, the pawn exercises a cramping effect on Black’s entire position and imposes particular restraint on Black’s king’s knight, which cannot develop naturally at f6."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "Bxc3+",
+        "uci": "b4c3",
+        "from": "b4",
+        "to": "c3",
+        "piece": "b",
+        "captured": "n",
+        "isCheck": true,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/ppp2ppp/2n5/3pP3/3P1B2/2b2N2/PPP3PP/R2QKB1R w KQkq - 0 8",
+        "explanation": {
+          "original": "Black is intrigued by the prospect of saddling Blackburne with a doubled pawn, but why capture a piece that is pinned and can do no harm? Why relax the pressure at all? A more commendable procedure was to bring up the reserves, starting with 7...Bf5.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "738aa26b4324531eacec2eb29d3e097dc1a3d4c4",
+            "paragraphs": [
+              "Black is intrigued by the prospect of saddling Blackburne with a doubled pawn, but why capture a piece that is pinned and can do no harm? Why relax the pressure at all?",
+              "A more commendable procedure was to bring up the reserves, starting with 7...Bf5."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "moveNumber": 8,
+      "white": {
+        "san": "bxc3",
+        "uci": "b2c3",
+        "from": "b2",
+        "to": "c3",
+        "piece": "p",
+        "captured": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r1bqk1nr/ppp2ppp/2n5/3pP3/3P1B2/2P2N2/P1P3PP/R2QKB1R b KQkq - 0 8",
+        "explanation": {
+          "original": "In return for the handicap of the doubled pawns (little enough, since the advance c4 forces an exchange and undoubles the pawns) White enjoys advantages in his two bishops and in the open b-file which his rook will put to good use.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "f9228e0abc74c7743f03002e26e453b4b369fc7e",
+            "paragraphs": [
+              "In return for the handicap of the doubled pawns (little enough, since the advance c4 forces an exchange and undoubles the pawns) White enjoys advantages in his two bishops and in the open b-file which his rook will put to good use."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "Be6",
+        "uci": "c8e6",
+        "from": "c8",
+        "to": "e6",
+        "piece": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qk1nr/ppp2ppp/2n1b3/3pP3/3P1B2/2P2N2/P1P3PP/R2QKB1R w KQkq - 1 9",
+        "explanation": {
+          "original": "A superficial move, as the bishop could develop to greater effect at f5. There it would hinder White from freely posting his bishop at d3, except at the cost of permitting the bishops to be exchanged. Developing the pieces to squares where they are most effective assures an advantage; preventing the opponent from doing likewise increases it. *It is important to fight for control of the vital squares.*",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "566edfc73017bde503c9da5f89fa65aadd13c1df",
+            "paragraphs": [
+              "A superficial move, as the bishop could develop to greater effect at f5. There it would hinder White from freely posting his bishop at d3, except at the cost of permitting the bishops to be exchanged.",
+              "Developing the pieces to squares where they are most effective assures an advantage; preventing the opponent from doing likewise increases it.",
+              "*It is important to fight for control of the vital squares.*"
+            ]
+          }
+        },
+        "diagramId": "diagram-3"
+      }
+    },
+    {
+      "moveNumber": 9,
+      "white": {
+        "san": "Bd3",
+        "uci": "f1d3",
+        "from": "f1",
+        "to": "d3",
+        "piece": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qk1nr/ppp2ppp/2n1b3/3pP3/3P1B2/2PB1N2/P1P3PP/R2QK2R b KQkq - 2 9",
+        "explanation": {
+          "original": "Clearly an excellent deployment: the bishop reaches out in two directions, ready to take a hand on either side of the board.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "3fbd9da8e171119e1fd602bb7f153f3ea1e03bcd",
+            "paragraphs": [
+              "Clearly an excellent deployment: the bishop reaches out in two directions, ready to take a hand on either side of the board."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "h6",
+        "uci": "h7h6",
+        "from": "h7",
+        "to": "h6",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qk1nr/ppp2pp1/2n1b2p/3pP3/3P1B2/2PB1N2/P1P3PP/R2QK2R w KQkq - 0 10",
+        "explanation": {
+          "original": "Apparently to prevent 10 Ng5 or 10 Bg5. White, who is interested only in completing his development, has not the slightest intention of making either of these moves. The move ...h6 by Black (or h3 by White) should be played only if the h-pawn is to form a base for an attack by pawns, i.e. if it supports an advance by the g-pawn. Defensively, the move does more harm than good, as it loosens the pawn structure and weakens its resistance to attack. It is especially dangerous if the king has castled on the kingside, as the pawn itself, standing out from the ranks, provides a convenient target. Also (as if the foregoing were not enough) it does nothing to further the cause of development and wastes time which should be devoted to the liberation of pieces which are still shut in.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "b276d36d60d16358dea040d206d45a30b6322cb0",
+            "paragraphs": [
+              "Apparently to prevent 10 Ng5 or 10 Bg5.",
+              "White, who is interested only in completing his development, has not the slightest intention of making either of these moves.",
+              "The move ...h6 by Black (or h3 by White) should be played only if the h-pawn is to form a base for an attack by pawns, i.e. if it supports an advance by the g-pawn. Defensively, the move does more harm than good, as it loosens the pawn structure and weakens its resistance to attack. It is especially dangerous if the king has castled on the kingside, as the pawn itself, standing out from the ranks, provides a convenient target. Also (as if the foregoing were not enough) it does nothing to further the cause of development and wastes time which should be devoted to the liberation of pieces which are still shut in."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "moveNumber": 10,
+      "white": {
+        "san": "O-O",
+        "uci": "e1g1",
+        "from": "e1",
+        "to": "g1",
+        "piece": "k",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": "kingside",
+        "fenAfter": "r2qk1nr/ppp2pp1/2n1b2p/3pP3/3P1B2/2PB1N2/P1P3PP/R2Q1RK1 b kq - 1 10",
+        "explanation": {
+          "original": "At one stroke White secures the safety of his king and brings his rook on to an open file. It is true that the file is cluttered up by a knight and bishop, which interfere with the rook’s influence, but they are pieces, not pawns, and can move quickly out of the way.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "50a14216e665149af7b69de2e961fc24ad5c75ba",
+            "paragraphs": [
+              "At one stroke White secures the safety of his king and brings his rook on to an open file. It is true that the file is cluttered up by a knight and bishop, which interfere with the rook’s influence, but they are pieces, not pawns, and can move quickly out of the way."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "Nge7",
+        "uci": "g8e7",
+        "from": "g8",
+        "to": "e7",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qk2r/ppp1npp1/2n1b2p/3pP3/3P1B2/2PB1N2/P1P3PP/R2Q1RK1 w kq - 2 11",
+        "explanation": {
+          "original": "Not the happiest spot for the knight, but how else can it get into the game? Poor as this development is, it is by far preferable to letting the knight stay uselessly at home.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "8bacf67576e21111363c9f1ca312f014290ef11c",
+            "paragraphs": [
+              "Not the happiest spot for the knight, but how else can it get into the game? Poor as this development is, it is by far preferable to letting the knight stay uselessly at home."
+            ]
+          }
+        },
+        "diagramId": "diagram-4"
+      }
+    },
+    {
+      "moveNumber": 11,
+      "white": {
+        "san": "Rb1",
+        "uci": "a1b1",
+        "from": "a1",
+        "to": "b1",
+        "piece": "r",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qk2r/ppp1npp1/2n1b2p/3pP3/3P1B2/2PB1N2/P1P3PP/1R1Q1RK1 b kq - 3 11",
+        "explanation": {
+          "original": "The master makes this move in a flash, while the run-of-the-mill player never even looks at it! What is the rook’s future on this file? It attacks a pawn, but the pawn is easily protected. Why not try for a kingside attack, instead of this futile demonstration? The answer lies in this: the master’s instinct (or perhaps his knowledge or experience) tells him that he must seize any files that are open – control them at once with his rooks or his queen. “Make the moves,” it says, “that conform with the requirements of the position, and you will be suitably rewarded. Play the moves necessary to establish a superior position! Develop your pieces so that they enjoy maximum mobility, and control most of the territory. Direct your efforts to weakening the enemy position, cramping the movements of his pieces, and reducing the capacity of his resistance before you make the first move of a combination. When the time is ripe, the attack will play itself. The decisive combination will stare you in the face.”",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "7a67043ea91c560e2bc3cb3e8b1decc40ba93ba0",
+            "paragraphs": [
+              "The master makes this move in a flash, while the run-of-the-mill player never even looks at it!",
+              "What is the rook’s future on this file? It attacks a pawn, but the pawn is easily protected. Why not try for a kingside attack, instead of this futile demonstration?",
+              "The answer lies in this: the master’s instinct (or perhaps his knowledge or experience) tells him that he must seize any files that are open – control them at once with his rooks or his queen. “Make the moves,” it says, “that conform with the requirements of the position, and you will be suitably rewarded. Play the moves necessary to establish a superior position! Develop your pieces so that they enjoy maximum mobility, and control most of the territory. Direct your efforts to weakening the enemy position, cramping the movements of his pieces, and reducing the capacity of his resistance before you make the first move of a combination. When the time is ripe, the attack will play itself. The decisive combination will stare you in the face.”"
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "b6",
+        "uci": "b7b6",
+        "from": "b7",
+        "to": "b6",
+        "piece": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qk2r/p1p1npp1/1pn1b2p/3pP3/3P1B2/2PB1N2/P1P3PP/1R1Q1RK1 w kq - 0 12",
+        "explanation": {
+          "original": "This too is a move that distinguishes the master from the amateur! How easy it is to advance the pawn, safeguard it from attack, and let the rook bite on granite! Obvious as this defence is, no top-ranking player would rush to adopt it! He would try to avoid disturbing the pawn formation and consider instead such alternatives as 11...Rb8 or 11...Qc8. After the actual move, the light squares on Black’s queenside have been weakened. More to the point, the advance of the pawn deprives the c6-knight of solid support – a circumstance that White will exploit in his forthcoming attack on the king, *away over at the other side of the board.*",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "9ab644f724dd167703941de07d3211c7fb5dbb74",
+            "paragraphs": [
+              "This too is a move that distinguishes the master from the amateur!",
+              "How easy it is to advance the pawn, safeguard it from attack, and let the rook bite on granite! Obvious as this defence is, no top-ranking player would rush to adopt it! He would try to avoid disturbing the pawn formation and consider instead such alternatives as 11...Rb8 or 11...Qc8.",
+              "After the actual move, the light squares on Black’s queenside have been weakened. More to the point, the advance of the pawn deprives the c6-knight of solid support – a circumstance that White will exploit in his forthcoming attack on the king, *away over at the other side of the board.*"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "moveNumber": 12,
+      "white": {
+        "san": "Qd2",
+        "uci": "d1d2",
+        "from": "d1",
+        "to": "d2",
+        "piece": "q",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qk2r/p1p1npp1/1pn1b2p/3pP3/3P1B2/2PB1N2/P1PQ2PP/1R3RK1 b kq - 1 12",
+        "explanation": {
+          "original": "The queen leaves the first rank to enable the rooks to get in touch with each other. They may wish to increase the pressure on an open file by doubling on it, or otherwise work in concert. The full meaning of White’s queen move might easily be overlooked by an opponent who makes plausible but superficial replies. *Chess must not be played mechanically, even in the simplest, most placid positions.*",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "f7e26e09bbccedc2c29d4e09da27b162632b9261",
+            "paragraphs": [
+              "The queen leaves the first rank to enable the rooks to get in touch with each other. They may wish to increase the pressure on an open file by doubling on it, or otherwise work in concert.",
+              "The full meaning of White’s queen move might easily be overlooked by an opponent who makes plausible but superficial replies.",
+              "*Chess must not be played mechanically, even in the simplest, most placid positions.*"
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "O-O",
+        "uci": "e8g8",
+        "from": "e8",
+        "to": "g8",
+        "piece": "k",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": "kingside",
+        "fenAfter": "r2q1rk1/p1p1npp1/1pn1b2p/3pP3/3P1B2/2PB1N2/P1PQ2PP/1R3RK1 w - - 2 13",
+        "explanation": {
+          "original": "Walking right into the teeth of the storm! Before making a move that suggests itself so readily, Black might have asked himself, “How can I exploit White’s one weakness, the doubled pawns on the c-file?” He might then have hit upon 12...Na5, with the object of swinging the knight to c4. There it blockades the doubled pawn, interferes with the free movement of White’s pieces, and in general sticks like a bone in the throat. White could capture the knight, but then he parts with one of his valuable bishops, and as a result of the exchange his pawn position would be inferior to Black’s. Finally, Black could then anchor one of his pieces to great effect on d5, a square from which it could never be evicted by pawns.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "345bdd778e58eaa08d896c7e61b2c36756efb3ae",
+            "paragraphs": [
+              "Walking right into the teeth of the storm!",
+              "Before making a move that suggests itself so readily, Black might have asked himself, “How can I exploit White’s one weakness, the doubled pawns on the c-file?”",
+              "He might then have hit upon 12...Na5, with the object of swinging the knight to c4. There it blockades the doubled pawn, interferes with the free movement of White’s pieces, and in general sticks like a bone in the throat. White could capture the knight, but then he parts with one of his valuable bishops, and as a result of the exchange his pawn position would be inferior to Black’s. Finally, Black could then anchor one of his pieces to great effect on d5, a square from which it could never be evicted by pawns."
+            ]
+          }
+        },
+        "diagramId": "diagram-5"
+      }
+    },
+    {
+      "moveNumber": 13,
+      "white": {
+        "san": "Bxh6",
+        "uci": "f4h6",
+        "from": "f4",
+        "to": "h6",
+        "piece": "b",
+        "captured": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2q1rk1/p1p1npp1/1pn1b2B/3pP3/3P4/2PB1N2/P1PQ2PP/1R3RK1 b - - 0 13",
+        "explanation": {
+          "original": "Blackburne must have snatched this pawn up at lightning speed! At the price of a bishop, he immediately gets two pawns as material return, demolishes the barricade of pawns near the king – and more, as we shall see.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "102557fc2b840ed8ab45c9ef0e9d983ba22c5c9e",
+            "paragraphs": [
+              "Blackburne must have snatched this pawn up at lightning speed!",
+              "At the price of a bishop, he immediately gets two pawns as material return, demolishes the barricade of pawns near the king – and more, as we shall see."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "gxh6",
+        "uci": "g7h6",
+        "from": "g7",
+        "to": "h6",
+        "piece": "p",
+        "captured": "b",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2q1rk1/p1p1np2/1pn1b2p/3pP3/3P4/2PB1N2/P1PQ2PP/1R3RK1 w - - 0 14",
+        "explanation": {
+          "original": "Black must capture the bishop, or be a pawn down without any positional compensation.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "6622263988c61500961a4e03aeab4b5fb11d9596",
+            "paragraphs": [
+              "Black must capture the bishop, or be a pawn down without any positional compensation."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "moveNumber": 14,
+      "white": {
+        "san": "Qxh6",
+        "uci": "d2h6",
+        "from": "d2",
+        "to": "h6",
+        "piece": "q",
+        "captured": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2q1rk1/p1p1np2/1pn1b2Q/3pP3/3P4/2PB1N2/P1P3PP/1R3RK1 b - - 0 14",
+        "explanation": {
+          "original": "Let us see what White’s return is for the piece that he sacrificed: 1) He has two pawns in tangible assets. 2) His queen is powerfully placed in enemy territory – threatening mate on the move, in fact! 3) He has ripped away the screen of pawns that sheltered Black’s king. 4) He has a strong attack in prospect, starting with 15 Ng5. 5) If more help is needed, he can call up the reserves (after 15 Ng5) by 16 Rf3, followed by 17 Rg3.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "883c85efdec24ded1356f6b25a92ccafe3f8d0f0",
+            "paragraphs": [
+              "Let us see what White’s return is for the piece that he sacrificed:",
+              "1) He has two pawns in tangible assets.",
+              "2) His queen is powerfully placed in enemy territory – threatening mate on the move, in fact!",
+              "3) He has ripped away the screen of pawns that sheltered Black’s king.",
+              "4) He has a strong attack in prospect, starting with 15 Ng5.",
+              "5) If more help is needed, he can call up the reserves (after 15 Ng5) by 16 Rf3, followed by 17 Rg3."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "Ng6",
+        "uci": "e7g6",
+        "from": "e7",
+        "to": "g6",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2q1rk1/p1p2p2/1pn1b1nQ/3pP3/3P4/2PB1N2/P1P3PP/1R3RK1 w - - 1 15",
+        "explanation": {
+          "original": "Was there any other defence? 1) 14...Nf5 (to interfere with the action of the bishop), then 15 Bxf5 Bxf5 16 Qxc6 picks up the unprotected knight on the queenside, a consequence of Black’s instinctive advance of his b-pawn at his eleventh move. 2) 14...Bf5 15 Bxf5 Nxf5 16 Qxc6, and again White scoops up the unfortunate knight. 3) 14...f5 leaves Black’s bishop *en prise.* White would capture it following Tartakower’s excellent advice: “Take it first and philosophize afterward!”",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "bf5d5bceb4574eabcbf3f034e74cad4ab80a5e71",
+            "paragraphs": [
+              "Was there any other defence?",
+              "1) 14...Nf5 (to interfere with the action of the bishop), then 15 Bxf5 Bxf5 16 Qxc6 picks up the unprotected knight on the queenside, a consequence of Black’s instinctive advance of his b-pawn at his eleventh move.",
+              "2) 14...Bf5 15 Bxf5 Nxf5 16 Qxc6, and again White scoops up the unfortunate knight.",
+              "3) 14...f5 leaves Black’s bishop *en prise.* White would capture it following Tartakower’s excellent advice: “Take it first and philosophize afterward!”"
+            ]
+          }
+        },
+        "diagramId": "diagram-6"
+      }
+    },
+    {
+      "moveNumber": 15,
+      "white": {
+        "san": "Ng5",
+        "uci": "f3g5",
+        "from": "f3",
+        "to": "g5",
+        "piece": "n",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2q1rk1/p1p2p2/1pn1b1nQ/3pP1N1/3P4/2PB4/P1P3PP/1R3RK1 b - - 2 15",
+        "explanation": {
+          "original": "Again threatening mate at h7. This is speedier than the brutal alternative 15 Bxg6 fxg6 16 Qxg6+ followed by 17 Qxe6, which wins material, and eventually the game. Blackburne heeds the injunction laid down by Baron von Heydebrand und der Lasa, who flourished in the nineteenth century: “The simplest and the shortest way of winning is the best way.”",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "3112df33af1cc75c7b54acc870a9353b9bbb5d8a",
+            "paragraphs": [
+              "Again threatening mate at h7. This is speedier than the brutal alternative 15 Bxg6 fxg6 16 Qxg6+ followed by 17 Qxe6, which wins material, and eventually the game.",
+              "Blackburne heeds the injunction laid down by Baron von Heydebrand und der Lasa, who flourished in the nineteenth century: “The simplest and the shortest way of winning is the best way.”"
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "Re8",
+        "uci": "f8e8",
+        "from": "f8",
+        "to": "e8",
+        "piece": "r",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qr1k1/p1p2p2/1pn1b1nQ/3pP1N1/3P4/2PB4/P1P3PP/1R3RK1 w - - 3 16",
+        "explanation": {
+          "original": "The rook provides the king with a flight square.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "4b57b84183328ebef19e52894c9865bb5362d372",
+            "paragraphs": [
+              "The rook provides the king with a flight square."
+            ]
+          }
+        },
+        "diagramId": "diagram-7"
+      }
+    },
+    {
+      "moveNumber": 16,
+      "white": {
+        "san": "Rxf7",
+        "uci": "f1f7",
+        "from": "f1",
+        "to": "f7",
+        "piece": "r",
+        "captured": "p",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qr1k1/p1p2R2/1pn1b1nQ/3pP1N1/3P4/2PB4/P1P3PP/1R4K1 b - - 0 16",
+        "explanation": {
+          "original": "Again there is a pleasant choice of winning methods: two others are 16 Bxg6 and if 16...fxg6, then 17 Qh7#; and 16 Nh7, followed by 17 Nf6+ and a quick mate. The move actually made nails down the king and renews the threat of mate on the move.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "133f660aa256500afd47a196894e52e38b175948",
+            "paragraphs": [
+              "Again there is a pleasant choice of winning methods: two others are 16 Bxg6 and if 16...fxg6, then 17 Qh7#; and 16 Nh7, followed by 17 Nf6+ and a quick mate.",
+              "The move actually made nails down the king and renews the threat of mate on the move."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "Bxf7",
+        "uci": "e6f7",
+        "from": "e6",
+        "to": "f7",
+        "piece": "b",
+        "captured": "r",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qr1k1/p1p2b2/1pn3nQ/3pP1N1/3P4/2PB4/P1P3PP/1R4K1 w - - 0 17",
+        "explanation": {
+          "original": "Forced, if Black wants to avoid resigning.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "b8d7b77204215c3e5174fcd5d5a165e5d622d768",
+            "paragraphs": [
+              "Forced, if Black wants to avoid resigning."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "moveNumber": 17,
+      "white": {
+        "san": "Qh7+",
+        "uci": "h6h7",
+        "from": "h6",
+        "to": "h7",
+        "piece": "q",
+        "isCheck": true,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qr1k1/p1p2b1Q/1pn3n1/3pP1N1/3P4/2PB4/P1P3PP/1R4K1 b - - 1 17",
+        "explanation": {
+          "original": "Nudging the king into a fatal situation.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "b4c0d0c0f39629b147122d9c83dd6bc4387ddbe8",
+            "paragraphs": [
+              "Nudging the king into a fatal situation."
+            ]
+          }
+        }
+      },
+      "black": {
+        "san": "Kf8",
+        "uci": "g8f8",
+        "from": "g8",
+        "to": "f8",
+        "piece": "k",
+        "isCheck": false,
+        "isCheckmate": false,
+        "isCastle": null,
+        "fenAfter": "r2qrk2/p1p2b1Q/1pn3n1/3pP1N1/3P4/2PB4/P1P3PP/1R4K1 w - - 2 18",
+        "explanation": {
+          "original": "The only move.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "2fff93abfb49aaf5e921d742bbb5b4e551166611",
+            "paragraphs": [
+              "The only move."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "moveNumber": 18,
+      "white": {
+        "san": "Qxf7#",
+        "uci": "h7f7",
+        "from": "h7",
+        "to": "f7",
+        "piece": "q",
+        "captured": "b",
+        "isCheck": false,
+        "isCheckmate": true,
+        "isCastle": null,
+        "fenAfter": "r2qrk2/p1p2Q2/1pn3n1/3pP1N1/3P4/2PB4/P1P3PP/1R4K1 b - - 0 18",
+        "explanation": {
+          "original": "The danger in playing plausible but perfunctory chess is finely illustrated in this game. Blackburne, who played this and seven other games simultaneously while blindfolded, relied on order and method to achieve victory. It proved easily superior to the move-to-move groping of his sighted opponent.",
+          "summary": "",
+          "keyPrinciples": [],
+          "source": {
+            "hash": "1de55c4e81658536fd833f139154d624618fff40",
+            "paragraphs": [
+              "The danger in playing plausible but perfunctory chess is finely illustrated in this game. Blackburne, who played this and seven other games simultaneously while blindfolded, relied on order and method to achieve victory. It proved easily superior to the move-to-move groping of his sighted opponent."
+            ]
+          }
+        }
+      },
+      "black": null
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "diagram-1",
+      "afterMoveIndex": 3,
+      "fen": "rnbqk1nr/pppp1ppp/8/2b1p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3",
+      "originalImagePath": "Image00034.jpg"
+    },
+    {
+      "id": "diagram-2",
+      "afterMoveIndex": 7,
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/4Pp2/2N2N2/PPPP2PP/R1BQKB1R w KQkq - 0 5",
+      "originalImagePath": "Image00035.jpg"
+    },
+    {
+      "id": "diagram-3",
+      "afterMoveIndex": 15,
+      "fen": "r2qk1nr/ppp2ppp/2n1b3/3pP3/3P1B2/2P2N2/P1P3PP/R2QKB1R w KQkq - 1 9",
+      "originalImagePath": "Image00036.jpg"
+    },
+    {
+      "id": "diagram-4",
+      "afterMoveIndex": 19,
+      "fen": "r2qk2r/ppp1npp1/2n1b2p/3pP3/3P1B2/2PB1N2/P1P3PP/R2Q1RK1 w kq - 2 11",
+      "originalImagePath": "Image00037.jpg"
+    },
+    {
+      "id": "diagram-5",
+      "afterMoveIndex": 23,
+      "fen": "r2q1rk1/p1p1npp1/1pn1b2p/3pP3/3P1B2/2PB1N2/P1PQ2PP/1R3RK1 w - - 2 13",
+      "originalImagePath": "Image00038.jpg"
+    },
+    {
+      "id": "diagram-6",
+      "afterMoveIndex": 27,
+      "fen": "r2q1rk1/p1p2p2/1pn1b1nQ/3pP3/3P4/2PB1N2/P1P3PP/1R3RK1 w - - 1 15",
+      "originalImagePath": "Image00039.jpg"
+    },
+    {
+      "id": "diagram-7",
+      "afterMoveIndex": 29,
+      "fen": "r2qr1k1/p1p2p2/1pn1b1nQ/3pP1N1/3P4/2PB4/P1P3PP/1R3RK1 w - - 3 16",
+      "originalImagePath": "Image00040.jpg"
+    }
+  ]
+}

@@ -128,12 +128,12 @@ export function PreviewBoardProvider({ children }: { children: ReactNode }) {
   // effects.
   useEffect(() => {
     if (!pendingOpenLastRef.current) return;
+    pendingOpenLastRef.current = false;
     if (previewSequence.length === 0) return;
     const last = previewSequence[previewSequence.length - 1];
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPreviewGroups([last]);
     setActiveItemIndex(Math.max(0, last.payload.items.length - 1));
-    pendingOpenLastRef.current = false;
   }, [previewSequence]);
 
   const activeGroupIndexInSequence = useMemo(() => {

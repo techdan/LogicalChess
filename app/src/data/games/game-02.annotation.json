@@ -4,83 +4,32 @@
     {
       "moveNumber": 1,
       "white": {
+        "sourceHash": "c1a7d8b8b3fa841ce2e4a799240db5689e936b9aa5d8d2f2916848264909e0c9",
         "segments": [
           {
-            "type": "text",
-            "original": "1.e4",
-            "text": "White starts with the e-pawn.",
-            "notationGloss": "Pawn to e4",
+            "type": "preview",
+            "original": "One of the best moves on the board! A pawn occupies the centre, and two pieces are freed for action.",
+            "text": "A strong opening move: White occupies a central square and frees two pieces.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
                 "start": 0,
-                "end": 35
+                "end": 100
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "A pawn occupies the centre",
-            "text": "The e4 pawn takes central space and controls d5 and f5.",
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-1w-piece-action-2",
+                  "id": "game-02-1w-piece-action-1",
                   "category": "piece-action",
-                  "title": "The e4 pawn controls central squares",
-                  "description": "After 1.e4, White's pawn attacks d5 and f5, making it harder for Black to use those central squares.",
+                  "title": "A pawn move with two developing benefits",
+                  "description": "The queen and f1 bishop gain routes into the game.",
                   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
                   "highlights": [
                     "e4",
-                    "d5",
-                    "f5"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e4",
-                      "to": "d5"
-                    },
-                    {
-                      "from": "e4",
-                      "to": "f5"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 36,
-                "end": 63
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "two pieces are freed for action",
-            "text": "Moving the e-pawn opens lines for the queen and f1 bishop.",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-1w-geometric-line-3",
-                  "category": "geometric-line",
-                  "title": "The queen and bishop gain paths",
-                  "description": "The e-pawn has moved off e2, so the queen and f1 bishop now have diagonals out of the starting position.",
-                  "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
-                  "highlights": [
                     "d1",
-                    "e2",
-                    "f3",
-                    "g4",
-                    "h5",
-                    "f1",
-                    "d3",
-                    "c4",
-                    "b5",
-                    "a6"
+                    "f1"
                   ],
                   "arrows": [
                     {
@@ -91,69 +40,79 @@
                       "from": "f1",
                       "to": "a6"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 1
+                  }
                 }
               ]
-            },
+            }
+          },
+          {
+            "type": "text",
+            "original": "One hundred and fifty years ago the great Philidor said, “The game cannot better be opened than by advancing the e-pawn two squares.” This advice is still good today.",
+            "text": "Philidor recommended advancing the e-pawn two squares to begin the game. The central space and development it provides remain good reasons for the move.",
+            "newParagraph": true,
             "sourceRefs": [
               {
-                "paragraphIndex": 0,
-                "start": 68,
-                "end": 99
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 166
               }
             ]
           },
           {
-            "type": "text",
-            "original": "Philidor said the game cannot be opened better than by advancing the e-pawn two squares.",
-            "text": "Philidor gave the same advice long ago: start by moving the e-pawn two squares.",
-            "newParagraph": true
-          },
-          {
             "type": "preview",
-            "original": "Only one other white first move, 1.d4, releases two pieces at the same time.",
-            "text": "The other first move that frees two pieces at once is 1.d4.",
+            "original": "Only one other white first move, 1 d4, releases two pieces at the same time.",
+            "text": "Only 1.d4 also frees two pieces with White's first move.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 2,
+                "start": 0,
+                "end": 76
+              }
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-1w-alternative-move-1",
+                  "id": "game-02-1w-alternative-move-2",
                   "category": "alternative-move",
                   "title": "1.d4 (Pawn to d4)",
-                  "description": "The d-pawn frees the queen and c1 bishop, just as e4 frees the queen and f1 bishop.",
+                  "description": "The d-pawn opens the c1 bishop's diagonal and gives the queen room on the d-file.",
                   "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
                   "highlights": [
                     "d2",
-                    "d4",
-                    "c1"
+                    "d4"
                   ],
                   "arrows": [
                     {
                       "from": "d2",
                       "to": "d4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 0,
+                    "moves": [
+                      "d4"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 2,
-                "start": 33,
-                "end": 76
-              }
-            ]
+            }
           }
         ]
       },
       "black": {
+        "sourceHash": "ac085eaac7129b05b9fa9fe9712fb647c0ed2a92ad5f4413efa1ff0744ed563c",
         "segments": [
           {
             "type": "text",
-            "original": "1...e5",
-            "text": "This is probably the best reply: Black also claims central space.",
-            "notationGloss": "Pawn to e5",
+            "original": "“Probably the best reply,” says Capablanca.",
+            "text": "Capablanca considered this probably Black's best reply.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
@@ -165,18 +124,26 @@
           {
             "type": "preview",
             "original": "Black equalizes the pressure in the centre and frees his queen and a bishop.",
-            "text": "Black matches White in the center and opens lines for the queen and f8 bishop.",
+            "text": "Black balances the central pressure and frees the queen and a bishop.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 76
+              }
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-1b-piece-action-1",
+                  "id": "game-02-1b-piece-action-3",
                   "category": "piece-action",
-                  "title": "Black frees two pieces",
-                  "description": "The e-pawn move opens lines for Black's queen and f8 bishop.",
+                  "title": "Black also develops through the center",
+                  "description": "The queen and f8 bishop now have open diagonals.",
                   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
                   "highlights": [
+                    "e5",
                     "d8",
                     "f8"
                   ],
@@ -187,19 +154,16 @@
                     },
                     {
                       "from": "f8",
-                      "to": "c5"
+                      "to": "a3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 2
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 0,
-                "end": 76
-              }
-            ]
+            }
           }
         ]
       }
@@ -207,103 +171,51 @@
     {
       "moveNumber": 2,
       "white": {
+        "sourceHash": "c437f64c27aa0fa2b44581cbf51011ae4c5e891f061be59be3b53272016d7e4b",
         "segments": [
           {
-            "type": "text",
-            "original": "2.Nf3",
-            "text": "White develops the kingside knight.",
-            "notationGloss": "Knight to f3",
+            "type": "preview",
+            "original": "This is superior to such developing moves as 2 N c3 or 2 B c4, which are less energetic.",
+            "text": "Nf3 is more forceful here than developing with 2.Nc3 or 2.Bc4.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 93,
-                "end": 95
+                "start": 0,
+                "end": 88
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "The g1-knight comes into play *with attack,*",
-            "text": "From f3, the knight immediately attacks Black's e5 pawn.",
+            ],
             "preview": {
-              "mode": "single",
+              "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-2w-piece-action-2",
-                  "category": "piece-action",
-                  "title": "Nf3 attacks e5",
-                  "description": "White develops a piece and creates a concrete threat at the same time.",
-                  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-                  "highlights": [
-                    "f3",
-                    "e5",
-                    "g1"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f3",
-                      "to": "e5"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 89,
-                "end": 134
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "This is stronger than 2.Nc3, which develops but does not pressure e5.",
-            "text": "2.Nc3 develops a knight, but it does not attack Black's e5 pawn.",
-            "newParagraph": true,
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-2w-alternative-move-1",
+                  "id": "game-02-2w-alternative-move-4",
                   "category": "alternative-move",
                   "title": "2.Nc3 (Knight to c3)",
-                  "description": "A developing move, but it does not attack the e5 pawn.",
+                  "description": "The knight develops, but does not attack the e5 pawn.",
                   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
                   "highlights": [
                     "b1",
-                    "c3",
-                    "e5"
+                    "c3"
                   ],
                   "arrows": [
                     {
                       "from": "b1",
                       "to": "c3"
                     }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 45,
-                "end": 51
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "It is also stronger than 2.Bc4,",
-            "text": "2.Bc4 also develops a piece.",
-            "preview": {
-              "mode": "single",
-              "items": [
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 2,
+                    "moves": [
+                      "Nc3"
+                    ]
+                  }
+                },
                 {
-                  "id": "game-02-2w-alternative-move-2",
+                  "id": "game-02-2w-alternative-move-5",
                   "category": "alternative-move",
                   "title": "2.Bc4 (Bishop to c4)",
-                  "description": "A natural developing move for the bishop.",
+                  "description": "The bishop develops actively, but e5 is not attacked.",
                   "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
                   "highlights": [
                     "f1",
@@ -314,36 +226,76 @@
                       "from": "f1",
                       "to": "c4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 2,
+                    "moves": [
+                      "Bc4"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 55,
-                "end": 61
-              }
-            ]
-          },
-          {
-            "type": "text",
-            "original": "which is less forcing.",
-            "text": "It is less forcing than Nf3, so Black keeps more freedom in how he replies."
+            }
           },
           {
             "type": "preview",
-            "original": "Black must defend the pawn with 2...Nc6 or 2...d6, or counterattack by 2...Nf6.",
-            "text": "Black has to answer the threat instead of developing however he likes.",
+            "original": " The g1-knight comes into play *with attack,* which cuts down the choice of reply.",
+            "text": "The g1 knight develops *with an attack*, limiting Black's choice of replies.",
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 88,
+                "end": 170
+              }
+            ],
+            "preview": {
+              "mode": "single",
+              "items": [
+                {
+                  "id": "game-02-2w-piece-action-6",
+                  "category": "piece-action",
+                  "title": "Nf3 attacks e5",
+                  "description": "Black must answer the attack on the e-pawn.",
+                  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+                  "highlights": [
+                    "e5",
+                    "f3"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "f3",
+                      "to": "e5"
+                    }
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 3
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "preview",
+            "original": "Black must defend his pawn with 2...N c6 or 2...d6 or he may decide to counterattack by 2...N f6.",
+            "text": "Black can defend the pawn with 2...Nc6 or 2...d6, or counterattack with 2...Nf6.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 97
+              }
+            ],
             "preview": {
               "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-2w-alternative-move-3",
+                  "id": "game-02-2w-alternative-move-7",
                   "category": "alternative-move",
                   "title": "2...Nc6 (Knight to c6)",
-                  "description": "Develops a knight and protects e5.",
+                  "description": "The knight develops and protects e5.",
                   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
                   "highlights": [
                     "b8",
@@ -354,13 +306,20 @@
                       "from": "b8",
                       "to": "c6"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 3,
+                    "moves": [
+                      "Nc6"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-2w-alternative-move-4",
+                  "id": "game-02-2w-alternative-move-8",
                   "category": "alternative-move",
                   "title": "2...d6 (Pawn to d6)",
-                  "description": "Protects e5, but uses a pawn move.",
+                  "description": "The d-pawn supports e5 and opens a bishop's path.",
                   "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
                   "highlights": [
                     "d7",
@@ -371,99 +330,97 @@
                       "from": "d7",
                       "to": "d6"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 3,
+                    "moves": [
+                      "d6"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-2w-alternative-move-5",
+                  "id": "game-02-2w-alternative-move-9",
                   "category": "alternative-move",
                   "title": "2...Nf6 (Knight to f6)",
-                  "description": "Counterattacks White's e4 pawn.",
+                  "description": "Black counterattacks White's e4 pawn.",
                   "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
                   "highlights": [
                     "g8",
-                    "f6",
-                    "e4"
+                    "f6"
                   ],
                   "arrows": [
                     {
                       "from": "g8",
                       "to": "f6"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 3,
+                    "moves": [
+                      "Nf6"
+                    ]
+                  }
                 }
               ]
-            },
+            }
+          },
+          {
+            "type": "text",
+            "original": "Whatever his answer, he cannot dawdle. *He must do something to meet White’s threat.*",
+            "text": "Whatever Black chooses, there is no time to waste. *White's threat must be answered.*",
+            "newParagraph": true,
             "sourceRefs": [
               {
-                "paragraphIndex": 1,
-                "start": 32,
-                "end": 96
+                "paragraphIndex": 2,
+                "start": 0,
+                "end": 85
               }
             ]
-          },
-          {
-            "type": "text",
-            "original": "Whatever his answer, he cannot dawdle.",
-            "text": "Whatever Black chooses, he cannot drift."
-          },
-          {
-            "type": "text",
-            "original": "He must do something to meet White's threat.",
-            "text": "He must deal with White's threat.",
-            "newParagraph": true
           }
         ]
       },
       "black": {
+        "sourceHash": "f5a4fec41c5014900ffe190b42d45b4dc33eedeb5e0682472634fa748a6deb1a",
         "segments": [
           {
-            "type": "text",
-            "original": "2...Nc6",
-            "text": "Black develops the queenside knight.",
-            "notationGloss": "Knight to c6",
+            "type": "preview",
+            "original": "Undoubtedly the logical move. The pawn is protected without loss of time and the b8-knight is developed to its best post in the opening in one move.",
+            "text": "The knight reaches its natural opening square and protects the pawn in the same move. This is logical, efficient development.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 81,
-                "end": 83
+                "start": 0,
+                "end": 148
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "The b8-knight is developed to its best post in the opening.",
-            "text": "The knight comes to c6, a natural square where it supports the center.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-2b-piece-action-1",
+                  "id": "game-02-2b-piece-action-10",
                   "category": "piece-action",
-                  "title": "The knight supports e5",
-                  "description": "From c6 the knight protects the e5 pawn and helps fight for d4.",
+                  "title": "Development and defense together",
+                  "description": "The c6 knight protects the e5 pawn.",
                   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
                   "highlights": [
                     "c6",
-                    "e5",
-                    "b8"
+                    "e5"
                   ],
                   "arrows": [
                     {
                       "from": "c6",
                       "to": "e5"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 4
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 81,
-                "end": 83
-              }
-            ]
+            }
           }
         ]
       }
@@ -471,38 +428,30 @@
     {
       "moveNumber": 3,
       "white": {
+        "sourceHash": "7dcedc119e3e4a107fc5d804e688d7d71f5466e8395262ec733d09dfcc7c3ca0",
         "segments": [
           {
-            "type": "text",
-            "original": "3.Bc4",
-            "text": "This develops the bishop to an active diagonal.",
-            "notationGloss": "Bishop to c4",
+            "type": "preview",
+            "original": "Excellent, since the bishop seizes an important diagonal. The bishop strikes at f7, *Black’s weakest point.*",
+            "text": "The bishop takes an important diagonal and attacks f7, *Black's weakest point*.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
                 "start": 0,
-                "end": 57
+                "end": 108
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "The bishop strikes at f7, Black's weakest point.",
-            "text": "The bishop aims at f7, a sensitive pawn because only the black king defends it.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-3w-weakness-map-1",
-                  "category": "weakness-map",
-                  "title": "The f7 pawn is a target",
-                  "description": "White's bishop points at f7, the classic weak point near Black's king.",
+                  "id": "game-02-3w-piece-action-11",
+                  "category": "piece-action",
+                  "title": "The bishop attacks f7",
+                  "description": "Only the king initially guards f7, making it a common early target.",
                   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
                   "highlights": [
                     "c4",
-                    "d5",
-                    "e6",
                     "f7",
                     "e8"
                   ],
@@ -511,53 +460,21 @@
                       "from": "c4",
                       "to": "f7"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 5
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 80,
-                "end": 82
-              }
-            ]
+            }
           },
           {
-            "type": "preview",
-            "original": "A bishop is strongest when it controls an important diagonal or pins an enemy piece.",
-            "text": "This bishop is doing useful work by controlling a long diagonal.",
+            "type": "text",
+            "original": "A bishop is utilized to greatest effect either in controlling an important diagonal or in pinning (and rendering useless) an enemy piece.",
+            "text": "A bishop often works best on an important diagonal or by pinning an enemy piece and restricting its use.",
             "newParagraph": true,
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-3w-geometric-line-2",
-                  "category": "geometric-line",
-                  "title": "The bishop owns a diagonal",
-                  "description": "The c4 bishop works along the c4-d5-e6-f7 diagonal.",
-                  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
-                  "highlights": [
-                    "c4",
-                    "d5",
-                    "e6",
-                    "f7"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "c4",
-                      "to": "f7"
-                    }
-                  ]
-                }
-              ]
-            },
             "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 28,
-                "end": 56
-              },
               {
                 "paragraphIndex": 1,
                 "start": 0,
@@ -568,33 +485,27 @@
         ]
       },
       "black": {
+        "sourceHash": "371a6beb0a7c7453ba60b75cb0f3635c924cdd4be4afe6cc2a86c46f460858e3",
         "segments": [
           {
-            "type": "text",
-            "original": "3...Bc5",
-            "text": "This develops Black's bishop to a matching active diagonal.",
-            "notationGloss": "Bishop to c5",
+            "type": "preview",
+            "original": "3...N f6 is a good alternative. Either move is in accord with the maxims of the masters, which they advocate *and put to use:*",
+            "text": "3...Nf6 is another good move. Both choices follow principles that strong players recommend and use:",
             "sourceRefs": [
               {
-                "paragraphIndex": 2,
+                "paragraphIndex": 0,
                 "start": 0,
-                "end": 41
+                "end": 126
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "3...Nf6 is a good alternative.",
-            "text": "Black could also develop the knight with 3...Nf6.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-3b-alternative-move-1",
+                  "id": "game-02-3b-alternative-move-12",
                   "category": "alternative-move",
                   "title": "3...Nf6 (Knight to f6)",
-                  "description": "A sound developing move that attacks e4.",
+                  "description": "Black develops the knight and attacks e4.",
                   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
                   "highlights": [
                     "g8",
@@ -605,48 +516,82 @@
                       "from": "g8",
                       "to": "f6"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 5,
+                    "moves": [
+                      "Nf6"
+                    ]
+                  }
                 }
               ]
-            },
+            }
+          },
+          {
+            "type": "text",
+            "original": "Get your pieces out fast!",
+            "text": "Develop your pieces quickly.",
+            "newParagraph": true,
             "sourceRefs": [
               {
-                "paragraphIndex": 0,
+                "paragraphIndex": 1,
                 "start": 0,
-                "end": 8
+                "end": 25
               }
             ]
           },
           {
             "type": "text",
-            "original": "Both choices follow the masters' maxims:",
-            "text": "Both moves follow the basic opening rules:",
-            "newParagraph": true
-          },
-          {
-            "type": "text",
-            "original": "Get your pieces out fast!",
-            "text": "Get your pieces out fast!"
-          },
-          {
-            "type": "text",
             "original": "Move each piece only once in the opening.",
-            "text": "Move each piece only once in the opening."
+            "text": "Try to move each piece only once in the opening.",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 2,
+                "start": 0,
+                "end": 41
+              }
+            ]
           },
           {
             "type": "text",
             "original": "Develop with a view to control of the centre.",
-            "text": "Develop toward control of the center."
+            "text": "Develop toward control of the center.",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 3,
+                "start": 0,
+                "end": 45
+              }
+            ]
           },
           {
             "type": "text",
             "original": "Move only those pawns that facilitate the development of pieces.",
-            "text": "Move only pawns that help your pieces develop."
+            "text": "Move pawns when doing so helps the pieces develop.",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 4,
+                "start": 0,
+                "end": 64
+              }
+            ]
           },
           {
             "type": "text",
             "original": "Move pieces, not pawns!",
-            "text": "Move pieces, not pawns!"
+            "text": "Give development of pieces priority over unnecessary pawn moves.",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 5,
+                "start": 0,
+                "end": 23
+              }
+            ]
           }
         ]
       }
@@ -654,52 +599,57 @@
     {
       "moveNumber": 4,
       "white": {
+        "sourceHash": "e8d38198ccc5f4079640d248e76dca2a022cf99d7cd9f22a0763d07e1dc8b84c",
         "segments": [
           {
-            "type": "text",
-            "original": "4.c3",
-            "text": "White advances the c-pawn.",
-            "notationGloss": "Pawn to c3",
+            "type": "preview",
+            "original": "White’s intentions are clear: he wants to support a pawn advance in the centre. His next move, 5 d4, will attack pawn and bishop. To save his e-pawn, Black will be forced to play 5...exd4. The recapture by 6 cxd4 will give White a strong formation of pawns in the centre.",
+            "text": "White prepares d4. That advance would attack both pawn and bishop, encouraging 5...exd4. After 6.cxd4, White would have a strong pair of central pawns.",
             "sourceRefs": [
               {
-                "paragraphIndex": 1,
-                "start": 91,
-                "end": 93
+                "paragraphIndex": 0,
+                "start": 0,
+                "end": 271
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "White wants 5.d4, attacking the e5 pawn and the c5 bishop; after 5...exd4 6.cxd4 White would get a strong pawn center.",
-            "text": "White's idea is to build a broad center with d4 and, if Black captures, recapture with the c-pawn.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-4w-variation-step-1",
+                  "id": "game-02-4w-variation-step-13",
                   "category": "variation-step",
                   "title": "5.d4 (Pawn to d4)",
-                  "description": "White advances the d-pawn, attacking both the e5 pawn and the c5 bishop.",
+                  "description": "White's pawn attacks e5 and the bishop on c5.",
                   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
                   "highlights": [
                     "d2",
-                    "d4",
-                    "e5",
-                    "c5"
+                    "d4"
                   ],
                   "arrows": [
                     {
                       "from": "d2",
                       "to": "d4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 7,
+                    "moves": [
+                      "d4"
+                    ],
+                    "hypothetical": {
+                      "turn": "w",
+                      "moveNumber": 5,
+                      "reason": "The source states this side's next-move threat without specifying an intervening reply.",
+                      "afterMoves": 0
+                    }
+                  }
                 },
                 {
-                  "id": "game-02-4w-variation-step-2",
+                  "id": "game-02-4w-variation-step-14",
                   "category": "variation-step",
                   "title": "5...exd4 (Pawn takes on d4)",
-                  "description": "To save the e-pawn, Black is forced to capture on d4.",
+                  "description": "Black captures to save the e-pawn.",
                   "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
                   "highlights": [
                     "e5",
@@ -710,54 +660,77 @@
                       "from": "e5",
                       "to": "d4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 7,
+                    "moves": [
+                      "d4",
+                      "exd4"
+                    ],
+                    "hypothetical": {
+                      "turn": "w",
+                      "moveNumber": 5,
+                      "reason": "The source states this side's next-move threat without specifying an intervening reply.",
+                      "afterMoves": 0
+                    }
+                  }
                 },
                 {
-                  "id": "game-02-4w-variation-step-3",
+                  "id": "game-02-4w-variation-step-15",
                   "category": "variation-step",
                   "title": "6.cxd4 (Pawn takes on d4)",
-                  "description": "White recaptures with the c-pawn and ends up with two strong pawns in the center.",
+                  "description": "The c-pawn recaptures, creating a two-pawn center.",
                   "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
                   "highlights": [
                     "c3",
-                    "d4",
-                    "e4"
+                    "d4"
                   ],
                   "arrows": [
                     {
                       "from": "c3",
                       "to": "d4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 7,
+                    "moves": [
+                      "d4",
+                      "exd4",
+                      "cxd4"
+                    ],
+                    "hypothetical": {
+                      "turn": "w",
+                      "moveNumber": 5,
+                      "reason": "The source states this side's next-move threat without specifying an intervening reply.",
+                      "afterMoves": 0
+                    }
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 33,
-                "end": 79
-              },
-              {
-                "paragraphIndex": 0,
-                "start": 95,
-                "end": 212
-              }
-            ]
+            }
           },
           {
             "type": "preview",
-            "original": "If the plan fails, the pawn on c3 deprives the b1-knight of its most useful square.",
-            "text": "The downside is that c3 blocks the b1 knight from developing naturally to c3.",
+            "original": "White’s idea has some point if it can be enforced. If the plan fails, his pawn standing at c3 deprives the b1-knight of its most useful square.",
+            "text": "The plan makes sense if White can carry it out. If it fails, the pawn on c3 simply blocks the b1 knight's best square.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 143
+              }
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-4w-weakness-map-2",
+                  "id": "game-02-4w-weakness-map-16",
                   "category": "weakness-map",
-                  "title": "c3 blocks the knight",
-                  "description": "White's own pawn occupies the square the b1 knight would like to use.",
+                  "title": "The cost of c3",
+                  "description": "The pawn occupies the knight's natural developing square.",
                   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
                   "highlights": [
                     "b1",
@@ -768,81 +741,75 @@
                       "from": "b1",
                       "to": "c3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 7
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 91,
-                "end": 109
-              }
-            ]
+            }
           }
         ]
       },
       "black": {
+        "sourceHash": "6386caab8f43d8027dd7ca501d2ac50fab4cd11cae1e87d14fa476236c930c0f",
         "segments": [
           {
             "type": "text",
-            "original": "4...Bb6",
-            "text": "Black retreats the bishop.",
-            "notationGloss": "Bishop to b6",
+            "original": "Chess is not a game to be played mechanically. Usually, moving a piece twice in the opening is a waste of time, but *threats must be parried before continuing development.*",
+            "text": "Chess principles cannot be applied mechanically. Moving a piece twice often wastes time, but *answer threats before continuing development*.",
             "sourceRefs": [
               {
-                "paragraphIndex": 1,
-                "start": 62,
-                "end": 66
+                "paragraphIndex": 0,
+                "start": 0,
+                "end": 172
               }
             ]
           },
           {
-            "type": "text",
-            "original": "Chess is not mechanical. Moving a piece twice in the opening is usually a waste, but threats must be answered before development continues.",
-            "text": "Chess is not mechanical. Moving a piece twice in the opening usually costs time, but real threats come first.",
-            "newParagraph": true
-          },
-          {
             "type": "preview",
-            "original": "The bishop retreats to pre-empt White's planned 5.d4, which would attack pawn and bishop.",
-            "text": "By retreating, Black makes 5.d4 attack only the e5 pawn, not the bishop too.",
+            "original": "The bishop retreats in order to pre-empt White’s contemplated 5 d4, which attacks pawn and bishop.",
+            "text": "By retreating, the bishop avoids the attack that would come with d4. White's advance would then attack only the pawn.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 98
+              }
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-4b-plan-1",
+                  "id": "game-02-4b-plan-17",
                   "category": "plan",
-                  "title": "Black steps out of d4's tempo",
-                  "description": "The bishop leaves c5, so d4 will no longer hit both e5 and the bishop.",
+                  "title": "Take the bishop out of the d4 attack",
+                  "description": "After the retreat, d4 would hit e5 but would not hit the bishop on b6.",
                   "fen": "r1bqk1nr/pppp1ppp/1bn5/4p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
                   "highlights": [
                     "b6",
-                    "c5",
                     "d4",
                     "e5"
                   ],
                   "arrows": [
                     {
-                      "from": "c5",
-                      "to": "b6"
-                    },
-                    {
                       "from": "d2",
                       "to": "d4"
+                    },
+                    {
+                      "from": "d4",
+                      "to": "e5"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 8
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 62,
-                "end": 97
-              }
-            ]
+            }
           }
         ]
       }
@@ -850,33 +817,27 @@
     {
       "moveNumber": 5,
       "white": {
+        "sourceHash": "b4d169dbbf187da74d7d9a2f5a5f544403f045faa58e964d27450fa29a40a684",
         "segments": [
           {
-            "type": "text",
-            "original": "5.d4",
-            "text": "This goes ahead with the central break.",
-            "notationGloss": "Pawn to d4",
+            "type": "preview",
+            "original": "Hoping to induce Black to exchange pawns. Note that Black’s e-pawn is attacked, *but not his bishop.*",
+            "text": "White hopes to tempt Black into a pawn exchange. The move attacks the e-pawn, *but no longer attacks the bishop*.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
                 "start": 0,
-                "end": 41
+                "end": 101
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "White hopes Black will exchange pawns, but now the e5 pawn is attacked and the bishop is not.",
-            "text": "Black no longer has to trade on d4 just to save the bishop.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-5w-piece-action-1",
+                  "id": "game-02-5w-piece-action-18",
                   "category": "piece-action",
-                  "title": "d4 attacks e5 only",
-                  "description": "The d4 pawn attacks e5, while the bishop is safe on b6.",
+                  "title": "Only the pawn is attacked",
+                  "description": "The d4 pawn attacks e5; the b6 bishop is safely out of its reach.",
                   "fen": "r1bqk1nr/pppp1ppp/1bn5/4p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
                   "highlights": [
                     "d4",
@@ -888,54 +849,52 @@
                       "from": "d4",
                       "to": "e5"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 9
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 42,
-                "end": 100
-              }
-            ]
+            }
           }
         ]
       },
       "black": {
+        "sourceHash": "b5593f0ebac8a9fe62cad5e38e9312a570d298735d0568f33c29a5acb9302ab8",
         "segments": [
           {
             "type": "text",
-            "original": "5...Qe7",
-            "text": "Black brings the queen off the back rank.",
-            "notationGloss": "Queen to e7",
+            "original": "Instead of exchanging pawns (as he would have been compelled to do if his bishop were also under attack) Black defends his e-pawn while bringing another piece into play. His queen has advanced only one square, but even so the move is laudable: *The act of leaving the back rank constitutes a developing move.*",
+            "text": "Black does not need to exchange pawns because the bishop is no longer under attack. Instead, the queen develops and protects e5. Moving only one square can still be useful: *a piece has developed once it leaves the back rank*.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 170,
-                "end": 308
+                "start": 0,
+                "end": 309
               }
             ]
           },
           {
-            "type": "text",
-            "original": "Even a one-square queen move counts as development here because the queen leaves the back rank and does a useful job.",
-            "text": "Even a one-square queen move counts as development when it leaves the back rank and solves a problem.",
-            "newParagraph": true
-          },
-          {
             "type": "preview",
-            "original": "Black also threatens 6...exd4 7.cxd4 Qxe4+, winning a pawn.",
-            "text": "Black's queen now supports a tactic: trade on d4, then take e4 with check.",
+            "original": "In addition to developing a piece and defending a pawn, Black’s last move threatens to continue 6...exd4 7 cxd4 Q xe4+, winning a pawn.",
+            "text": "Black also threatens 6...exd4 7.cxd4 Qxe4+, winning a pawn.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 135
+              }
+            ],
             "preview": {
               "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-5b-variation-step-1",
+                  "id": "game-02-5b-variation-step-19",
                   "category": "variation-step",
                   "title": "6...exd4 (Pawn takes on d4)",
-                  "description": "Black opens the center by capturing the d-pawn.",
+                  "description": "Black threatens to exchange on d4.",
                   "fen": "r1b1k1nr/ppppqppp/1bn5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 7",
                   "highlights": [
                     "e5",
@@ -946,31 +905,57 @@
                       "from": "e5",
                       "to": "d4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 10,
+                    "moves": [
+                      "exd4"
+                    ],
+                    "hypothetical": {
+                      "turn": "b",
+                      "moveNumber": 6,
+                      "reason": "The source states this side's next-move threat without specifying an intervening reply.",
+                      "afterMoves": 0
+                    }
+                  }
                 },
                 {
-                  "id": "game-02-5b-variation-step-2",
+                  "id": "game-02-5b-variation-step-20",
                   "category": "variation-step",
                   "title": "7.cxd4 (Pawn takes on d4)",
-                  "description": "White recaptures, but now the e4 pawn is left undefended.",
+                  "description": "White recaptures with the c-pawn.",
                   "fen": "r1b1k1nr/ppppqppp/1bn5/8/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 7",
                   "highlights": [
                     "c3",
-                    "d4",
-                    "e4"
+                    "d4"
                   ],
                   "arrows": [
                     {
                       "from": "c3",
                       "to": "d4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 10,
+                    "moves": [
+                      "exd4",
+                      "cxd4"
+                    ],
+                    "hypothetical": {
+                      "turn": "b",
+                      "moveNumber": 6,
+                      "reason": "The source states this side's next-move threat without specifying an intervening reply.",
+                      "afterMoves": 0
+                    }
+                  }
                 },
                 {
-                  "id": "game-02-5b-tactical-motif-3",
-                  "category": "tactical-motif",
+                  "id": "game-02-5b-variation-step-21",
+                  "category": "variation-step",
                   "title": "7...Qxe4+ (Queen takes on e4, check)",
-                  "description": "The queen grabs the loose e4 pawn with check, winning a pawn.",
+                  "description": "The queen wins e4 with check.",
                   "fen": "r1b1k1nr/pppp1ppp/1bn5/8/2BPq3/5N2/PP3PPP/RNBQK2R w KQkq - 0 8",
                   "highlights": [
                     "e7",
@@ -981,17 +966,25 @@
                       "from": "e7",
                       "to": "e4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 10,
+                    "moves": [
+                      "exd4",
+                      "cxd4",
+                      "Qxe4+"
+                    ],
+                    "hypothetical": {
+                      "turn": "b",
+                      "moveNumber": 6,
+                      "reason": "The source states this side's next-move threat without specifying an intervening reply.",
+                      "afterMoves": 0
+                    }
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 96,
-                "end": 118
-              }
-            ]
+            }
           }
         ]
       }
@@ -999,12 +992,12 @@
     {
       "moveNumber": 6,
       "white": {
+        "sourceHash": "530d3aad0ceac3c27060ece43d3bcb9b053471337dc877e006119346e40aaeee",
         "segments": [
           {
             "type": "text",
-            "original": "6.O-O",
-            "text": "This castles: White tucks the king away and brings the rook toward the center.",
-            "notationGloss": "Castle kingside",
+            "original": "Besides the usual benefits derived from castling (safeguarding the king and mobilizing the rook) White’s move indirectly protects his e-pawn.",
+            "text": "Castling shelters the king, brings the rook into play, and indirectly protects e4.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
@@ -1015,17 +1008,23 @@
           },
           {
             "type": "preview",
-            "original": "If Black tries 6...exd4 7.cxd4 Qxe4, then 8.Re1 pins and wins the queen.",
-            "text": "Castling indirectly protects e4: after the queen grab, Re1 would pin the queen to Black's king.",
-            "newParagraph": true,
+            "original": " If Black tries 6...exd4 7 cxd4 Q xe4, then 8 R e1 pins and wins the queen.",
+            "text": "If Black takes the pawn by 6...exd4 7.cxd4 Qxe4, then 8.Re1 pins the queen to the king and wins it.",
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 141,
+                "end": 216
+              }
+            ],
             "preview": {
               "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-6w-variation-step-1",
+                  "id": "game-02-6w-variation-step-22",
                   "category": "variation-step",
-                  "title": "6...exd4",
-                  "description": "Black's pawn captures on d4.",
+                  "title": "6...exd4 (Pawn takes on d4)",
+                  "description": "Black exchanges on d4.",
                   "fen": "r1b1k1nr/ppppqppp/1bn5/8/2BpP3/2P2N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
                   "highlights": [
                     "e5",
@@ -1036,13 +1035,20 @@
                       "from": "e5",
                       "to": "d4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 11,
+                    "moves": [
+                      "exd4"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-6w-variation-step-2",
+                  "id": "game-02-6w-variation-step-23",
                   "category": "variation-step",
-                  "title": "7.cxd4",
-                  "description": "White's pawn captures on d4.",
+                  "title": "7.cxd4 (Pawn takes on d4)",
+                  "description": "White restores the pawn center.",
                   "fen": "r1b1k1nr/ppppqppp/1bn5/8/2BPP3/5N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
                   "highlights": [
                     "c3",
@@ -1053,13 +1059,21 @@
                       "from": "c3",
                       "to": "d4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 11,
+                    "moves": [
+                      "exd4",
+                      "cxd4"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-6w-variation-step-3",
+                  "id": "game-02-6w-variation-step-24",
                   "category": "variation-step",
-                  "title": "7...Qxe4",
-                  "description": "Black's queen captures on e4.",
+                  "title": "7...Qxe4 (Queen takes on e4)",
+                  "description": "The queen takes e4 without check.",
                   "fen": "r1b1k1nr/pppp1ppp/1bn5/8/2BPq3/5N2/PP3PPP/RNBQ1RK1 w kq - 0 8",
                   "highlights": [
                     "e7",
@@ -1070,88 +1084,89 @@
                       "from": "e7",
                       "to": "e4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 11,
+                    "moves": [
+                      "exd4",
+                      "cxd4",
+                      "Qxe4"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-6w-tactical-motif-4",
-                  "category": "tactical-motif",
-                  "title": "8.Re1 pins the queen",
-                  "description": "The rook pins the queen on e4 to the king on e8, winning the queen.",
+                  "id": "game-02-6w-variation-step-25",
+                  "category": "variation-step",
+                  "title": "8.Re1 (Rook to e1)",
+                  "description": "Re1 pins the queen to the king on e8.",
                   "fen": "r1b1k1nr/pppp1ppp/1bn5/8/2BPq3/5N2/PP3PPP/RNBQR1K1 b kq - 1 8",
                   "highlights": [
                     "f1",
-                    "e1",
-                    "e4",
-                    "e8"
+                    "e1"
                   ],
                   "arrows": [
                     {
                       "from": "f1",
                       "to": "e1"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 11,
+                    "moves": [
+                      "exd4",
+                      "cxd4",
+                      "Qxe4",
+                      "Re1"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 157,
-                "end": 215
-              }
-            ]
+            }
           }
         ]
       },
       "black": {
+        "sourceHash": "fcd115e32c95026d18d6e0295acfeed7f5586162af6ae2525ebc1960945102fe",
         "segments": [
           {
-            "type": "text",
-            "original": "6...Nf6",
-            "text": "Black develops the kingside knight.",
-            "notationGloss": "Knight to f6",
+            "type": "preview",
+            "original": "The knight develops with a threat – attack on the e4-pawn.",
+            "text": "The knight develops while attacking e4.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 50,
-                "end": 52
+                "start": 0,
+                "end": 58
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "The knight develops with a threat: it attacks the e4 pawn.",
-            "text": "Black gains time because White must account for the attack on e4.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-6b-piece-action-1",
+                  "id": "game-02-6b-piece-action-26",
                   "category": "piece-action",
-                  "title": "The knight attacks e4",
-                  "description": "From f6 the knight attacks White's e4 pawn.",
+                  "title": "A developing move creates a threat",
+                  "description": "The f6 knight attacks White's e4 pawn.",
                   "fen": "r1b1k2r/ppppqppp/1bn2n2/4p3/2BPP3/2P2N2/PP3PPP/RNBQ1RK1 w kq - 3 7",
                   "highlights": [
-                    "f6",
-                    "e4"
+                    "e4",
+                    "f6"
                   ],
                   "arrows": [
                     {
                       "from": "f6",
                       "to": "e4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 12
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 50,
-                "end": 52
-              }
-            ]
+            }
           }
         ]
       }
@@ -1159,33 +1174,27 @@
     {
       "moveNumber": 7,
       "white": {
+        "sourceHash": "35f95bed01c2a1136ac04f651803fab76780ef4fcd17f89381e420b9d3125d9d",
         "segments": [
           {
-            "type": "text",
-            "original": "7.d5",
-            "text": "White advances the d-pawn again.",
-            "notationGloss": "Pawn to d5",
+            "type": "preview",
+            "original": "Tempting, as it will dislodge the c6-knight from its strong post.",
+            "text": "The advance is tempting because it drives the c6 knight away from a strong square.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 34,
-                "end": 36
+                "start": 0,
+                "end": 65
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "The move dislodges the c6-knight from its strong post.",
-            "text": "White gains tempo on the knight.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-7w-piece-action-1",
+                  "id": "game-02-7w-piece-action-27",
                   "category": "piece-action",
-                  "title": "d5 hits the knight",
-                  "description": "The d-pawn attacks the knight on c6.",
+                  "title": "The pawn attacks the knight",
+                  "description": "The d5 pawn attacks c6.",
                   "fen": "r1b1k2r/ppppqppp/1bn2n2/3Pp3/2B1P3/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
                   "highlights": [
                     "d5",
@@ -1196,105 +1205,152 @@
                       "from": "d5",
                       "to": "c6"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 13
+                  }
                 }
               ]
-            },
+            }
+          },
+          {
+            "type": "text",
+            "original": "The move is natural, but to be censured on several counts:",
+            "text": "But this natural-looking move has several drawbacks:",
+            "newParagraph": true,
             "sourceRefs": [
               {
-                "paragraphIndex": 0,
-                "start": 34,
-                "end": 36
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 58
               }
             ]
           },
           {
             "type": "preview",
-            "original": "The d-pawn blocks White's c4 bishop and increases the range of Black's b6 bishop toward White's king.",
-            "text": "The pawn on d5 shuts in White's own bishop while Black's bishop now points straight at the kingside.",
+            "original": "1) The d-pawn blocks the path of White’s own c4-bishop, greatly limiting its action.",
+            "text": "1) White's own pawn blocks the c4 bishop, sharply reducing its activity.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 2,
+                "start": 0,
+                "end": 84
+              }
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-7w-geometric-line-2",
-                  "category": "geometric-line",
-                  "title": "White blocks one bishop and frees another",
-                  "description": "White's c4 bishop is boxed in, while Black's b6 bishop has a clearer diagonal toward g1.",
+                  "id": "game-02-7w-weakness-map-28",
+                  "category": "weakness-map",
+                  "title": "White blocks a bishop",
+                  "description": "The pawn on d5 obstructs the bishop's c4-d5 diagonal.",
                   "fen": "r1b1k2r/ppppqppp/1bn2n2/3Pp3/2B1P3/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
                   "highlights": [
                     "c4",
-                    "d5",
+                    "d5"
+                  ],
+                  "arrows": [],
+                  "position": {
+                    "kind": "game",
+                    "ply": 13
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "preview",
+            "original": "2) The range of Black’s b6-bishop has been increased; now its attack leads straight to White’s king.",
+            "text": "2) Black's b6 bishop gains a clear diagonal toward White's king.",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 3,
+                "start": 0,
+                "end": 100
+              }
+            ],
+            "preview": {
+              "mode": "single",
+              "items": [
+                {
+                  "id": "game-02-7w-piece-action-29",
+                  "category": "piece-action",
+                  "title": "Black's bishop gains scope",
+                  "description": "The b6 bishop now bears down on f2, with the king just behind it.",
+                  "fen": "r1b1k2r/ppppqppp/1bn2n2/3Pp3/2B1P3/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+                  "highlights": [
                     "b6",
-                    "c5",
-                    "d4",
-                    "e3",
                     "f2",
                     "g1"
                   ],
                   "arrows": [
                     {
-                      "from": "c4",
-                      "to": "d5"
-                    },
-                    {
                       "from": "b6",
-                      "to": "g1"
+                      "to": "f2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 13
+                  }
                 }
               ]
-            },
+            }
+          },
+          {
+            "type": "text",
+            "original": "3) White has moved a pawn while his queenside pieces are crying to be released.",
+            "text": "3) White spends another pawn move while the queenside pieces still need development.",
+            "newParagraph": true,
             "sourceRefs": [
               {
-                "paragraphIndex": 3,
-                "start": 24,
-                "end": 26
+                "paragraphIndex": 4,
+                "start": 0,
+                "end": 79
               }
             ]
           },
           {
             "type": "text",
-            "original": "White has also moved another pawn while the queenside pieces are still waiting to develop.",
-            "text": "White has also spent another move on a pawn while the queenside pieces remain undeveloped.",
-            "newParagraph": true
-          },
-          {
-            "type": "text",
-            "original": "In the opening, move only pawns that help develop the pieces.",
-            "text": "In the opening, move only pawns that help your pieces develop.",
-            "newParagraph": true
+            "original": "*In the opening, move only those pawns that help develop the pieces.*",
+            "text": "*In the opening, move pawns to help the pieces develop.*",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 5,
+                "start": 0,
+                "end": 69
+              }
+            ]
           }
         ]
       },
       "black": {
+        "sourceHash": "a1071f58217b4189a6a45a9a4e27abeb7ed0a4ce6f74ca433ea0113b353f8149",
         "segments": [
           {
-            "type": "text",
-            "original": "7...Nb8",
-            "text": "This retreats safely instead of sending the knight to the edge.",
-            "notationGloss": "Knight to b8",
+            "type": "preview",
+            "original": "Retreat is safer than moving the knight to the side of the board. After 7...N a5 White’s response is 8 B d3 after which he threatens to win the awkwardly placed knight by 9 b4.",
+            "text": "Retreating is safer than putting the knight on the edge. After 7...Na5 8.Bd3, White threatens 9.b4 and can trap the awkward knight.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
                 "start": 0,
-                "end": 65
+                "end": 176
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "After 7...Na5 8.Bd3, White threatens 9.b4 to win the awkward knight.",
-            "text": "The flashy retreat to a5 lets White trap the knight: after 8.Bd3, the threat of 9.b4 leaves it no safe square.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-7b-variation-step-1",
+                  "id": "game-02-7b-variation-step-30",
                   "category": "variation-step",
                   "title": "7...Na5 (Knight to a5)",
-                  "description": "The knight heads to the rim, where it is awkwardly placed.",
+                  "description": "The knight goes to the edge.",
                   "fen": "r1b1k2r/ppppqppp/1b3n2/n2Pp3/2B1P3/2P2N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
                   "highlights": [
                     "c6",
@@ -1305,13 +1361,20 @@
                       "from": "c6",
                       "to": "a5"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 13,
+                    "moves": [
+                      "Na5"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-7b-variation-step-2",
+                  "id": "game-02-7b-variation-step-31",
                   "category": "variation-step",
                   "title": "8.Bd3 (Bishop to d3)",
-                  "description": "White redeploys the bishop and gets ready to chase the knight.",
+                  "description": "The bishop retreats and prepares the b4 threat.",
                   "fen": "r1b1k2r/ppppqppp/1b3n2/n2Pp3/4P3/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 2 8",
                   "highlights": [
                     "c4",
@@ -1322,28 +1385,44 @@
                       "from": "c4",
                       "to": "d3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 13,
+                    "moves": [
+                      "Na5",
+                      "Bd3"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-7b-tactical-motif-3",
-                  "category": "tactical-motif",
-                  "title": "9.b4 traps the knight",
-                  "description": "The pawn attacks the a5 knight, which has no safe retreat - White wins it.",
-                  "fen": "r1b1k2r/ppppqppp/1b3n2/n2Pp3/1P2P3/2PB1N2/P4PPP/RNBQ1RK1 b kq - 0 9",
+                  "id": "game-02-7b-plan-32",
+                  "category": "plan",
+                  "title": "White next threatens b4",
+                  "description": "The b-pawn would attack the knight on a5, which has few safe retreats.",
+                  "fen": "r1b1k2r/ppppqppp/1b3n2/n2Pp3/4P3/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 2 8",
                   "highlights": [
+                    "b2",
                     "b4",
                     "a5"
-                  ]
+                  ],
+                  "arrows": [
+                    {
+                      "from": "b2",
+                      "to": "b4"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 13,
+                    "moves": [
+                      "Na5",
+                      "Bd3"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 72,
-                "end": 175
-              }
-            ]
+            }
           }
         ]
       }
@@ -1351,12 +1430,12 @@
     {
       "moveNumber": 8,
       "white": {
+        "sourceHash": "93dff8225a16c1b3f12bfb669b9af61537522f766effd0d4ff851ba940b85cd4",
         "segments": [
           {
             "type": "text",
-            "original": "8.Bd3",
-            "text": "White moves the bishop again.",
-            "notationGloss": "Bishop to d3",
+            "original": "Defends the e-pawn, but the development of another piece is more consistent with opening strategy.",
+            "text": "The bishop protects e4, but developing a new piece would better follow opening strategy.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
@@ -1367,51 +1446,23 @@
           },
           {
             "type": "preview",
-            "original": "Defends the e-pawn",
-            "text": "From d3 the bishop also covers e4, so the e-pawn is no longer hanging.",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-8w-piece-action-1",
-                  "category": "piece-action",
-                  "title": "Bd3 defends e4",
-                  "description": "The bishop on d3 supports the e4 pawn, but the move spends a tempo on a piece that was already developed.",
-                  "fen": "rnb1k2r/ppppqppp/1b3n2/3Pp3/4P3/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 2 8",
-                  "highlights": [
-                    "d3",
-                    "e4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "d3",
-                      "to": "e4"
-                    }
-                  ]
-                }
-              ]
-            },
+            "original": " Either 8 N bd2 or 8 Q e2 protects the pawn while bringing one more piece into play.",
+            "text": "Either 8.Nbd2 or 8.Qe2 would protect the pawn while bringing another piece into play.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 0,
-                "end": 18
+                "start": 98,
+                "end": 182
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "8.Nbd2 protects e4 while developing another piece.",
-            "text": "8.Nbd2 would defend e4 and bring out the b1 knight.",
-            "newParagraph": true,
+            ],
             "preview": {
-              "mode": "single",
+              "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-8w-alternative-move-1",
+                  "id": "game-02-8w-alternative-move-33",
                   "category": "alternative-move",
                   "title": "8.Nbd2 (Knight to d2)",
-                  "description": "Develops the b1 knight and supports e4.",
+                  "description": "The knight develops and protects e4.",
                   "fen": "rnb1k2r/ppppqppp/1b3n2/3Pp3/2B1P3/2P2N2/PP1N1PPP/R1BQ1RK1 b kq - 2 8",
                   "highlights": [
                     "b1",
@@ -1422,30 +1473,20 @@
                       "from": "b1",
                       "to": "d2"
                     }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 106,
-                "end": 141
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "8.Qe2 also protects e4 while developing another piece.",
-            "text": "8.Qe2 would defend e4 and develop the queen.",
-            "preview": {
-              "mode": "single",
-              "items": [
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 14,
+                    "moves": [
+                      "Nbd2"
+                    ]
+                  }
+                },
                 {
-                  "id": "game-02-8w-alternative-move-2",
+                  "id": "game-02-8w-alternative-move-34",
                   "category": "alternative-move",
                   "title": "8.Qe2 (Queen to e2)",
-                  "description": "Develops the queen and protects e4.",
+                  "description": "The queen develops and protects e4.",
                   "fen": "rnb1k2r/ppppqppp/1b3n2/3Pp3/2B1P3/2P2N2/PP2QPPP/RNB2RK1 b kq - 2 8",
                   "highlights": [
                     "d1",
@@ -1456,81 +1497,91 @@
                       "from": "d1",
                       "to": "e2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 14,
+                    "moves": [
+                      "Qe2"
+                    ]
+                  }
                 }
               ]
-            },
+            }
+          },
+          {
+            "type": "text",
+            "original": "*Do not move the same piece twice in the opening.*",
+            "text": "*Avoid moving the same piece twice in the opening without a good reason.*",
+            "newParagraph": true,
             "sourceRefs": [
               {
-                "paragraphIndex": 0,
-                "start": 117,
-                "end": 123
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 50
               }
             ]
           },
           {
             "type": "text",
-            "original": "Do not move the same piece twice in the opening.",
-            "text": "Do not move the same piece twice in the opening.",
-            "newParagraph": true
-          },
-          {
-            "type": "text",
-            "original": "Black will now punish these violations of principle.",
-            "text": "Black now gets a chance to punish these opening mistakes.",
-            "newParagraph": true
+            "original": "It is interesting to see how Black punishes these infractions of principle. On the chessboard, if nowhere else, justice does triumph.",
+            "text": "The rest of the game shows how Black can exploit White's repeated delays in development.",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 2,
+                "start": 0,
+                "end": 133
+              }
+            ]
           }
         ]
       },
       "black": {
+        "sourceHash": "556e8fdc4986ef312f99d6cc61c74f1a3ce898470cda181a490474881d6b412c",
         "segments": [
           {
-            "type": "text",
-            "original": "8...d6",
-            "text": "Black advances the d-pawn.",
-            "notationGloss": "Pawn to d6",
+            "type": "preview",
+            "original": "No exception can be taken to this pawn move: it strengthens the centre, opens a path for the c8-bishop and relieves the queen of the burden of watching over the e-pawn.",
+            "text": "This pawn move is useful: it strengthens the center, opens a path for the c8 bishop, and takes over the queen's job of protecting e5.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 93,
-                "end": 95
+                "start": 0,
+                "end": 168
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "The pawn move opens a path for the c8-bishop and relieves the queen from defending e5 alone.",
-            "text": "This pawn move is useful because it supports e5 and lets the c8 bishop breathe.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-8b-piece-action-1",
+                  "id": "game-02-8b-piece-action-35",
                   "category": "piece-action",
                   "title": "d6 supports development",
-                  "description": "The d-pawn protects e5 and opens the c8-h3 diagonal.",
+                  "description": "The d6 pawn defends e5 and clears the c8 bishop's diagonal.",
                   "fen": "rnb1k2r/ppp1qppp/1b1p1n2/3Pp3/4P3/2PB1N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
                   "highlights": [
-                    "c8",
-                    "h3"
+                    "d6",
+                    "e5",
+                    "c8"
                   ],
                   "arrows": [
+                    {
+                      "from": "d6",
+                      "to": "e5"
+                    },
                     {
                       "from": "c8",
                       "to": "h3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 16
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 93,
-                "end": 95
-              }
-            ]
+            }
           }
         ]
       }
@@ -1538,126 +1589,123 @@
     {
       "moveNumber": 9,
       "white": {
+        "sourceHash": "95c6fabdcbc879dcae410b00ca036ab66d21ca1dc93bb023f70437b4c31db2cf",
         "segments": [
           {
-            "type": "text",
-            "original": "9.h3",
-            "text": "This tries to stop ...Bg4, but it weakens White's king shelter.",
-            "notationGloss": "Pawn to h3",
+            "type": "preview",
+            "original": "To prevent Black from pinning his knight by 9...B g4, but as Publius Syrus observed some considerable time ago, “There are some remedies worse than the disease.”",
+            "text": "White wants to prevent ...Bg4 from pinning the knight. But, as the old warning puts it, a cure can be worse than the problem.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 44,
-                "end": 52
+                "start": 0,
+                "end": 161
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "White wants to prevent 9...Bg4 pinning the knight.",
-            "text": "The h-pawn controls g4, the square Black's bishop wanted.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-9w-plan-1",
+                  "id": "game-02-9w-plan-36",
                   "category": "plan",
-                  "title": "h3 controls g4",
-                  "description": "White uses the h-pawn to take g4 away from Black's bishop.",
-                  "fen": "rnb1k2r/ppp1qppp/1b1p1n2/3Pp3/4P3/2PB1N1P/PP3PP1/RNBQ1RK1 b kq - 0 9",
-                  "highlights": [
-                    "h2",
-                    "h3",
-                    "g4",
-                    "f3",
-                    "c8"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "h2",
-                      "to": "h3"
-                    },
-                    {
-                      "from": "c8",
-                      "to": "g4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 44,
-                "end": 52
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "By moving a pawn in front of his castled king, White weakens the kingside and makes the h3 pawn a target.",
-            "text": "The cure is dangerous: the h-pawn itself can now be attacked, and the king's pawn shield is less solid.",
-            "newParagraph": true,
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-9w-weakness-map-2",
-                  "category": "weakness-map",
-                  "title": "h3 prevents the Bg4 pin",
-                  "description": "h3 stops Black's c8 bishop from reaching g4, where it would pin the f3 knight against the d1 queen.",
+                  "title": "What h3 is trying to prevent",
+                  "description": "The h3 pawn controls g4, where the c8 bishop could pin the f3 knight.",
                   "fen": "rnb1k2r/ppp1qppp/1b1p1n2/3Pp3/4P3/2PB1N1P/PP3PP1/RNBQ1RK1 b kq - 0 9",
                   "highlights": [
                     "h3",
                     "g4",
-                    "c8",
                     "f3",
                     "d1"
                   ],
                   "arrows": [
                     {
+                      "from": "h3",
+                      "to": "g4"
+                    },
+                    {
                       "from": "c8",
                       "to": "g4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 17
+                  }
                 }
               ]
-            },
+            }
+          },
+          {
+            "type": "preview",
+            "original": "In disturbing the position of the pawns shielding his king, White weakens *organically* the structure of the kingside castled position *and sets up the unfortunate h-pawn itself as a convenient target for direct attack.*",
+            "text": "Moving a pawn in the king's shield creates a lasting structural weakness. *The advanced h-pawn itself becomes a target for attack*.",
+            "newParagraph": true,
             "sourceRefs": [
               {
                 "paragraphIndex": 1,
-                "start": 60,
-                "end": 134
-              },
+                "start": 0,
+                "end": 220
+              }
+            ],
+            "preview": {
+              "mode": "single",
+              "items": [
+                {
+                  "id": "game-02-9w-weakness-map-37",
+                  "category": "weakness-map",
+                  "title": "The pawn shield has changed",
+                  "description": "The h3 pawn can be attacked directly; it cannot return to h2.",
+                  "fen": "rnb1k2r/ppp1qppp/1b1p1n2/3Pp3/4P3/2PB1N1P/PP3PP1/RNBQ1RK1 b kq - 0 9",
+                  "highlights": [
+                    "h2",
+                    "h3",
+                    "g3",
+                    "g1"
+                  ],
+                  "arrows": [],
+                  "position": {
+                    "kind": "game",
+                    "ply": 17
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "original": "All chess theorists affirm the validity of the concept of leaving the kingside pawns unmoved, from Staunton, who said more than a hundred and forty years ago, “It is seldom prudent in an inexperienced player to advance the pawns on the side on which his king has castled,” to Reuben Fine, who said a century later, “The most essential consideration is that the king must not be subject to attack. He is safest when the three pawns are on their original squares.”",
+            "text": "Staunton and Reuben Fine both emphasized the safety of leaving the castled king's pawns on their original squares. The central concern is protecting the king from attack.",
+            "newParagraph": true,
+            "sourceRefs": [
               {
-                "paragraphIndex": 1,
-                "start": 140,
-                "end": 205
+                "paragraphIndex": 2,
+                "start": 0,
+                "end": 462
               }
             ]
           },
           {
             "type": "text",
-            "original": "The safest castled king usually keeps the nearby pawns on their original squares.",
-            "text": "A castled king is usually safest when its nearby pawns have not moved.",
-            "newParagraph": true
-          },
-          {
-            "type": "text",
-            "original": "Black now has to find the best way to expose the weakness.",
-            "text": "Black now has to show why h3 was a weakness.",
-            "newParagraph": true
+            "original": "How does Black take advantage of White’s last move? What is the best way to expose its imperfections?",
+            "text": "How can Black exploit the weaknesses created by h3?",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 3,
+                "start": 0,
+                "end": 101
+              }
+            ]
           }
         ]
       },
       "black": {
+        "sourceHash": "060b3114b921a3b6033c0eab3fc6cbe51ee548826ed14c14e609b2bbff5a4810",
         "segments": [
           {
             "type": "text",
-            "original": "9...h6",
-            "text": "This looks similar to White's pawn move, but Black uses it to attack.",
-            "notationGloss": "Pawn to h6",
+            "original": "By playing a move similar to the one I have severely censured!",
+            "text": "Black answers with a move that looks similar to the one just criticized.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
@@ -1668,33 +1716,52 @@
           },
           {
             "type": "text",
-            "original": "Black has not weakened his castled king, because his king has not castled kingside.",
-            "text": "Black has not weakened a castled kingside, because his king is still in the center.",
-            "newParagraph": true
+            "original": "What is the justification for Black’s advance of the h-pawn?",
+            "text": "Why is Black's h-pawn advance justified?",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 60
+              }
+            ]
           },
           {
             "type": "preview",
-            "original": "The h-pawn is a base for ...g5 and ...g4, where the g-pawn will attack the knight and h3 pawn.",
-            "text": "Black plans to push the g-pawn forward, open the g-file, and aim pieces at White's king.",
+            "original": "Black has not weakened his defensive position, since his king is not castled on the kingside. *His advance of the h-pawn is a gesture of attack,* not a timid attempt to ward off a pin. The h-pawn will constitute a base for the g-pawn, which will march up to g5 and then g4. From there it will strike in two directions, at White’s knight and his h3-pawn. White will be compelled either to capture this pawn or let it capture his own h3-pawn. No matter which exchange occurs, it results in an opening up of the g-file, along which Black can align his pieces for an attack on the king.",
+            "text": "Black has not castled kingside, so this move does not weaken a castled king's shelter. *It prepares an attack.* The h6 pawn will support ...g5, followed by ...g4. From g4 the pawn attacks the f3 knight and h3 pawn. An exchange with h3, in either direction, opens the g-file for Black's pieces to attack the king.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 2,
+                "start": 0,
+                "end": 582
+              }
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-9b-plan-1",
+                  "id": "game-02-9b-plan-38",
                   "category": "plan",
-                  "title": "The h-pawn supports a pawn storm",
-                  "description": "After ...g5, Black can push ...g4 and force open lines near White's king.",
-                  "fen": "rnb1k2r/ppp1qp2/1b1p1n1p/3Pp1p1/4P3/2PB1N1P/PP2QPP1/RNB2RK1 w kq - 0 11",
+                  "title": "A pawn storm aimed at the g-file",
+                  "description": "Black plans ...g5-g4. The resulting contact with h3 can open the g-file toward the white king.",
+                  "fen": "rnb1k2r/ppp1qpp1/1b1p1n1p/3Pp3/4P3/2PB1N1P/PP3PP1/RNBQ1RK1 w kq - 0 10",
                   "highlights": [
                     "h6",
                     "g7",
                     "g5",
                     "g4",
                     "h3",
-                    "f3"
+                    "f3",
+                    "g1"
                   ],
                   "arrows": [
+                    {
+                      "from": "h6",
+                      "to": "g5"
+                    },
                     {
                       "from": "g7",
                       "to": "g5"
@@ -1702,18 +1769,23 @@
                     {
                       "from": "g5",
                       "to": "g4"
+                    },
+                    {
+                      "from": "g4",
+                      "to": "h3"
+                    },
+                    {
+                      "from": "g4",
+                      "to": "f3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 18
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 2,
-                "start": 258,
-                "end": 260
-              }
-            ]
+            }
           }
         ]
       }
@@ -1721,12 +1793,12 @@
     {
       "moveNumber": 10,
       "white": {
+        "sourceHash": "e739a8da0dee6d6790370189974acd3fc38164c82d1d9882e754fcbd07fcd06d",
         "segments": [
           {
             "type": "text",
-            "original": "10.Qe2",
-            "text": "This develops the queen, but White may already be too slow.",
-            "notationGloss": "Queen to e2",
+            "original": "A developing move, but it may be too late.",
+            "text": "The queen develops, but White may already be too late to organize a defense.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
@@ -1738,36 +1810,29 @@
         ]
       },
       "black": {
+        "sourceHash": "936d8102b7e7542134e8896449172c52bb7c2ca61b87419bbe9abf5ca69be87e",
         "segments": [
           {
-            "type": "text",
-            "original": "10...g5",
-            "text": "This starts the pawn storm.",
-            "notationGloss": "Pawn to g5",
+            "type": "preview",
+            "original": "A bayonet thrust! The next step is to g4, where the pawn will break up White’s position.",
+            "text": "Black advances the attack. The next step is ...g4, breaking into White's kingside.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 18,
+                "start": 0,
                 "end": 88
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "The next step is ...g4, where the pawn will break up White's position.",
-            "text": "Black wants the pawn on g4, attacking h3 and forcing open lines.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-10b-plan-1",
+                  "id": "game-02-10b-plan-39",
                   "category": "plan",
-                  "title": "The g-pawn heads to g4",
-                  "description": "From g5 the pawn is ready to push to g4 and rip at White's kingside.",
+                  "title": "The next step is ...g4",
+                  "description": "The g-pawn intends to make contact with the knight and h3 pawn.",
                   "fen": "rnb1k2r/ppp1qp2/1b1p1n1p/3Pp1p1/4P3/2PB1N1P/PP2QPP1/RNB2RK1 w kq - 0 11",
                   "highlights": [
-                    "g7",
                     "g5",
                     "g4",
                     "h3",
@@ -1775,24 +1840,25 @@
                   ],
                   "arrows": [
                     {
-                      "from": "g7",
-                      "to": "g5"
-                    },
-                    {
                       "from": "g5",
                       "to": "g4"
+                    },
+                    {
+                      "from": "g4",
+                      "to": "h3"
+                    },
+                    {
+                      "from": "g4",
+                      "to": "f3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 20
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 38,
-                "end": 40
-              }
-            ]
+            }
           }
         ]
       }
@@ -1800,43 +1866,41 @@
     {
       "moveNumber": 11,
       "white": {
+        "sourceHash": "1d2871d006aaa3c4e7ab1d91471b1d109f95fcdb1e2767e6a5357bf6bf51ca88",
         "segments": [
           {
-            "type": "text",
-            "original": "11.Nh2",
-            "text": "White moves the knight to h2.",
-            "notationGloss": "Knight to h2",
+            "type": "preview",
+            "original": "To prevent the intended advance. If the pawn moves on, it will be attacked three times and defended only twice.",
+            "text": "White tries to stop ...g4. On g4, the pawn would be attacked three times and defended only twice.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
                 "start": 0,
-                "end": 32
+                "end": 111
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "If the pawn moves to g4, it will be attacked three times and defended only twice.",
-            "text": "White thinks the g-pawn cannot safely advance because several white pieces can attack it.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-11w-weakness-map-1",
-                  "category": "weakness-map",
-                  "title": "White counts attackers on g4",
-                  "description": "White is trying to make g4 tactically unattractive for Black.",
-                  "fen": "rnb1k2r/ppp1qp2/1b1p1n1p/3Pp1p1/4P3/2PB3P/PP2QPPN/RNB2RK1 b kq - 1 11",
+                  "id": "game-02-11w-piece-action-40",
+                  "category": "piece-action",
+                  "title": "Count the forces after ...g4",
+                  "description": "White's queen, knight, and h-pawn attack g4; Black's bishop and knight defend it.",
+                  "fen": "rnb1k2r/ppp1qp2/1b1p1n1p/3Pp3/4P1p1/2PB3P/PP2QPPN/RNB2RK1 w kq - 0 12",
                   "highlights": [
-                    "g5",
                     "g4",
+                    "e2",
                     "h2",
                     "h3",
-                    "e2",
-                    "c1"
+                    "c8",
+                    "f6"
                   ],
                   "arrows": [
+                    {
+                      "from": "e2",
+                      "to": "g4"
+                    },
                     {
                       "from": "h2",
                       "to": "g4"
@@ -1846,76 +1910,51 @@
                       "to": "g4"
                     },
                     {
-                      "from": "e2",
+                      "from": "c8",
+                      "to": "g4"
+                    },
+                    {
+                      "from": "f6",
                       "to": "g4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 21,
+                    "moves": [
+                      "g4"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 33,
-                "end": 111
-              }
-            ]
+            }
           },
           {
             "type": "text",
-            "original": "Has Black's plan failed?",
-            "text": "Has Black's plan failed?",
-            "newParagraph": true
+            "original": "Has Black’s plan miscarried?",
+            "text": "Has White stopped Black's plan?",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 28
+              }
+            ]
           }
         ]
       },
       "black": {
+        "sourceHash": "e6d1b795df87db4a05510658ab52fb9a6aabd3f9279245a5deffcdadf7fcd785",
         "segments": [
           {
             "type": "text",
-            "original": "11...g4",
-            "text": "This sacrifices the pawn if necessary to tear open White's king cover.",
-            "notationGloss": "Pawn to g4",
+            "original": "Not at all! If necessary, Black will sacrifice a pawn for the sake of ripping away the defensive screen around White’s king.",
+            "text": "No. Black is willing to sacrifice a pawn to tear away the white king's shelter.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 12,
-                "end": 124
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "Black is willing to give up a pawn to rip away White's defensive screen.",
-            "text": "The point is not to win a pawn; it is to open lines at the king.",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-11b-tactical-motif-1",
-                  "category": "tactical-motif",
-                  "title": "A pawn sacrifice to open lines",
-                  "description": "The g-pawn forces White to choose how the kingside will open.",
-                  "fen": "rnb1k2r/ppp1qp2/1b1p1n1p/3Pp3/4P1p1/2PB3P/PP2QPPN/RNB2RK1 w kq - 0 12",
-                  "highlights": [
-                    "g4",
-                    "h3",
-                    "g1",
-                    "g1"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g5",
-                      "to": "g4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 12,
+                "start": 0,
                 "end": 124
               }
             ]
@@ -1926,202 +1965,166 @@
     {
       "moveNumber": 12,
       "white": {
+        "sourceHash": "7fe73c977de2456bb3c7442600a14e1c1d74bb589affa1f6d2c424b164f346cb",
         "segments": [
           {
-            "type": "text",
-            "original": "12.hxg4",
-            "text": "This is practically forced.",
-            "notationGloss": "Pawn takes on g4",
+            "type": "preview",
+            "original": "Practically forced, as Black was threatening 12...gxh3, as well as 12...g3.",
+            "text": "The capture is practically forced. Before hxg4, Black threatened both ...gxh3 and ...g3.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
                 "start": 0,
-                "end": 50
+                "end": 75
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "Black was threatening 12...gxh3.",
-            "text": "One threat was 12...gxh3, tearing away White's h-pawn cover.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-12w-tactical-motif-1",
-                  "category": "tactical-motif",
-                  "title": "Threat: 12...gxh3",
-                  "description": "The pawn can capture h3 and tear away a defender.",
+                  "id": "game-02-12w-plan-41",
+                  "category": "plan",
+                  "title": "Before hxg4: two pawn threats",
+                  "description": "The black pawn on g4 threatened to capture h3 or advance to g3.",
                   "fen": "rnb1k2r/ppp1qp2/1b1p1n1p/3Pp3/4P1p1/2PB3P/PP2QPPN/RNB2RK1 w kq - 0 12",
                   "highlights": [
                     "g4",
-                    "h3"
+                    "h3",
+                    "g3"
                   ],
                   "arrows": [
                     {
                       "from": "g4",
                       "to": "h3"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 42,
-                "end": 54
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "Black was also threatening 12...g3.",
-            "text": "The other threat was 12...g3, cramping the king and opening lines.",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-12w-tactical-motif-2",
-                  "category": "tactical-motif",
-                  "title": "Threat: 12...g3",
-                  "description": "The pawn can also advance to g3, cramping the king and opening lines.",
-                  "fen": "rnb1k2r/ppp1qp2/1b1p1n1p/3Pp3/4P1p1/2PB3P/PP2QPPN/RNB2RK1 w kq - 0 12",
-                  "highlights": [
-                    "g4",
-                    "g3",
-                    "g1"
-                  ],
-                  "arrows": [
+                    },
                     {
                       "from": "g4",
                       "to": "g3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 22
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 67,
-                "end": 74
-              }
-            ]
+            }
           },
           {
             "type": "text",
-            "original": "For the moment, White has closed the file.",
-            "text": "For now, White has closed the g-file.",
-            "newParagraph": true
+            "original": "White has managed to close the file, for the time being.",
+            "text": "For the moment, White has managed to keep the file closed.",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 56
+              }
+            ]
           }
         ]
       },
       "black": {
+        "sourceHash": "468035227ee1c36bf8acd37a3ad05ba1a26c1751c566e1e8f13b8667c021722d",
         "segments": [
           {
-            "type": "text",
-            "original": "12...Rg8",
-            "text": "This brings the rook onto the newly opened g-file.",
-            "notationGloss": "Rook to g8",
+            "type": "preview",
+            "original": "Now it is Black who attacks the g-pawn three times, while only two pieces defend it!",
+            "text": "Now Black attacks the g4 pawn three times, while White has only two defenders.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
                 "start": 0,
                 "end": 84
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "Black now attacks the g-pawn three times while only two pieces defend it.",
-            "text": "The rook joins the knight and bishop in piling pressure onto g4.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-12b-piece-action-1",
+                  "id": "game-02-12b-piece-action-42",
                   "category": "piece-action",
-                  "title": "Three attackers on g4",
-                  "description": "Black increases pressure on the g-pawn and keeps opening lines near the king.",
+                  "title": "Three attackers, two defenders",
+                  "description": "Black's rook, bishop, and knight attack g4; White's queen and knight defend it.",
                   "fen": "rnb1k1r1/ppp1qp2/1b1p1n1p/3Pp3/4P1P1/2PB4/PP2QPPN/RNB2RK1 w q - 1 13",
                   "highlights": [
-                    "c8",
+                    "g4",
                     "g8",
+                    "c8",
                     "f6",
-                    "g4"
+                    "e2",
+                    "h2"
                   ],
                   "arrows": [
-                    {
-                      "from": "c8",
-                      "to": "g4"
-                    },
                     {
                       "from": "g8",
                       "to": "g4"
                     },
                     {
+                      "from": "c8",
+                      "to": "g4"
+                    },
+                    {
                       "from": "f6",
                       "to": "g4"
+                    },
+                    {
+                      "from": "e2",
+                      "to": "g4"
+                    },
+                    {
+                      "from": "h2",
+                      "to": "g4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 24
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 84
-              }
-            ]
+            }
           },
           {
             "type": "preview",
-            "original": "White cannot support the pawn by 13.f3 because that would expose his king to check.",
-            "text": "The f-pawn is pinned in practice: moving it would open the bishop's diagonal to the king.",
+            "original": "Obviously, White may not give his pawn more support by 13 f3, as it’s against the law. It exposes his king to check.",
+            "text": "White cannot add support with 13.f3. Moving the f-pawn would expose the king to check, so the move is illegal.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 116
+              }
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-12b-counterfactual-2",
-                  "category": "counterfactual",
-                  "title": "13.f3 would expose the king",
-                  "description": "If the f-pawn moved, the b6 bishop would have a clear diagonal to g1.",
+                  "id": "game-02-12b-tactical-motif-43",
+                  "category": "tactical-motif",
+                  "title": "Why f3 is illegal",
+                  "description": "The b6 bishop pins the f2 pawn to the king on g1.",
                   "fen": "rnb1k1r1/ppp1qp2/1b1p1n1p/3Pp3/4P1P1/2PB4/PP2QPPN/RNB2RK1 w q - 1 13",
                   "highlights": [
-                    "f2",
-                    "f3",
                     "b6",
-                    "c5",
-                    "d4",
-                    "e3",
                     "f2",
                     "g1"
                   ],
                   "arrows": [
                     {
-                      "from": "f2",
-                      "to": "f3"
-                    },
-                    {
                       "from": "b6",
-                      "to": "g1"
+                      "to": "f2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 24
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 55,
-                "end": 60
-              }
-            ]
+            }
           }
         ]
       }
@@ -2129,285 +2132,122 @@
     {
       "moveNumber": 13,
       "white": {
+        "sourceHash": "139f6f48da16b34597e1d009eeffb80d155f06167ee6aae77c78c97b4f207b10",
         "segments": [
           {
             "type": "text",
-            "original": "13.Bxh6",
-            "text": "This grabs a loose pawn, but it is risky because White is behind in development.",
-            "notationGloss": "Bishop takes on h6",
+            "original": "Desperately snatching at a loose pawn. In view of his retarded development and the plight of his king, such a capture is risky policy.",
+            "text": "White grabs a loose pawn despite lagging development and an exposed king. That is a risky use of time.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 39,
+                "start": 0,
                 "end": 134
               }
             ]
           },
           {
             "type": "preview",
-            "original": "A safer try was 13.Be3, developing a piece and meeting Black's bishop with equal force.",
-            "text": "13.Be3 would bring a piece into play and blunt the b6 bishop's diagonal.",
-            "newParagraph": true,
+            "original": " If any hope remains it lies in some such move as 13 B e3. Not only does this bring another piece into play, but also in opposing one force with another of equal strength, it neutralizes the pressure of Black’s bishop. The text-move disregards the admonition:",
+            "text": "13.Be3 offers more hope. It develops a new piece and opposes Black's strong bishop with a bishop of equal value, reducing the pressure. The played move ignores an important warning:",
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 134,
+                "end": 393
+              }
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-13w-alternative-move-1",
+                  "id": "game-02-13w-alternative-move-44",
                   "category": "alternative-move",
                   "title": "13.Be3 (Bishop to e3)",
-                  "description": "Develops the c1 bishop and challenges Black's attacking bishop.",
+                  "description": "The bishop develops and challenges Black's bishop on the b6-e3 diagonal.",
                   "fen": "rnb1k1r1/ppp1qp2/1b1p1n1p/3Pp3/4P1P1/2PBB3/PP2QPPN/RN3RK1 b q - 2 13",
                   "highlights": [
                     "c1",
-                    "e3",
-                    "b6"
+                    "e3"
                   ],
                   "arrows": [
                     {
                       "from": "c1",
                       "to": "e3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 24,
+                    "moves": [
+                      "Be3"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 184,
-                "end": 191
-              }
-            ]
+            }
           },
           {
             "type": "text",
-            "original": "Do not grab pawns at the expense of development or position.",
-            "text": "Do not grab pawns at the expense of development or king safety.",
-            "newParagraph": true
+            "original": "*Do not grab pawns at the expense of development or position.*",
+            "text": "*Do not take pawns at the expense of development or the safety of your position.*",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 62
+              }
+            ]
           }
         ]
       },
       "black": {
+        "sourceHash": "3143d9f284f8056501f62ed1844c8fb4d53fc6889caf513f90ba7be763280e30",
         "segments": [
           {
+            "type": "preview",
+            "original": "Gaining time by threatening the bishop – among other things.",
+            "text": "Black gains time by attacking the bishop, as well as making other threats.",
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 0,
+                "end": 60
+              }
+            ],
+            "preview": {
+              "mode": "single",
+              "items": [
+                {
+                  "id": "game-02-13b-piece-action-45",
+                  "category": "piece-action",
+                  "title": "The knight attacks h6",
+                  "description": "The g4 knight threatens the bishop on h6.",
+                  "fen": "rnb1k1r1/ppp1qp2/1b1p3B/3Pp3/4P1n1/2PB4/PP2QPPN/RN3RK1 w q - 0 14",
+                  "highlights": [
+                    "g4",
+                    "h6"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "g4",
+                      "to": "h6"
+                    }
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 26
+                  }
+                }
+              ]
+            }
+          },
+          {
             "type": "text",
-            "original": "13...Nxg4",
-            "text": "This wins time by attacking the bishop, among other threats.",
-            "notationGloss": "Knight takes on g4",
-            "sourceRefs": [
-              {
-                "paragraphIndex": 2,
-                "start": 12,
-                "end": 20
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "If 14.Nxg4, Black has 14...Bxg4 15.Qc2 Bf3 16.g3 Qh4!, and mate will come at h1.",
-            "text": "White cannot solve the attack by taking on g4; Black shifts to a bishop-and-queen attack.",
+            "original": "Can White save the game?",
+            "text": "Can White still save the game?",
             "newParagraph": true,
-            "preview": {
-              "mode": "stack",
-              "items": [
-                {
-                  "id": "game-02-13b-variation-step-1",
-                  "category": "variation-step",
-                  "title": "14.Nxg4",
-                  "description": "White's knight captures on g4.",
-                  "fen": "rnb1k1r1/ppp1qp2/1b1p3B/3Pp3/4P1N1/2PB4/PP2QPP1/RN3RK1 b q - 0 14",
-                  "highlights": [
-                    "h2",
-                    "g4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "h2",
-                      "to": "g4"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-13b-variation-step-2",
-                  "category": "variation-step",
-                  "title": "14...Bxg4",
-                  "description": "Black's bishop captures on g4.",
-                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P1b1/2PB4/PP2QPP1/RN3RK1 w q - 0 15",
-                  "highlights": [
-                    "c8",
-                    "g4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "c8",
-                      "to": "g4"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-13b-variation-step-3",
-                  "category": "variation-step",
-                  "title": "15.Qc2",
-                  "description": "White's queen moves to c2.",
-                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P1b1/2PB4/PPQ2PP1/RN3RK1 b q - 1 15",
-                  "highlights": [
-                    "e2",
-                    "c2"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e2",
-                      "to": "c2"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-13b-variation-step-4",
-                  "category": "variation-step",
-                  "title": "15...Bf3",
-                  "description": "Black's bishop moves to f3.",
-                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2PP1/RN3RK1 w q - 2 16",
-                  "highlights": [
-                    "g4",
-                    "f3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g4",
-                      "to": "f3"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-13b-variation-step-5",
-                  "category": "variation-step",
-                  "title": "16.g3",
-                  "description": "White's pawn moves to g3.",
-                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1bP1/PPQ2P2/RN3RK1 b q - 0 16",
-                  "highlights": [
-                    "g2",
-                    "g3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g2",
-                      "to": "g3"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-13b-variation-step-6",
-                  "category": "variation-step",
-                  "title": "16...Qh4!",
-                  "description": "Black's queen moves to h4.",
-                  "fen": "rn2k1r1/ppp2p2/1b1p3B/3Pp3/4P2q/2PB1bP1/PPQ2P2/RN3RK1 w q - 1 17",
-                  "highlights": [
-                    "e7",
-                    "h4"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e7",
-                      "to": "h4"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 2,
-                "start": 12,
-                "end": 168
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "After 15...Bf3, Black threatens 16...Rxg2+ 17.Kh1 Qh4#.",
-            "text": "After 15...Bf3 it is White's move, but there is no defense — whatever White plays, Black is already threatening mate.",
-            "newParagraph": true,
-            "preview": {
-              "mode": "stack",
-              "items": [
-                {
-                  "id": "game-02-13b-variation-step-7",
-                  "category": "variation-step",
-                  "title": "15...Bf3 (bishop arrives, threat is set)",
-                  "description": "The bishop has come c8–g4–f3. It is now White's move, but White has no defense — Black is threatening to break through on g2.",
-                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2PP1/RN3RK1 b q - 2 16",
-                  "highlights": [
-                    "g4",
-                    "f3",
-                    "g2",
-                    "g8"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g4",
-                      "to": "f3"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-13b-variation-step-8",
-                  "category": "variation-step",
-                  "title": "16...Rxg2+ (Rook takes on g2, check)",
-                  "description": "Whatever White tries on move 16, Black smashes through: the rook sacrifices on g2 with check, guarded by the f3 bishop.",
-                  "fen": "rn2k3/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2Pr1/RN3RK1 w q - 0 17",
-                  "highlights": [
-                    "g8",
-                    "g2",
-                    "f3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g8",
-                      "to": "g2"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-13b-variation-step-9",
-                  "category": "variation-step",
-                  "title": "17.Kh1 (King to h1)",
-                  "description": "The king cannot take on g2 because the f3 bishop guards that square, so it is forced into the corner.",
-                  "fen": "rn2k3/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2Pr1/RN3R1K b q - 1 17",
-                  "highlights": [
-                    "g1",
-                    "h1",
-                    "g2",
-                    "f3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g1",
-                      "to": "h1"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-13b-tactical-motif-10",
-                  "category": "tactical-motif",
-                  "title": "17...Qh4# (Queen to h4, checkmate)",
-                  "description": "The queen swings from e7 to h4 with mate: the bishop on f3 and the rook on g2 seal the king on h1.",
-                  "fen": "rn2k3/ppp2p2/1b1p3B/3Pp3/4P2q/2PB1b2/PPQ2Pr1/RN3R1K w q - 2 18",
-                  "highlights": [
-                    "e7",
-                    "h4",
-                    "f3",
-                    "g2",
-                    "h1"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e7",
-                      "to": "h4"
-                    }
-                  ]
-                }
-              ]
-            },
             "sourceRefs": [
               {
                 "paragraphIndex": 1,
@@ -2418,54 +2258,373 @@
           },
           {
             "type": "preview",
-            "original": "In this line, Black exploits the helplessness of White's pinned pawns.",
-            "text": "Still in the 14.Nxg4 line, once the bishop reaches f3, the g2 pawn is pinned to the king on g1 and the f2 pawn is tied to the f1 rook — so neither shield pawn can move to break the attack.",
+            "original": "If he tries 14 N xg4, Black forces the win by 14...B xg4 (attacking the queen) 15 Q c2 B f3",
+            "text": "After 14.Nxg4 Bxg4, the bishop attacks the queen. If White replies 15.Qc2, Black continues 15...Bf3.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 2,
+                "start": 0,
+                "end": 91
+              }
+            ],
+            "preview": {
+              "mode": "stack",
+              "items": [
+                {
+                  "id": "game-02-13b-variation-step-46",
+                  "category": "variation-step",
+                  "title": "14.Nxg4 (Knight takes on g4)",
+                  "description": "White captures the knight.",
+                  "fen": "rnb1k1r1/ppp1qp2/1b1p3B/3Pp3/4P1N1/2PB4/PP2QPP1/RN3RK1 b q - 0 14",
+                  "highlights": [
+                    "h2",
+                    "g4"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "h2",
+                      "to": "g4"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 26,
+                    "moves": [
+                      "Nxg4"
+                    ]
+                  }
+                },
+                {
+                  "id": "game-02-13b-variation-step-47",
+                  "category": "variation-step",
+                  "title": "14...Bxg4 (Bishop takes on g4)",
+                  "description": "The bishop recaptures and attacks the queen.",
+                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P1b1/2PB4/PP2QPP1/RN3RK1 w q - 0 15",
+                  "highlights": [
+                    "c8",
+                    "g4"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "c8",
+                      "to": "g4"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 26,
+                    "moves": [
+                      "Nxg4",
+                      "Bxg4"
+                    ]
+                  }
+                },
+                {
+                  "id": "game-02-13b-variation-step-48",
+                  "category": "variation-step",
+                  "title": "15.Qc2 (Queen to c2)",
+                  "description": "The queen retreats.",
+                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P1b1/2PB4/PPQ2PP1/RN3RK1 b q - 1 15",
+                  "highlights": [
+                    "e2",
+                    "c2"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "e2",
+                      "to": "c2"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 26,
+                    "moves": [
+                      "Nxg4",
+                      "Bxg4",
+                      "Qc2"
+                    ]
+                  }
+                },
+                {
+                  "id": "game-02-13b-variation-step-49",
+                  "category": "variation-step",
+                  "title": "15...Bf3 (Bishop to f3)",
+                  "description": "The bishop reaches f3 and creates dangerous threats.",
+                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2PP1/RN3RK1 w q - 2 16",
+                  "highlights": [
+                    "g4",
+                    "f3"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "g4",
+                      "to": "f3"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 26,
+                    "moves": [
+                      "Nxg4",
+                      "Bxg4",
+                      "Qc2",
+                      "Bf3"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "preview",
+            "original": " (threatening 16...R xg2+ 17 K h1 Q h4#)",
+            "text": "Black now threatens 16...Rxg2+ 17.Kh1 Qh4#.",
+            "sourceRefs": [
+              {
+                "paragraphIndex": 2,
+                "start": 91,
+                "end": 131
+              }
+            ],
+            "preview": {
+              "mode": "stack",
+              "items": [
+                {
+                  "id": "game-02-13b-variation-step-50",
+                  "category": "variation-step",
+                  "title": "16...Rxg2+ (Rook takes on g2, check)",
+                  "description": "The rook threatens to capture g2 with check.",
+                  "fen": "rn2k3/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2Pr1/RN3RK1 w q - 0 17",
+                  "highlights": [
+                    "g8",
+                    "g2"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "g8",
+                      "to": "g2"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 26,
+                    "moves": [
+                      "Nxg4",
+                      "Bxg4",
+                      "Qc2",
+                      "Bf3",
+                      "Rxg2+"
+                    ],
+                    "hypothetical": {
+                      "turn": "b",
+                      "moveNumber": 16,
+                      "reason": "The source states this side's next-move threat without specifying an intervening reply.",
+                      "afterMoves": 4
+                    }
+                  }
+                },
+                {
+                  "id": "game-02-13b-variation-step-51",
+                  "category": "variation-step",
+                  "title": "17.Kh1 (King to h1)",
+                  "description": "The king goes to h1.",
+                  "fen": "rn2k3/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2Pr1/RN3R1K b q - 1 17",
+                  "highlights": [
+                    "g1",
+                    "h1"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "g1",
+                      "to": "h1"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 26,
+                    "moves": [
+                      "Nxg4",
+                      "Bxg4",
+                      "Qc2",
+                      "Bf3",
+                      "Rxg2+",
+                      "Kh1"
+                    ],
+                    "hypothetical": {
+                      "turn": "b",
+                      "moveNumber": 16,
+                      "reason": "The source states this side's next-move threat without specifying an intervening reply.",
+                      "afterMoves": 4
+                    }
+                  }
+                },
+                {
+                  "id": "game-02-13b-variation-step-52",
+                  "category": "variation-step",
+                  "title": "17...Qh4# (Queen to h4, checkmate)",
+                  "description": "The queen gives mate from h4.",
+                  "fen": "rn2k3/ppp2p2/1b1p3B/3Pp3/4P2q/2PB1b2/PPQ2Pr1/RN3R1K w q - 2 18",
+                  "highlights": [
+                    "e7",
+                    "h4"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "e7",
+                      "to": "h4"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 26,
+                    "moves": [
+                      "Nxg4",
+                      "Bxg4",
+                      "Qc2",
+                      "Bf3",
+                      "Rxg2+",
+                      "Kh1",
+                      "Qh4#"
+                    ],
+                    "hypothetical": {
+                      "turn": "b",
+                      "moveNumber": 16,
+                      "reason": "The source states this side's next-move threat without specifying an intervening reply.",
+                      "afterMoves": 4
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "preview",
+            "original": " 16 g3 Q h4! and mate will come at h1.",
+            "text": "If White tries 16.g3 instead, 16...Qh4! still brings a decisive mating threat on h1.",
+            "sourceRefs": [
+              {
+                "paragraphIndex": 2,
+                "start": 131,
+                "end": 169
+              }
+            ],
+            "preview": {
+              "mode": "stack",
+              "items": [
+                {
+                  "id": "game-02-13b-variation-step-53",
+                  "category": "variation-step",
+                  "title": "16.g3 (Pawn to g3)",
+                  "description": "White tries to block the attack with g3.",
+                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1bP1/PPQ2P2/RN3RK1 b q - 0 16",
+                  "highlights": [
+                    "g2",
+                    "g3"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "g2",
+                      "to": "g3"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 26,
+                    "moves": [
+                      "Nxg4",
+                      "Bxg4",
+                      "Qc2",
+                      "Bf3",
+                      "g3"
+                    ]
+                  }
+                },
+                {
+                  "id": "game-02-13b-variation-step-54",
+                  "category": "variation-step",
+                  "title": "16...Qh4 (Queen to h4)",
+                  "description": "The queen reaches h4 and threatens mate on h1.",
+                  "fen": "rn2k1r1/ppp2p2/1b1p3B/3Pp3/4P2q/2PB1bP1/PPQ2P2/RN3RK1 w q - 1 17",
+                  "highlights": [
+                    "e7",
+                    "h4"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "e7",
+                      "to": "h4"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 26,
+                    "moves": [
+                      "Nxg4",
+                      "Bxg4",
+                      "Qc2",
+                      "Bf3",
+                      "g3",
+                      "Qh4"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "preview",
+            "original": "In this line of play, Black skilfully exploits the helplessness of White’s pinned pawns.",
+            "text": "This variation works because White's pinned pawns cannot do their usual defensive jobs.",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 3,
+                "start": 0,
+                "end": 88
+              }
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-13b-tactical-motif-11",
+                  "id": "game-02-13b-tactical-motif-55",
                   "category": "tactical-motif",
-                  "title": "g2 and f2 are pinned",
-                  "description": "The bishop on f3 pins the g2 pawn to the king on g1, and the b6 bishop pins f2 to the f1 rook. With both shield pawns frozen, the mating ideas land.",
-                  "fen": "rn2k1r1/ppp1qp2/1b1p3B/3Pp3/4P3/2PB1b2/PPQ2PP1/RN3RK1 w q - 2 16",
+                  "title": "The pinned pawns cannot defend",
+                  "description": "In the variation after ...Qh4, the bishop pins f2 and the rook pins g3 to the king.",
+                  "fen": "rn2k1r1/ppp2p2/1b1p3B/3Pp3/4P2q/2PB1bP1/PPQ2P2/RN3RK1 w q - 1 17",
                   "highlights": [
-                    "f3",
-                    "g2",
-                    "g1",
                     "b6",
                     "f2",
-                    "f1"
+                    "g8",
+                    "g3",
+                    "g1"
                   ],
                   "arrows": [
-                    {
-                      "from": "f3",
-                      "to": "g2"
-                    },
-                    {
-                      "from": "g2",
-                      "to": "g1"
-                    },
                     {
                       "from": "b6",
                       "to": "f2"
                     },
                     {
-                      "from": "f2",
-                      "to": "f1"
+                      "from": "g8",
+                      "to": "g3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 26,
+                    "moves": [
+                      "Nxg4",
+                      "Bxg4",
+                      "Qc2",
+                      "Bf3",
+                      "g3",
+                      "Qh4"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 3,
-                "start": 38,
-                "end": 87
-              }
-            ]
+            }
           }
         ]
       }
@@ -2473,12 +2632,12 @@
     {
       "moveNumber": 14,
       "white": {
+        "sourceHash": "abeb224061909558b0596ca830db4ba39232e0bdc00fb85c66af666dbf39c417",
         "segments": [
           {
             "type": "text",
-            "original": "14.Be3",
-            "text": "This retreats the bishop and tries to block one attacker.",
-            "notationGloss": "Bishop to e3",
+            "original": "The bishop flees and attempts to repel one of the assailants.",
+            "text": "The bishop retreats from attack and tries to exchange off one of the attackers.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
@@ -2490,33 +2649,27 @@
         ]
       },
       "black": {
+        "sourceHash": "ea024922591974d91d177a7d10afcdb568bc14b5c7670fe3351657bafd50e2e8",
         "segments": [
           {
-            "type": "text",
-            "original": "14...Nxh2",
-            "text": "This removes the knight and creates a new threat.",
-            "notationGloss": "Knight takes on h2",
+            "type": "preview",
+            "original": "This capture greatly limits White’s choice of reply. The knight has taken a piece and now threatens the rook.",
+            "text": "Black takes the knight and attacks the rook, sharply reducing White's choices.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 53,
+                "start": 0,
                 "end": 109
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "The knight has taken a piece and now threatens the rook.",
-            "text": "Black's knight on h2 attacks the f1 rook, so White's reply is nearly forced.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-14b-piece-action-1",
+                  "id": "game-02-14b-piece-action-56",
                   "category": "piece-action",
-                  "title": "The knight attacks the rook",
-                  "description": "After taking on h2, the knight also attacks White's rook on f1.",
+                  "title": "A capture with another threat",
+                  "description": "From h2, the knight attacks the rook on f1.",
                   "fen": "rnb1k1r1/ppp1qp2/1b1p4/3Pp3/4P3/2PBB3/PP2QPPn/RN3RK1 w q - 0 15",
                   "highlights": [
                     "h2",
@@ -2527,17 +2680,14 @@
                       "from": "h2",
                       "to": "f1"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 28
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 53,
-                "end": 109
-              }
-            ]
+            }
           }
         ]
       }
@@ -2545,33 +2695,27 @@
     {
       "moveNumber": 15,
       "white": {
+        "sourceHash": "32e71161fbc3e4a90b2097984630477e4dd33d26803070a244864ae3b0ecefd8",
         "segments": [
           {
-            "type": "text",
-            "original": "15.Kxh2",
-            "text": "This captures the knight.",
-            "notationGloss": "King takes on h2",
+            "type": "preview",
+            "original": "On the alternative 15 B xb6 Black wins by 15...axb6 16 K xh2 Q h4+ 17 K g1 R xg2+! (the fastest) 18 K xg2 B h3+!",
+            "text": "The alternative 15.Bxb6 loses too: 15...axb6 16.Kxh2 Qh4+ 17.Kg1 Rxg2+! 18.Kxg2 Bh3+!. Black brings the rook and bishop into a forcing attack.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 52,
-                "end": 60
+                "start": 0,
+                "end": 112
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "If 15.Bxb6, Black wins by 15...axb6 16.Kxh2 Qh4+ 17.Kg1 Rxg2+ 18.Kxg2 Bh3+!.",
-            "text": "The tempting bishop capture does not save White; Black opens lines and drives the king into a mating net.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-15w-variation-step-1",
+                  "id": "game-02-15w-variation-step-57",
                   "category": "variation-step",
-                  "title": "15.Bxb6",
-                  "description": "White's bishop captures on b6.",
+                  "title": "15.Bxb6 (Bishop takes on b6)",
+                  "description": "White exchanges bishops instead of taking the knight.",
                   "fen": "rnb1k1r1/ppp1qp2/1B1p4/3Pp3/4P3/2PB4/PP2QPPn/RN3RK1 b q - 0 15",
                   "highlights": [
                     "e3",
@@ -2582,13 +2726,20 @@
                       "from": "e3",
                       "to": "b6"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-2",
+                  "id": "game-02-15w-variation-step-58",
                   "category": "variation-step",
-                  "title": "15...axb6",
-                  "description": "Black's pawn captures on b6.",
+                  "title": "15...axb6 (Pawn takes on b6)",
+                  "description": "Black recaptures toward the center.",
                   "fen": "rnb1k1r1/1pp1qp2/1p1p4/3Pp3/4P3/2PB4/PP2QPPn/RN3RK1 w q - 0 16",
                   "highlights": [
                     "a7",
@@ -2599,13 +2750,21 @@
                       "from": "a7",
                       "to": "b6"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-3",
+                  "id": "game-02-15w-variation-step-59",
                   "category": "variation-step",
-                  "title": "16.Kxh2",
-                  "description": "White's king captures on h2.",
+                  "title": "16.Kxh2 (King takes on h2)",
+                  "description": "The king takes the knight.",
                   "fen": "rnb1k1r1/1pp1qp2/1p1p4/3Pp3/4P3/2PB4/PP2QPPK/RN3R2 b q - 0 16",
                   "highlights": [
                     "g1",
@@ -2616,13 +2775,22 @@
                       "from": "g1",
                       "to": "h2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-4",
+                  "id": "game-02-15w-variation-step-60",
                   "category": "variation-step",
-                  "title": "16...Qh4+",
-                  "description": "Black's queen moves to h4 with check.",
+                  "title": "16...Qh4+ (Queen to h4, check)",
+                  "description": "The queen checks.",
                   "fen": "rnb1k1r1/1pp2p2/1p1p4/3Pp3/4P2q/2PB4/PP2QPPK/RN3R2 w q - 1 17",
                   "highlights": [
                     "e7",
@@ -2633,13 +2801,23 @@
                       "from": "e7",
                       "to": "h4"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-5",
+                  "id": "game-02-15w-variation-step-61",
                   "category": "variation-step",
-                  "title": "17.Kg1",
-                  "description": "White's king moves to g1.",
+                  "title": "17.Kg1 (King to g1)",
+                  "description": "The king retreats.",
                   "fen": "rnb1k1r1/1pp2p2/1p1p4/3Pp3/4P2q/2PB4/PP2QPP1/RN3RK1 b q - 2 17",
                   "highlights": [
                     "h2",
@@ -2650,13 +2828,24 @@
                       "from": "h2",
                       "to": "g1"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-6",
+                  "id": "game-02-15w-variation-step-62",
                   "category": "variation-step",
-                  "title": "17...Rxg2+!",
-                  "description": "Black's rook captures on g2 with check.",
+                  "title": "17...Rxg2+ (Rook takes on g2, check)",
+                  "description": "Black sacrifices the rook with check.",
                   "fen": "rnb1k3/1pp2p2/1p1p4/3Pp3/4P2q/2PB4/PP2QPr1/RN3RK1 w q - 0 18",
                   "highlights": [
                     "g8",
@@ -2667,13 +2856,25 @@
                       "from": "g8",
                       "to": "g2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-7",
+                  "id": "game-02-15w-variation-step-63",
                   "category": "variation-step",
-                  "title": "18.Kxg2",
-                  "description": "White's king captures on g2.",
+                  "title": "18.Kxg2 (King takes on g2)",
+                  "description": "White accepts the rook.",
                   "fen": "rnb1k3/1pp2p2/1p1p4/3Pp3/4P2q/2PB4/PP2QPK1/RN3R2 b q - 0 18",
                   "highlights": [
                     "g1",
@@ -2684,13 +2885,26 @@
                       "from": "g1",
                       "to": "g2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+",
+                      "Kxg2"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-8",
+                  "id": "game-02-15w-variation-step-64",
                   "category": "variation-step",
-                  "title": "18...Bh3+!",
-                  "description": "Black's bishop moves to h3 with check.",
+                  "title": "18...Bh3+ (Bishop to h3, check)",
+                  "description": "The bishop checks, opening two winning branches.",
                   "fen": "rn2k3/1pp2p2/1p1p4/3Pp3/4P2q/2PB3b/PP2QPK1/RN3R2 w q - 1 19",
                   "highlights": [
                     "c8",
@@ -2701,31 +2915,44 @@
                       "from": "c8",
                       "to": "h3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+",
+                      "Kxg2",
+                      "Bh3+"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 19,
-                "end": 160
-              }
-            ]
+            }
           },
           {
             "type": "preview",
-            "original": "One mate line is 19.Kg1 Qg5+ 20.Kh2 Qg2#.",
-            "text": "If the king goes back to g1, the queen swings to g5 and then mates on g2.",
-            "newParagraph": true,
+            "original": " and White must either walk into mate by 19 K g1 Q g5+ 20 K h2 Q g2#,",
+            "text": "If 19.Kg1, then 19...Qg5+ 20.Kh2 Qg2# mates.",
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 112,
+                "end": 181
+              }
+            ],
             "preview": {
               "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-15w-variation-step-1",
+                  "id": "game-02-15w-variation-step-65",
                   "category": "variation-step",
-                  "title": "19.Kg1",
-                  "description": "White's king moves to g1.",
+                  "title": "19.Kg1 (King to g1)",
+                  "description": "After ...Bh3+, the king returns to g1.",
                   "fen": "rn2k3/1pp2p2/1p1p4/3Pp3/4P2q/2PB3b/PP2QP2/RN3RK1 b q - 2 19",
                   "highlights": [
                     "g2",
@@ -2736,13 +2963,28 @@
                       "from": "g2",
                       "to": "g1"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+",
+                      "Kxg2",
+                      "Bh3+",
+                      "Kg1"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-2",
+                  "id": "game-02-15w-variation-step-66",
                   "category": "variation-step",
-                  "title": "19...Qg5+",
-                  "description": "Black's queen moves to g5 with check.",
+                  "title": "19...Qg5+ (Queen to g5, check)",
+                  "description": "The queen checks on g5.",
                   "fen": "rn2k3/1pp2p2/1p1p4/3Pp1q1/4P3/2PB3b/PP2QP2/RN3RK1 w q - 3 20",
                   "highlights": [
                     "h4",
@@ -2753,13 +2995,29 @@
                       "from": "h4",
                       "to": "g5"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+",
+                      "Kxg2",
+                      "Bh3+",
+                      "Kg1",
+                      "Qg5+"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-3",
+                  "id": "game-02-15w-variation-step-67",
                   "category": "variation-step",
-                  "title": "20.Kh2",
-                  "description": "White's king moves to h2.",
+                  "title": "20.Kh2 (King to h2)",
+                  "description": "The king goes to h2.",
                   "fen": "rn2k3/1pp2p2/1p1p4/3Pp1q1/4P3/2PB3b/PP2QP1K/RN3R2 b q - 4 20",
                   "highlights": [
                     "g1",
@@ -2770,13 +3028,30 @@
                       "from": "g1",
                       "to": "h2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+",
+                      "Kxg2",
+                      "Bh3+",
+                      "Kg1",
+                      "Qg5+",
+                      "Kh2"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-tactical-motif-4",
-                  "category": "tactical-motif",
-                  "title": "20...Qg2#",
-                  "description": "Black's queen moves to g2, delivering mate.",
+                  "id": "game-02-15w-variation-step-68",
+                  "category": "variation-step",
+                  "title": "20...Qg2# (Queen to g2, checkmate)",
+                  "description": "The queen delivers mate on g2.",
                   "fen": "rn2k3/1pp2p2/1p1p4/3Pp3/4P3/2PB3b/PP2QPqK/RN3R2 w q - 5 21",
                   "highlights": [
                     "g5",
@@ -2787,31 +3062,48 @@
                       "from": "g5",
                       "to": "g2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+",
+                      "Kxg2",
+                      "Bh3+",
+                      "Kg1",
+                      "Qg5+",
+                      "Kh2",
+                      "Qg2#"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 161,
-                "end": 219
-              }
-            ]
+            }
           },
           {
             "type": "preview",
-            "original": "The other line is 19.Kh2 Bxf1+ 20.Kg1 Bxe2, when the material loss is ruinous.",
-            "text": "If the king chooses h2 instead, Black wins decisive material with a discovered check.",
-            "newParagraph": true,
+            "original": " or into a discovered check by 19 K h2 B xfl+ 20 K gl B xe2, when the loss of material is ruinous.",
+            "text": "If 19.Kh2 instead, 19...Bxf1+ 20.Kg1 Bxe2 wins the rook and queen. The discovered check makes the material loss unavoidable.",
+            "sourceRefs": [
+              {
+                "paragraphIndex": 0,
+                "start": 181,
+                "end": 279
+              }
+            ],
             "preview": {
               "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-15w-variation-step-1",
+                  "id": "game-02-15w-variation-step-69",
                   "category": "variation-step",
-                  "title": "19.Kh2",
-                  "description": "White's king moves to h2.",
+                  "title": "19.Kh2 (King to h2)",
+                  "description": "The king chooses h2 instead.",
                   "fen": "rn2k3/1pp2p2/1p1p4/3Pp3/4P2q/2PB3b/PP2QP1K/RN3R2 b q - 2 19",
                   "highlights": [
                     "g2",
@@ -2822,13 +3114,28 @@
                       "from": "g2",
                       "to": "h2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+",
+                      "Kxg2",
+                      "Bh3+",
+                      "Kh2"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-2",
+                  "id": "game-02-15w-variation-step-70",
                   "category": "variation-step",
-                  "title": "19...Bxf1+",
-                  "description": "Black's bishop captures on f1 with check.",
+                  "title": "19...Bxf1+ (Bishop takes on f1, check)",
+                  "description": "The bishop takes the rook with discovered check.",
                   "fen": "rn2k3/1pp2p2/1p1p4/3Pp3/4P2q/2PB4/PP2QP1K/RN3b2 w q - 0 20",
                   "highlights": [
                     "h3",
@@ -2839,13 +3146,29 @@
                       "from": "h3",
                       "to": "f1"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+",
+                      "Kxg2",
+                      "Bh3+",
+                      "Kh2",
+                      "Bxf1+"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-3",
+                  "id": "game-02-15w-variation-step-71",
                   "category": "variation-step",
-                  "title": "20.Kg1",
-                  "description": "White's king moves to g1.",
+                  "title": "20.Kg1 (King to g1)",
+                  "description": "The king returns to g1.",
                   "fen": "rn2k3/1pp2p2/1p1p4/3Pp3/4P2q/2PB4/PP2QP2/RN3bK1 b q - 1 20",
                   "highlights": [
                     "h2",
@@ -2856,13 +3179,30 @@
                       "from": "h2",
                       "to": "g1"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+",
+                      "Kxg2",
+                      "Bh3+",
+                      "Kh2",
+                      "Bxf1+",
+                      "Kg1"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-15w-variation-step-4",
+                  "id": "game-02-15w-variation-step-72",
                   "category": "variation-step",
-                  "title": "20...Bxe2",
-                  "description": "Black's bishop captures on e2.",
+                  "title": "20...Bxe2 (Bishop takes on e2)",
+                  "description": "The bishop takes the queen on e2.",
                   "fen": "rn2k3/1pp2p2/1p1p4/3Pp3/4P2q/2PB4/PP2bP2/RN4K1 w q - 0 21",
                   "highlights": [
                     "f1",
@@ -2873,55 +3213,59 @@
                       "from": "f1",
                       "to": "e2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 28,
+                    "moves": [
+                      "Bxb6",
+                      "axb6",
+                      "Kxh2",
+                      "Qh4+",
+                      "Kg1",
+                      "Rxg2+",
+                      "Kxg2",
+                      "Bh3+",
+                      "Kh2",
+                      "Bxf1+",
+                      "Kg1",
+                      "Bxe2"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 235,
-                "end": 240
-              }
-            ]
+            }
           }
         ]
       },
       "black": {
+        "sourceHash": "34139f68f0c4751c46dc3995d4d411567583275ada95bf547fc43b3e299eb2ff",
         "segments": [
           {
-            "type": "text",
-            "original": "15...Qh4+",
-            "text": "This brings the queen into the attack with check.",
-            "notationGloss": "Queen to h4, check",
+            "type": "preview",
+            "original": "Black has two major pieces operating with full force on the two open files near the enemy king. The attack plays itself.",
+            "text": "Black's queen and rook operate on open files beside White's king. Their coordination makes the attack straightforward.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
-                "start": 96,
+                "start": 0,
                 "end": 120
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "Black has two major pieces working on open files near the white king.",
-            "text": "The queen and rook coordinate on the h-file and g-file; the attack is now direct.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-15b-geometric-line-1",
-                  "category": "geometric-line",
-                  "title": "Queen and rook coordinate",
-                  "description": "The queen on h4 and rook on g8 control lines around White's exposed king.",
+                  "id": "game-02-15b-piece-action-73",
+                  "category": "piece-action",
+                  "title": "Queen and rook attack together",
+                  "description": "The queen checks along the h-file while the rook controls the g-file.",
                   "fen": "rnb1k1r1/ppp2p2/1b1p4/3Pp3/4P2q/2PBB3/PP2QPPK/RN3R2 w q - 1 16",
                   "highlights": [
                     "h4",
                     "h2",
                     "g8",
-                    "g2",
-                    "g1"
+                    "g2"
                   ],
                   "arrows": [
                     {
@@ -2932,17 +3276,14 @@
                       "from": "g8",
                       "to": "g2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 30
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 95
-              }
-            ]
+            }
           }
         ]
       }
@@ -2950,12 +3291,12 @@
     {
       "moveNumber": 16,
       "white": {
+        "sourceHash": "c001679189a4102f6dc8f3a512cd5e26dfd3c65ed2587d4a16487f5a72b3fd30",
         "segments": [
           {
             "type": "text",
-            "original": "16.Kg1",
-            "text": "This is White's only move.",
-            "notationGloss": "King to g1",
+            "original": "White’s only move.",
+            "text": "The king has only one legal move.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
@@ -2967,55 +3308,47 @@
         ]
       },
       "black": {
+        "sourceHash": "6f63614433cfc5b39f0acb0e2be59911c93bf644cbc07326d7f268fb150416f4",
         "segments": [
           {
-            "type": "text",
-            "original": "16...Qh3",
-            "text": "This sets up an immediate mate threat.",
-            "notationGloss": "Queen to h3",
+            "type": "preview",
+            "original": "Threatening mate on the move.",
+            "text": "Black threatens mate on the next move.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
                 "start": 0,
                 "end": 29
               }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "Black threatens mate on the move with ...Qh1#.",
-            "text": "The queen is one step from h1, and White has no good defense.",
-            "newParagraph": true,
+            ],
             "preview": {
               "mode": "single",
               "items": [
                 {
-                  "id": "game-02-16b-tactical-motif-1",
-                  "category": "tactical-motif",
-                  "title": "Threat: ...Qh1#",
-                  "description": "The queen threatens to mate on h1.",
+                  "id": "game-02-16b-plan-74",
+                  "category": "plan",
+                  "title": "The threat is ...Qh1#",
+                  "description": "The queen threatens to reach h1; White's pinned g-pawn cannot help.",
                   "fen": "rnb1k1r1/ppp2p2/1b1p4/3Pp3/4P3/2PBB2q/PP2QPP1/RN3RK1 w q - 3 17",
                   "highlights": [
                     "h3",
                     "h1",
-                    "g1"
+                    "g1",
+                    "g2"
                   ],
                   "arrows": [
                     {
                       "from": "h3",
                       "to": "h1"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "game",
+                    "ply": 32
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 0,
-                "start": 0,
-                "end": 29
-              }
-            ]
+            }
           }
         ]
       }
@@ -3023,223 +3356,12 @@
     {
       "moveNumber": 17,
       "white": {
+        "sourceHash": "a4779fd94da910868946799f9166e94f77118c3a1995fd20758d04af462ed3e7",
         "segments": [
           {
-            "type": "preview",
-            "original": "White resigns because Black threatens ...Qh1#.",
-            "text": "White resigns: Black's queen is threatening mate on h1, and the defenses fail.",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-17w-tactical-motif-1",
-                  "category": "tactical-motif",
-                  "title": "The immediate mate threat",
-                  "description": "Black threatens Qh1# from h3.",
-                  "fen": "rnb1k1r1/ppp2p2/1b1p4/3Pp3/4P3/2PBB2q/PP2QPP1/RN3RK1 w q - 3 17",
-                  "highlights": [
-                    "h3",
-                    "h1",
-                    "g1"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "h3",
-                      "to": "h1"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 75,
-                "end": 80
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "If 17.g3, then 17...Rh8 18.f3 Bxe3+ 19.Qxe3 Qxg3#.",
-            "text": "One defensive try is 17.g3, but Black brings the rook to h8 and mates on g3.",
-            "newParagraph": true,
-            "preview": {
-              "mode": "stack",
-              "items": [
-                {
-                  "id": "game-02-17w-variation-step-1",
-                  "category": "variation-step",
-                  "title": "17.g3",
-                  "description": "White's pawn moves to g3.",
-                  "fen": "rnb1k1r1/ppp2p2/1b1p4/3Pp3/4P3/2PBB1Pq/PP2QP2/RN3RK1 b q - 0 17",
-                  "highlights": [
-                    "g2",
-                    "g3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g2",
-                      "to": "g3"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-17w-variation-step-2",
-                  "category": "variation-step",
-                  "title": "17...Rh8",
-                  "description": "Black's rook moves to h8.",
-                  "fen": "rnb1k2r/ppp2p2/1b1p4/3Pp3/4P3/2PBB1Pq/PP2QP2/RN3RK1 w q - 1 18",
-                  "highlights": [
-                    "g8",
-                    "h8"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "g8",
-                      "to": "h8"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-17w-variation-step-3",
-                  "category": "variation-step",
-                  "title": "18.f3",
-                  "description": "White's pawn moves to f3.",
-                  "fen": "rnb1k2r/ppp2p2/1b1p4/3Pp3/4P3/2PBBPPq/PP2Q3/RN3RK1 b q - 0 18",
-                  "highlights": [
-                    "f2",
-                    "f3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f2",
-                      "to": "f3"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-17w-variation-step-4",
-                  "category": "variation-step",
-                  "title": "18...Bxe3+",
-                  "description": "Black's bishop captures on e3 with check.",
-                  "fen": "rnb1k2r/ppp2p2/3p4/3Pp3/4P3/2PBbPPq/PP2Q3/RN3RK1 w q - 0 19",
-                  "highlights": [
-                    "b6",
-                    "e3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "b6",
-                      "to": "e3"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-17w-variation-step-5",
-                  "category": "variation-step",
-                  "title": "19.Qxe3",
-                  "description": "White's queen captures on e3.",
-                  "fen": "rnb1k2r/ppp2p2/3p4/3Pp3/4P3/2PBQPPq/PP6/RN3RK1 b q - 0 19",
-                  "highlights": [
-                    "e2",
-                    "e3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "e2",
-                      "to": "e3"
-                    }
-                  ]
-                },
-                {
-                  "id": "game-02-17w-tactical-motif-6",
-                  "category": "tactical-motif",
-                  "title": "19...Qxg3#",
-                  "description": "Black's queen captures on g3, delivering mate.",
-                  "fen": "rnb1k2r/ppp2p2/3p4/3Pp3/4P3/2PBQPq1/PP6/RN3RK1 w q - 0 20",
-                  "highlights": [
-                    "h3",
-                    "g3"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "h3",
-                      "to": "g3"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 2,
-                "start": 6,
-                "end": 64
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "In the same line, 19.Rf2 tries to defend.",
-            "text": "If White uses the rook instead of the queen, it still fails.",
-            "newParagraph": true,
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-17w-variation-step-1",
-                  "category": "variation-step",
-                  "title": "19.Rf2",
-                  "description": "White's rook moves to f2.",
-                  "fen": "rnb1k2r/ppp2p2/3p4/3Pp3/4P3/2PBbPPq/PP2QR2/RN4K1 b q - 1 19",
-                  "highlights": [
-                    "f1",
-                    "f2"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "f1",
-                      "to": "f2"
-                    }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 67,
-                "end": 74
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "Then 19...Qh1# is mate.",
-            "text": "The queen mates on h1 immediately.",
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-17w-tactical-motif-1",
-                  "category": "tactical-motif",
-                  "title": "19...Qh1#",
-                  "description": "Black's queen moves to h1, delivering mate.",
-                  "fen": "rnb1k2r/ppp2p2/3p4/3Pp3/4P3/2PBbPP1/PP2QR2/RN4Kq w q - 2 20",
-                  "highlights": [
-                    "h3",
-                    "h1"
-                  ],
-                  "arrows": [
-                    {
-                      "from": "h3",
-                      "to": "h1"
-                    }
-                  ]
-                }
-              ]
-            },
+            "type": "text",
+            "original": "There is no defence that will postpone the mate for long:",
+            "text": "No defense can delay mate for long.",
             "sourceRefs": [
               {
                 "paragraphIndex": 0,
@@ -3250,17 +3372,287 @@
           },
           {
             "type": "preview",
-            "original": "If 17.f3, then 17...Bxe3+ 18.Rf2 Qxg2# is mate.",
-            "text": "The other defense also fails: the pin decides the game.",
+            "original": "If 17 g3, then Black continues 17...R h8 18 f3 B xe3+ 19 Q xe3",
+            "text": "After 17.g3 Rh8 18.f3 Bxe3+ 19.Qxe3, Black mates with ...Qxg3#.",
             "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 0,
+                "end": 62
+              }
+            ],
             "preview": {
               "mode": "stack",
               "items": [
                 {
-                  "id": "game-02-17w-variation-step-1",
+                  "id": "game-02-17w-variation-step-75",
                   "category": "variation-step",
-                  "title": "17.f3",
-                  "description": "White's pawn moves to f3.",
+                  "title": "17.g3 (Pawn to g3)",
+                  "description": "White blocks the queen's route.",
+                  "fen": "rnb1k1r1/ppp2p2/1b1p4/3Pp3/4P3/2PBB1Pq/PP2QP2/RN3RK1 b q - 0 17",
+                  "highlights": [
+                    "g2",
+                    "g3"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "g2",
+                      "to": "g3"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "g3"
+                    ]
+                  }
+                },
+                {
+                  "id": "game-02-17w-variation-step-76",
+                  "category": "variation-step",
+                  "title": "17...Rh8 (Rook to h8)",
+                  "description": "Black brings the rook to the h-file.",
+                  "fen": "rnb1k2r/ppp2p2/1b1p4/3Pp3/4P3/2PBB1Pq/PP2QP2/RN3RK1 w q - 1 18",
+                  "highlights": [
+                    "g8",
+                    "h8"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "g8",
+                      "to": "h8"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "g3",
+                      "Rh8"
+                    ]
+                  }
+                },
+                {
+                  "id": "game-02-17w-variation-step-77",
+                  "category": "variation-step",
+                  "title": "18.f3 (Pawn to f3)",
+                  "description": "White tries to defend.",
+                  "fen": "rnb1k2r/ppp2p2/1b1p4/3Pp3/4P3/2PBBPPq/PP2Q3/RN3RK1 b q - 0 18",
+                  "highlights": [
+                    "f2",
+                    "f3"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "f2",
+                      "to": "f3"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "g3",
+                      "Rh8",
+                      "f3"
+                    ]
+                  }
+                },
+                {
+                  "id": "game-02-17w-variation-step-78",
+                  "category": "variation-step",
+                  "title": "18...Bxe3+ (Bishop takes on e3, check)",
+                  "description": "The bishop captures with check.",
+                  "fen": "rnb1k2r/ppp2p2/3p4/3Pp3/4P3/2PBbPPq/PP2Q3/RN3RK1 w q - 0 19",
+                  "highlights": [
+                    "b6",
+                    "e3"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "b6",
+                      "to": "e3"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "g3",
+                      "Rh8",
+                      "f3",
+                      "Bxe3+"
+                    ]
+                  }
+                },
+                {
+                  "id": "game-02-17w-variation-step-79",
+                  "category": "variation-step",
+                  "title": "19.Qxe3 (Queen takes on e3)",
+                  "description": "The queen recaptures.",
+                  "fen": "rnb1k2r/ppp2p2/3p4/3Pp3/4P3/2PBQPPq/PP6/RN3RK1 b q - 0 19",
+                  "highlights": [
+                    "e2",
+                    "e3"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "e2",
+                      "to": "e3"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "g3",
+                      "Rh8",
+                      "f3",
+                      "Bxe3+",
+                      "Qxe3"
+                    ]
+                  }
+                },
+                {
+                  "id": "game-02-17w-variation-step-80",
+                  "category": "variation-step",
+                  "title": "19...Qxg3# (Queen takes on g3, checkmate)",
+                  "description": "Black mates on g3.",
+                  "fen": "rnb1k2r/ppp2p2/3p4/3Pp3/4P3/2PBQPq1/PP6/RN3RK1 w q - 0 20",
+                  "highlights": [
+                    "h3",
+                    "g3"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "h3",
+                      "to": "g3"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "g3",
+                      "Rh8",
+                      "f3",
+                      "Bxe3+",
+                      "Qxe3",
+                      "Qxg3#"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "preview",
+            "original": " (or 19 R f2 Q h1#)",
+            "text": "If White instead plays 19.Rf2, then 19...Qh1# mates on the h-file.",
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 62,
+                "end": 81
+              }
+            ],
+            "preview": {
+              "mode": "stack",
+              "items": [
+                {
+                  "id": "game-02-17w-variation-step-81",
+                  "category": "variation-step",
+                  "title": "19.Rf2 (Rook to f2)",
+                  "description": "White blocks the check with the rook instead.",
+                  "fen": "rnb1k2r/ppp2p2/3p4/3Pp3/4P3/2PBbPPq/PP2QR2/RN4K1 b q - 1 19",
+                  "highlights": [
+                    "f1",
+                    "f2"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "f1",
+                      "to": "f2"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "g3",
+                      "Rh8",
+                      "f3",
+                      "Bxe3+",
+                      "Rf2"
+                    ]
+                  }
+                },
+                {
+                  "id": "game-02-17w-variation-step-82",
+                  "category": "variation-step",
+                  "title": "19...Qh1# (Queen to h1, checkmate)",
+                  "description": "The queen mates on h1.",
+                  "fen": "rnb1k2r/ppp2p2/3p4/3Pp3/4P3/2PBbPP1/PP2QR2/RN4Kq w q - 2 20",
+                  "highlights": [
+                    "h3",
+                    "h1"
+                  ],
+                  "arrows": [
+                    {
+                      "from": "h3",
+                      "to": "h1"
+                    }
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "g3",
+                      "Rh8",
+                      "f3",
+                      "Bxe3+",
+                      "Rf2",
+                      "Qh1#"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "original": " 19...Q xg3#.",
+            "text": "Taking with the queen therefore does not help either: 19...Qxg3# finishes the game.",
+            "sourceRefs": [
+              {
+                "paragraphIndex": 1,
+                "start": 81,
+                "end": 94
+              }
+            ]
+          },
+          {
+            "type": "preview",
+            "original": "Or if 17 f3, guarding the g-pawn with his queen, then 17...B xe3 + 18 R f2 Q xg2# is mate. Strange that White, who feared the pin so much, should perish by the pin!",
+            "text": "The other try is 17.f3, using the queen to guard g2. Black answers 17...Bxe3+ 18.Rf2 Qxg2#. White began by fearing a pin, and the final attack succeeds because of one.",
+            "newParagraph": true,
+            "sourceRefs": [
+              {
+                "paragraphIndex": 2,
+                "start": 0,
+                "end": 164
+              }
+            ],
+            "preview": {
+              "mode": "stack",
+              "items": [
+                {
+                  "id": "game-02-17w-variation-step-83",
+                  "category": "variation-step",
+                  "title": "17.f3 (Pawn to f3)",
+                  "description": "White tries to bring the queen's defense to g2.",
                   "fen": "rnb1k1r1/ppp2p2/1b1p4/3Pp3/4P3/2PBBP1q/PP2Q1P1/RN3RK1 b q - 0 17",
                   "highlights": [
                     "f2",
@@ -3271,13 +3663,20 @@
                       "from": "f2",
                       "to": "f3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "f3"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-17w-variation-step-2",
+                  "id": "game-02-17w-variation-step-84",
                   "category": "variation-step",
-                  "title": "17...Bxe3+",
-                  "description": "Black's bishop captures on e3 with check.",
+                  "title": "17...Bxe3+ (Bishop takes on e3, check)",
+                  "description": "Black captures the bishop with check.",
                   "fen": "rnb1k1r1/ppp2p2/3p4/3Pp3/4P3/2PBbP1q/PP2Q1P1/RN3RK1 w q - 0 18",
                   "highlights": [
                     "b6",
@@ -3288,13 +3687,21 @@
                       "from": "b6",
                       "to": "e3"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "f3",
+                      "Bxe3+"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-17w-variation-step-3",
+                  "id": "game-02-17w-variation-step-85",
                   "category": "variation-step",
-                  "title": "18.Rf2",
-                  "description": "White's rook moves to f2.",
+                  "title": "18.Rf2 (Rook to f2)",
+                  "description": "White blocks with the rook.",
                   "fen": "rnb1k1r1/ppp2p2/3p4/3Pp3/4P3/2PBbP1q/PP2QRP1/RN4K1 b q - 1 18",
                   "highlights": [
                     "f1",
@@ -3305,13 +3712,22 @@
                       "from": "f1",
                       "to": "f2"
                     }
-                  ]
+                  ],
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "f3",
+                      "Bxe3+",
+                      "Rf2"
+                    ]
+                  }
                 },
                 {
-                  "id": "game-02-17w-tactical-motif-4",
-                  "category": "tactical-motif",
-                  "title": "18...Qxg2#",
-                  "description": "Black's queen captures on g2, delivering mate.",
+                  "id": "game-02-17w-variation-step-86",
+                  "category": "variation-step",
+                  "title": "18...Qxg2# (Queen takes on g2, checkmate)",
+                  "description": "The queen captures g2 with mate.",
                   "fen": "rnb1k1r1/ppp2p2/3p4/3Pp3/4P3/2PBbP2/PP2QRq1/RN4K1 w q - 0 19",
                   "highlights": [
                     "h3",
@@ -3322,63 +3738,20 @@
                       "from": "h3",
                       "to": "g2"
                     }
-                  ]
-                }
-              ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 1,
-                "start": 41,
-                "end": 53
-              }
-            ]
-          },
-          {
-            "type": "preview",
-            "original": "Strange that White, who feared the pin so much, should perish by the pin!",
-            "text": "White feared a pin earlier, and in the end a pin is exactly what destroys him.",
-            "newParagraph": true,
-            "preview": {
-              "mode": "single",
-              "items": [
-                {
-                  "id": "game-02-17w-tactical-motif-2",
-                  "category": "tactical-motif",
-                  "title": "The pin that delivers mate",
-                  "description": "After 17.f3 Bxe3+ 18.Rf2, the bishop on e3 pins the f2 rook to the king on g1. The rook cannot capture the queen, so 18...Qxg2 is mate.",
-                  "fen": "rnb1k1r1/ppp2p2/3p4/3Pp3/4P3/2PBbP1q/PP2QRP1/RN4K1 b q - 1 18",
-                  "highlights": [
-                    "e3",
-                    "f2",
-                    "g1",
-                    "h3",
-                    "g2"
                   ],
-                  "arrows": [
-                    {
-                      "from": "e3",
-                      "to": "f2"
-                    },
-                    {
-                      "from": "f2",
-                      "to": "g1"
-                    },
-                    {
-                      "from": "h3",
-                      "to": "g2"
-                    }
-                  ]
+                  "position": {
+                    "kind": "line",
+                    "ply": 32,
+                    "moves": [
+                      "f3",
+                      "Bxe3+",
+                      "Rf2",
+                      "Qxg2#"
+                    ]
+                  }
                 }
               ]
-            },
-            "sourceRefs": [
-              {
-                "paragraphIndex": 2,
-                "start": 91,
-                "end": 163
-              }
-            ]
+            }
           }
         ]
       }

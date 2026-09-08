@@ -4,7 +4,7 @@
   "private": true,
   "description": "Interactive reader for Chernev's Logical Chess: Move by Move. Next.js + React app with annotated games, sentence-linked board previews, and a per-game annotation pipeline.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3100",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

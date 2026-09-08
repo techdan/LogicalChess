@@ -13,7 +13,7 @@ function getPieceName(piece: PieceType): string {
   return PIECE_NAMES[piece];
 }
 
-export function getHalfMoveGloss(move: HalfMove): string {
+export function getHalfMoveGloss(move: Pick<HalfMove, "san" | "piece" | "to" | "captured" | "promotion" | "isCheck" | "isCheckmate" | "isCastle">): string {
   if (move.san === "Resigns") {
     return "Resigns";
   }

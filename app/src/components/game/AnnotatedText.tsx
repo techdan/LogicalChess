@@ -1,18 +1,12 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { Fragment, useEffect, useMemo } from "react";
 import { ClickableNotation } from "./ClickableNotation";
 import { HalfMoveAnnotation, AnnotationSegment, PreviewPayload } from "@/types/game";
 import { normalizeBookText } from "@/lib/text";
 import { usePreviewBoard, type PreviewGroup } from "@/context/PreviewBoardContext";
 
 export type TextStyle = "modern" | "original";
-
-export interface AnnotationParagraph {
-  id: string;
-  paragraphIndex: number;
-  segments: AnnotationSegment[];
-}
 
 interface AnnotatedTextProps {
   annotation: HalfMoveAnnotation;
@@ -104,6 +98,7 @@ function renderInlineNotation(text: string, keyPrefix: string): React.ReactNode[
     if (!gloss) {
       continue;
     }
+    const hasAuthoredGloss = /^\s*\((?:Pawn|Knight|Bishop|Rook|Queen|King|Castle)\b[^)]*\)/.test(text.slice(endIndex));
 
     if (lastIndex < startIndex) {
       nodes.push(text.slice(lastIndex, startIndex));
@@ -112,7 +107,7 @@ function renderInlineNotation(text: string, keyPrefix: string): React.ReactNode[
     nodes.push(
       <span key={`${keyPrefix}-n${startIndex}`} className="font-medium">
         {candidate}
-        <span className="opacity-75"> ({gloss})</span>
+        {!hasAuthoredGloss && <span className="opacity-75"> ({gloss})</span>}
       </span>
     );
 
@@ -126,34 +121,17 @@ function renderInlineNotation(text: string, keyPrefix: string): React.ReactNode[
   return nodes.length > 0 ? nodes : [text];
 }
 
-// Parse *italics* in text and return React nodes
-function parseItalics(
-  text: string,
-  keyPrefix: string,
-  enableNotationGloss: boolean
-): React.ReactNode[] {
-  const parts = text.split(/(\*[^*]+\*)/g);
-  return parts.flatMap((part, i) => {
-    if (part.startsWith("*") && part.endsWith("*")) {
-      return (
-        <em key={`${keyPrefix}-i${i}`}>
-          {enableNotationGloss
-            ? renderInlineNotation(part.slice(1, -1), `${keyPrefix}-i${i}`)
-            : part.slice(1, -1)}
-        </em>
-      );
-    }
-    return enableNotationGloss ? renderInlineNotation(part, `${keyPrefix}-t${i}`) : part;
+// Parse formatting before dividing the paragraph into clickable spans.
+function textRuns(text: string) {
+  return [...text.matchAll(/\*[^*]+\*|[^*]+|\*/g)].map((match) => {
+    const italic = match[0].length > 1 && match[0].startsWith("*");
+    return {
+      start: match.index + (italic ? 1 : 0),
+      end: match.index + match[0].length - (italic ? 1 : 0),
+      italic,
+    };
   });
 }
-
-function getSegmentText(segment: AnnotationSegment, textStyle: TextStyle) {
-  if (textStyle === "original") {
-    return normalizeBookText(segment.original || segment.text || "");
-  }
-  return normalizeBookText(segment.text);
-}
-
 interface SourceLink {
   segment: Extract<AnnotationSegment, { type: "preview" }>;
   segmentIndex: number;
@@ -166,7 +144,6 @@ interface SourceLinkGroup {
   start: number;
   end: number;
   preview: PreviewPayload;
-  caption: string;
 }
 
 function getSourceParagraphs(originalText?: string, originalParagraphs?: string[]) {
@@ -185,7 +162,8 @@ function getSourceParagraphs(originalText?: string, originalParagraphs?: string[
 }
 
 function combinePreviewPayload(links: SourceLink[]): PreviewPayload {
-  const items = links.flatMap((link) => link.segment.preview.items);
+  const items = [...new Map(links.flatMap((link) => link.segment.preview.items)
+    .map((item) => [item.id, item])).values()];
 
   if (links.length === 1) {
     return links[0].segment.preview;
@@ -233,7 +211,6 @@ function buildSourceLinks(annotation: HalfMoveAnnotation): Map<number, SourceLin
           start: link.start,
           end: link.end,
           preview,
-          caption: preview.items[0]?.title ?? "",
         });
         return;
       }
@@ -242,7 +219,6 @@ function buildSourceLinks(annotation: HalfMoveAnnotation): Map<number, SourceLin
       previousGroup.start = Math.min(previousGroup.start, link.start);
       previousGroup.end = Math.max(previousGroup.end, link.end);
       previousGroup.preview = combinePreviewPayload(previousGroup.links);
-      previousGroup.caption = previousGroup.preview.items[0]?.title ?? "";
     });
 
     groupsByParagraph.set(paragraphIndex, groups);
@@ -251,212 +227,58 @@ function buildSourceLinks(annotation: HalfMoveAnnotation): Map<number, SourceLin
   return groupsByParagraph;
 }
 
-export function buildAnnotationParagraphs(annotation: HalfMoveAnnotation): AnnotationParagraph[] {
-  const paragraphs: AnnotationSegment[][] = [];
-  let currentParagraph: AnnotationSegment[] = [];
-  const visibleSegments = annotation.segments.filter((segment) => normalizeBookText(segment.text).trim().length > 0);
-
-  visibleSegments.forEach((segment) => {
-    if (segment.newParagraph && currentParagraph.length > 0) {
-      paragraphs.push(currentParagraph);
-      currentParagraph = [segment];
-    } else {
-      currentParagraph.push(segment);
-    }
-  });
-
-  if (currentParagraph.length > 0) {
-    paragraphs.push(currentParagraph);
-  }
-
-  return paragraphs.map((segments, paragraphIndex) => ({
-    id: `paragraph-${paragraphIndex}`,
-    paragraphIndex,
-    segments,
-  }));
+interface ReadingSpan {
+  text: string;
+  group?: PreviewGroup;
 }
 
-function slugifyPreviewId(raw: string): string {
-  return raw.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+function makeGroup(id: string, contextLabel: string, text: string, payload: PreviewPayload): PreviewGroup {
+  return { id: id.toLowerCase().replace(/[^a-z0-9-]+/g, "-"), contextLabel, triggerText: text, payload };
 }
 
-// Mirrors the preview IDs that AnnotatedParagraph (Modern) and
-// OriginalParagraph (Original) construct when they render ClickableNotation.
-// Returning groups in render order lets keyboard navigation walk them.
-function computePreviewSequence(
+/** Rendering and keyboard navigation consume the same spans, so their links cannot drift. */
+function buildReadingParagraphs(
   annotation: HalfMoveAnnotation,
   contextLabel: string,
   textStyle: TextStyle,
   sourceParagraphs: string[]
-): PreviewGroup[] {
-  const groups: PreviewGroup[] = [];
-
-  if (textStyle === "original" && sourceParagraphs.length > 0) {
-    const linkMap = buildSourceLinks(annotation);
-    const sortedParagraphIndexes = Array.from(linkMap.keys()).sort((a, b) => a - b);
-    for (const paragraphIndex of sortedParagraphIndexes) {
-      const linkGroups = linkMap.get(paragraphIndex) ?? [];
-      for (const link of linkGroups) {
-        const text = sourceParagraphs[paragraphIndex]?.slice(link.start, link.end) ?? link.caption;
-        const previewId = slugifyPreviewId(
-          `${contextLabel}-source-${paragraphIndex}-${link.start}-${link.links
-            .map((item) => item.segmentIndex)
-            .join("-")}`
-        );
-        groups.push({
-          id: previewId,
-          contextLabel,
-          triggerText: text || link.caption,
-          payload: link.preview,
-        });
+): ReadingSpan[][] {
+  if (textStyle === "original") {
+    const sourceLinks = buildSourceLinks(annotation);
+    return sourceParagraphs.map((paragraph, paragraphIndex) => {
+      const spans: ReadingSpan[] = [];
+      let cursor = 0;
+      for (const link of sourceLinks.get(paragraphIndex) ?? []) {
+        if (link.start > cursor) spans.push({ text: paragraph.slice(cursor, link.start) });
+        const text = paragraph.slice(link.start, link.end);
+        const id = `${contextLabel}-source-${paragraphIndex}-${link.start}-${link.links.map((item) => item.segmentIndex).join("-")}`;
+        spans.push({ text, group: makeGroup(id, contextLabel, text, link.preview) });
+        cursor = link.end;
       }
-    }
-    return groups;
+      if (cursor < paragraph.length) spans.push({ text: paragraph.slice(cursor) });
+      return spans;
+    });
   }
 
-  // Modern view (default): walk visible paragraphs and their preview segments
-  // in order, matching AnnotatedParagraph's render.
-  const paragraphs = buildAnnotationParagraphs(annotation);
-  paragraphs.forEach((paragraph) => {
-    paragraph.segments.forEach((segment, sIndex) => {
-      if (segment.type !== "preview") return;
-      const text = normalizeBookText(segment.text);
-      if (!text) return;
-      const previewId = slugifyPreviewId(
-        `${contextLabel}-${paragraph.paragraphIndex}-${sIndex}`
-      );
-      groups.push({
-        id: previewId,
-        contextLabel,
-        triggerText: text,
-        payload: segment.preview,
-      });
+  const paragraphs: ReadingSpan[][] = [];
+  let paragraph: ReadingSpan[] = [];
+  annotation.segments.forEach((segment, index) => {
+    const text = normalizeBookText(segment.text);
+    if (segment.newParagraph && paragraph.length) {
+      paragraphs.push(paragraph);
+      paragraph = [];
+    }
+    if (!text.trim()) return;
+    if (paragraph.length) paragraph.push({ text: " " });
+    paragraph.push({
+      text,
+      group: segment.type === "preview"
+        ? makeGroup(`${contextLabel}-segment-${index}`, contextLabel, text, segment.preview)
+        : undefined,
     });
   });
-  return groups;
-}
-
-export function AnnotatedParagraph({
-  paragraph,
-  textStyle,
-  contextLabel,
-}: {
-  paragraph: AnnotationParagraph;
-  textStyle: TextStyle;
-  contextLabel: string;
-}) {
-  return (
-    <p>
-      {paragraph.segments.map((segment, sIndex) => {
-        const text = getSegmentText(segment, textStyle);
-        const previousSegment = paragraph.segments[sIndex - 1];
-        const needsSpace = sIndex > 0;
-        const needsPreviewBreak = previousSegment?.type === "preview" && segment.type === "preview";
-        const prefix = needsPreviewBreak ? (
-          <>
-            <br />
-            <br />
-          </>
-        ) : needsSpace ? (
-          " "
-        ) : null;
-        const renderedText = parseItalics(
-          text,
-          `seg${paragraph.paragraphIndex}-${sIndex}`,
-          textStyle === "modern"
-        );
-
-        if (segment.type === "text" && text) {
-          return (
-            <span key={sIndex}>
-              {prefix}
-              {renderedText}
-            </span>
-          );
-        }
-
-        if (segment.type === "preview" && text) {
-          const previewId = `${contextLabel}-${paragraph.paragraphIndex}-${sIndex}`
-            .toLowerCase()
-            .replace(/[^a-z0-9-]+/g, "-");
-
-          return (
-            <span key={sIndex}>
-              {prefix}
-              <ClickableNotation
-                previewId={previewId}
-                preview={segment.preview}
-                triggerText={text}
-                contextLabel={contextLabel}
-                caption={segment.preview.items[0]?.title ?? text}
-              >
-                {renderedText}
-              </ClickableNotation>
-            </span>
-          );
-        }
-
-        return null;
-      })}
-    </p>
-  );
-}
-
-function OriginalParagraph({
-  paragraph,
-  paragraphIndex,
-  links,
-  contextLabel,
-}: {
-  paragraph: string;
-  paragraphIndex: number;
-  links: SourceLinkGroup[];
-  contextLabel: string;
-}) {
-  const nodes: React.ReactNode[] = [];
-  let cursor = 0;
-
-  links.forEach((link) => {
-    if (link.start > cursor) {
-      nodes.push(
-        <span key={`text-${cursor}`}>
-          {parseItalics(paragraph.slice(cursor, link.start), `original-${paragraphIndex}-${cursor}`, false)}
-        </span>
-      );
-    }
-
-    const text = paragraph.slice(link.start, link.end);
-    const previewId = `${contextLabel}-source-${paragraphIndex}-${link.start}-${link.links
-      .map((item) => item.segmentIndex)
-      .join("-")}`
-      .toLowerCase()
-      .replace(/[^a-z0-9-]+/g, "-");
-
-    nodes.push(
-      <ClickableNotation
-        key={`link-${link.start}-${link.end}-${link.links.map((item) => item.segmentIndex).join("-")}`}
-        previewId={previewId}
-        preview={link.preview}
-        triggerText={text}
-        contextLabel={contextLabel}
-        caption={link.caption || text}
-      >
-        {parseItalics(text, `original-${paragraphIndex}-${link.start}-link`, false)}
-      </ClickableNotation>
-    );
-
-    cursor = link.end;
-  });
-
-  if (cursor < paragraph.length) {
-    nodes.push(
-      <span key={`text-${cursor}`}>
-        {parseItalics(paragraph.slice(cursor), `original-${paragraphIndex}-${cursor}`, false)}
-      </span>
-    );
-  }
-
-  return <p>{nodes}</p>;
+  if (paragraph.length) paragraphs.push(paragraph);
+  return paragraphs;
 }
 
 export function AnnotatedText({
@@ -467,74 +289,52 @@ export function AnnotatedText({
   contextLabel,
 }: AnnotatedTextProps) {
   const { setPreviewSequence } = usePreviewBoard();
-
-  const sourceParagraphsForSequence = useMemo(
-    () => getSourceParagraphs(originalText, originalParagraphs),
-    [originalText, originalParagraphs]
+  const paragraphs = useMemo(
+    () => buildReadingParagraphs(
+      annotation, contextLabel, textStyle, getSourceParagraphs(originalText, originalParagraphs)
+    ),
+    [annotation, contextLabel, textStyle, originalText, originalParagraphs]
   );
-
   const sequence = useMemo(
-    () =>
-      annotation
-        ? computePreviewSequence(annotation, contextLabel, textStyle, sourceParagraphsForSequence)
-        : [],
-    [annotation, contextLabel, textStyle, sourceParagraphsForSequence]
+    () => paragraphs.flatMap((paragraph) => paragraph.flatMap((span) => span.group ? [span.group] : [])),
+    [paragraphs]
   );
 
   useEffect(() => {
     setPreviewSequence(sequence);
-    return () => {
-      // Clear on unmount so navigation never acts on a stale sequence
-      // when the panel switches to a placeholder view. On normal updates
-      // React batches this cleanup with the next effect call, so the
-      // intermediate empty state isn't observable.
-      setPreviewSequence([]);
-    };
+    return () => setPreviewSequence([]);
   }, [sequence, setPreviewSequence]);
 
-  if (textStyle === "original") {
-    const paragraphs = getSourceParagraphs(originalText, originalParagraphs);
-
-    if (paragraphs.length > 0) {
-      const sourceLinks = buildSourceLinks(annotation);
-
-      return (
-        <div className="text-left leading-relaxed text-gray-600 dark:text-gray-300 space-y-4">
-          {paragraphs.map((paragraph, index) => (
-            <OriginalParagraph
-              key={index}
-              paragraph={paragraph}
-              paragraphIndex={index}
-              links={sourceLinks.get(index) ?? []}
-              contextLabel={contextLabel}
-            />
-          ))}
-        </div>
-      );
-    }
-  }
-
-  if (annotation?.segments && annotation.segments.length > 0) {
-    const paragraphs = buildAnnotationParagraphs(annotation);
-
-    return (
-      <div className="text-gray-600 dark:text-gray-300 leading-relaxed text-left space-y-4">
-        {paragraphs.map((paragraph) => (
-          <AnnotatedParagraph
-            key={paragraph.id}
-            paragraph={paragraph}
-            textStyle={textStyle}
-            contextLabel={contextLabel}
-          />
-        ))}
-      </div>
-    );
-  }
-
-  // Fallback to plain text if no annotations
-  return originalText ? (
-    <div className="text-left leading-relaxed text-gray-600 dark:text-gray-300">
-      <p>{parseItalics(normalizeBookText(originalText), "fallback-original", false)}</p>
+  return (
+    <div className="text-left leading-relaxed text-gray-600 dark:text-gray-300 space-y-4">
+      {paragraphs.map((paragraph, pIndex) => {
+        const fullText = paragraph.map((span) => span.text).join("");
+        const runs = textRuns(fullText);
+        let offset = 0;
+        return (
+          <p key={pIndex}>
+            {paragraph.map((span, sIndex) => {
+              const start = offset;
+              offset += span.text.length;
+              const end = offset;
+              const content = runs.flatMap((run, rIndex) => {
+                const from = Math.max(start, run.start);
+                const to = Math.min(end, run.end);
+                if (from >= to) return [];
+                const raw = fullText.slice(from, to);
+                const key = [pIndex, sIndex, rIndex].join("-");
+                const text = textStyle === "modern" ? renderInlineNotation(raw, key) : raw;
+                return [run.italic ? <em key={key}>{text}</em> : <Fragment key={key}>{text}</Fragment>];
+              });
+              return span.group ? (
+                <ClickableNotation key={sIndex} group={span.group}>{content}</ClickableNotation>
+              ) : (
+                <Fragment key={sIndex}>{content}</Fragment>
+              );
+            })}
+          </p>
+        );
+      })}
     </div>
-  ) : null;
+  );
 }
